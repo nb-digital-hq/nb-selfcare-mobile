@@ -1,0 +1,52 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/database/app_database.dart';
+import '../../core/database/daos/user_profile_dao.dart';
+import 'sc_theme.dart';
+
+/// Tema de fábrica: el oscuro oficial de NB SelfCare en el catálogo de la suite.
+const String kDefaultThemeKey = 'selfcare_pulso_nocturno';
+
+/// Controlador reactivo del tema visual activo en NB SelfCare.
+///
+/// Todos los temas del catálogo (incluidos los de aspecto papel) son
+/// equivalentes: ninguno depende del hardware del teléfono.
+class ThemeController extends Notifier<String> {
+  @override
+  String build() {
+    // Si el perfil ya fue cargado, se usa su tema; de lo contrario el tema por defecto.
+    final String? userTheme = ref.watch(_profileThemeKeyProvider).value;
+
+    if (userTheme != null && userTheme.isNotEmpty) {
+      // Las claves del catálogo anterior abren con su equivalente de la suite.
+      return userTheme == kDynamicThemeKey ? userTheme : migrarTema(userTheme);
+    }
+
+    return kDefaultThemeKey;
+  }
+
+  /// Selecciona un tema por su clave identificadora y lo persiste en la base de datos local.
+  Future<void> selectTheme(String key) async {
+    state = key;
+    final userProfileDao = ref.read(userProfileDaoProvider);
+    await userProfileDao.updateThemeMode(key);
+  }
+}
+
+/// Clave de tema guardada en el perfil (lectura directa: `shared/` no depende de features).
+final _profileThemeKeyProvider = StreamProvider<String?>((Ref ref) {
+  return ref
+      .watch(userProfileDaoProvider)
+      .watchProfile()
+      .map((UserProfile? profile) => profile?.themeMode)
+      .distinct();
+});
+
+/// Provider reactivo del tema activo (clave identificadora).
+final themeControllerProvider = NotifierProvider<ThemeController, String>(ThemeController.new);
+
+/// Provider de la definición activa del tema.
+final activeScThemeDefProvider = Provider<ScThemeDef>((ref) {
+  final String key = ref.watch(themeControllerProvider);
+  return scThemeByKey(key);
+});
