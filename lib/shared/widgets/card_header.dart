@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/sc_colors.dart';
 import '../theme/sc_tokens.dart';
+import 'palabras_enteras.dart';
 
 /// Encabezado de tarjeta: icono del color de su categoría, título y subtítulo
 /// opcional debajo, con una acción a la derecha.
@@ -31,7 +32,14 @@ class CardHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final ScColors c = context.sc;
     final Color tint = c.isFlat ? c.text : c.text2;
-    return Row(
+    // Con la letra ampliada en una pantalla estrecha, la acción baja a su propia línea:
+    // a su lado, al título no le quedaba ni una palabra de ancho.
+    final double escala = MediaQuery.textScalerOf(context).scale(14) / 14;
+    final bool apilada =
+        trailing != null &&
+        trailing is! IconButton &&
+        MediaQuery.sizeOf(context).width / escala < 300;
+    final Widget fila = Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Padding(
@@ -43,11 +51,13 @@ class CardHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text(
-                title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: context.text.titleLarge,
+              PalabrasEnteras(
+                child: Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.text.titleLarge,
+                ),
               ),
               if (subtitle != null) ...<Widget>[
                 const SizedBox(height: ScSpace.xxs),
@@ -65,13 +75,22 @@ class CardHeader extends StatelessWidget {
         // larga (o el texto grande del sistema) se recorta en vez de
         // desbordar, y el título conserva el resto del ancho. (Un Flexible le
         // reservaba la mitad de la fila aunque fuera pequeña.)
-        if (trailing != null) ...<Widget>[
+        if (trailing != null && !apilada) ...<Widget>[
           const SizedBox(width: ScSpace.s),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: _trailingMaxWidth),
             child: trailing!,
           ),
         ],
+      ],
+    );
+    if (!apilada) return fila;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        fila,
+        const SizedBox(height: ScSpace.xs),
+        Align(alignment: AlignmentDirectional.centerEnd, child: trailing),
       ],
     );
   }

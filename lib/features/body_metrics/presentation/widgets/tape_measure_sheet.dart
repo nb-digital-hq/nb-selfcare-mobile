@@ -7,6 +7,7 @@ import '../../../../core/database/app_database.dart';
 import '../../../../core/domain/enums.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/utils/biometric_formulas.dart';
 import '../../../../shared/utils/number_formats.dart';
@@ -134,7 +135,7 @@ class _NavyTapeMeasureSheetState extends State<NavyTapeMeasureSheet> {
                 height: 42,
                 decoration: BoxDecoration(
                   color: c.soft,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(context.estilo.radio(14)),
                   border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                 ),
                 child: Icon(AppIcons.tape, color: c.accent, size: 22),
@@ -168,7 +169,7 @@ class _NavyTapeMeasureSheetState extends State<NavyTapeMeasureSheet> {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: c.bg3,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(context.estilo.radio(14)),
               border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
             ),
             child: Text(
@@ -215,7 +216,7 @@ class _NavyTapeMeasureSheetState extends State<NavyTapeMeasureSheet> {
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: c.bg3,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(context.estilo.radio(16)),
                 border: Border.all(color: c.accent, width: c.isFlat ? 1.5 : 1.2),
               ),
               child: Column(

@@ -54,6 +54,10 @@
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
 
     <queries>
+        <!-- Playlists de NB Sound Mobile (contrato estable v1), solo si la persona lo activa -->
+        <package android:name="com.nbsound.nb_sound_mobile" />
+        <!-- Lectura de hoy de NB Books Mobile para el hábito «Leer», solo si la persona lo activa -->
+        <package android:name="com.nbbooks.nb_books_mobile" />
         <!-- Health Connect como app independiente (Android 13 o anterior) -->
         <package android:name="com.google.android.apps.healthdata" />
         <!-- Servicio de reconocimiento de voz del sistema -->
@@ -65,6 +69,17 @@
             <action android:name="android.intent.action.DIAL" />
         </intent>
     </queries>
+
+    <!-- Puente con NB Hub Mobile (integración de la suite 1.1): solo lo abren las
+         apps firmadas con un certificado de la suite NB (res/values/nb_suite_certs.xml;
+         cada app tiene su propia clave). -->
+    <permission
+        android:name="com.nb.selfcare.permission.SUITE"
+        android:protectionLevel="signature|knownSigner"
+        android:knownCerts="@array/nb_suite_certs" />
+
+    <uses-permission android:name="com.nbsound.nb_sound_mobile.permission.SUITE" />
+    <uses-permission android:name="com.nbbooks.nb_books_mobile.permission.SUITE" />
 
     <application
         android:label="NB SelfCare"
@@ -89,6 +104,15 @@
 
             <!-- El ícono del lanzador lo ponen los activity-alias de abajo
                  (Ajustes › Ícono de la app). -->
+
+            <!-- Enlaces nb-selfcare:// de la suite NB (NB Spotlight y tablero de NB Hub).
+                 Flutter los entrega al enrutador, que solo admite secciones conocidas. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="nb-selfcare" />
+            </intent-filter>
 
             <!-- Declaración de intent-filters para Health Connect -->
             <intent-filter>
@@ -437,9 +461,52 @@
             </intent-filter>
         </receiver>
 
+        <!-- Widgets de la pantalla de inicio -->
+        <receiver
+            android:name=".widget.AguaWidget"
+            android:label="@string/widget_agua"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_agua_info" />
+        </receiver>
+        <receiver
+            android:name=".widget.AyunoWidget"
+            android:label="@string/widget_ayuno"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_ayuno_info" />
+        </receiver>
+        <receiver
+            android:name=".widget.TomasWidget"
+            android:label="@string/widget_tomas"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_tomas_info" />
+        </receiver>
+        <receiver
+            android:name=".widget.OrdenDeWidget"
+            android:exported="false" />
+
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <provider
+            android:name=".SuitePuente"
+            android:authorities="com.nb.selfcare.suite"
+            android:exported="true"
+            android:permission="com.nb.selfcare.permission.SUITE" />
     </application>
 </manifest>
 

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Agua: lo que llevas hoy y dos vasos a un toque. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <ImageView
+        android:id="@+id/w_fondo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_forma_tarjeta"
+        android:tint="@color/widget_fondo"
+        android:importantForAccessibility="no" />
+    <LinearLayout
+        android:id="@+id/w_cuerpo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:padding="14dp">
+        <LinearLayout
+            android:id="@+id/w_cabecera"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <ImageView
+                android:id="@+id/w_icono"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/ic_widget_agua"
+                android:tint="@color/widget_acento"
+                android:importantForAccessibility="no"
+                android:layout_marginEnd="6dp" />
+            <TextView
+                android:id="@+id/w_titulo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/widget_agua"
+                android:textSize="13sp"
+                android:textColor="@color/widget_texto2"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textStyle="bold"
+                android:layout_weight="1" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/w_cifra"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="1 250 ml"
+            android:textSize="24sp"
+            android:textColor="@color/widget_texto"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/w_linea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/widget_ej_agua"
+            android:textSize="12sp"
+            android:textColor="@color/widget_texto2"
+            android:maxLines="1"
+            android:ellipsize="end" />
+        <FrameLayout
+            android:id="@+id/w_barra"
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginTop="8dp">
+            <ImageView
+                android:id="@+id/w_pista"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitXY"
+                android:src="@drawable/widget_forma_pastilla"
+                android:tint="@color/widget_alta"
+                android:importantForAccessibility="no" />
+            <ImageView
+                android:id="@+id/w_avance"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitXY"
+                android:src="@drawable/widget_avance"
+                android:tint="@color/widget_acento"
+                android:importantForAccessibility="no" />
+        </FrameLayout>
+        <LinearLayout
+            android:id="@+id/w_botones"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+            <FrameLayout
+                android:id="@+id/w_a"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:contentDescription="@string/widget_agua_250">
+                <ImageView
+                    android:id="@+id/w_a_fondo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/widget_forma_pastilla"
+                    android:tint="@color/widget_acento"
+                    android:importantForAccessibility="no" />
+                <TextView
+                    android:id="@+id/w_a_texto"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="+250"
+                    android:textSize="13sp"
+                    android:textColor="@color/widget_tinta"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textStyle="bold"
+                    android:layout_gravity="center" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/w_b"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:contentDescription="@string/widget_agua_500">
+                <ImageView
+                    android:id="@+id/w_b_fondo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/widget_forma_pastilla"
+                    android:tint="@color/widget_acento"
+                    android:importantForAccessibility="no" />
+                <TextView
+                    android:id="@+id/w_b_texto"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="+500"
+                    android:textSize="13sp"
+                    android:textColor="@color/widget_tinta"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textStyle="bold"
+                    android:layout_gravity="center" />
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

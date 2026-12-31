@@ -160,8 +160,9 @@ class TreatmentService {
     );
   }
 
-  /// Aplica los "Hecho" pulsados en las notificaciones con la app cerrada.
-  Future<int> applyNotificationActions() async {
+  /// Aplica lo pulsado con la app cerrada: los "Hecho" de los avisos y los botones de los
+  /// widgets. Los vasos de agua se entregan a [agua], que no son cosa de este servicio.
+  Future<int> applyNotificationActions({Future<void> Function(int ml, DateTime at)? agua}) async {
     final List<ReminderActionEvent> events = await bestEffort(
       _notifications.consumeReminderActions,
       const <ReminderActionEvent>[],
@@ -169,16 +170,27 @@ class TreatmentService {
     int applied = 0;
     for (final ReminderActionEvent e in events) {
       final ({int treatmentId, int? slotMinutes})? dose = ReminderService.parseDoseAction(e.key);
-      if (dose == null) continue;
       final DateTime at = e.at.isAfter(_clock.now()) ? _clock.now() : e.at;
-      await _dao.toggleSupplementIntake(
-        dateKey: at.dateKey,
-        supplementId: dose.treatmentId,
-        wasTaken: true,
-        slotMinutes: dose.slotMinutes,
-        at: at,
-      );
-      applied++;
+      if (dose == null) {
+        final int ml = e.key.startsWith('water:') ? int.tryParse(e.key.substring(6)) ?? 0 : 0;
+        if (ml > 0 && agua != null) {
+          await agua(ml, at);
+          applied++;
+        }
+        continue;
+      }
+      // Un tratamiento borrado desde entonces no debe perder el resto de lo pulsado.
+      final bool hecho = await bestEffort(() async {
+        await _dao.toggleSupplementIntake(
+          dateKey: at.dateKey,
+          supplementId: dose.treatmentId,
+          wasTaken: true,
+          slotMinutes: dose.slotMinutes,
+          at: at,
+        );
+        return true;
+      }, false);
+      if (hecho) applied++;
     }
     return applied;
   }

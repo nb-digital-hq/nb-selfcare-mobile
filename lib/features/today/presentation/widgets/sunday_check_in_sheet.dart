@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/clock/clock.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/theme/sc_tokens.dart';
 import '../../../../shared/utils/date_time_extensions.dart';
@@ -69,7 +70,7 @@ class _SundayCheckInSheetState extends ConsumerState<SundayCheckInSheet> {
                   padding: const EdgeInsets.all(9),
                   decoration: BoxDecoration(
                     color: c.isFlat ? c.bg3 : c.accent.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(context.estilo.radio(14)),
                   ),
                   child: Icon(Icons.auto_awesome_rounded, color: c.accent, size: 24),
                 ),
@@ -95,6 +96,7 @@ class _SundayCheckInSheetState extends ConsumerState<SundayCheckInSheet> {
                   ),
                 ),
                 IconButton(
+                  tooltip: context.l10n.commonClose,
                   icon: Icon(AppIcons.close, color: c.text3),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
@@ -118,7 +120,7 @@ class _SundayCheckInSheetState extends ConsumerState<SundayCheckInSheet> {
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
                           color: c.bg3,
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(context.estilo.radio(16)),
                           border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                         ),
                         child: Column(
@@ -267,7 +269,7 @@ class _SundayCheckInSheetState extends ConsumerState<SundayCheckInSheet> {
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: c.isFlat ? c.bg : (c.isFlat ? c.bg3 : c.soft),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(context.estilo.radio(16)),
                 border: Border.all(
                   color: c.isFlat ? c.line2 : c.accent.withValues(alpha: 0.3),
                   width: c.isFlat ? 1.5 : 1.0,
@@ -365,7 +367,7 @@ class _SundayCheckInSheetState extends ConsumerState<SundayCheckInSheet> {
                 foregroundColor: c.isFlat ? c.text : c.ink,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(context.estilo.radio(16)),
                   side: BorderSide(
                     color: c.isFlat ? c.line2 : Colors.transparent,
                     width: c.isFlat ? 1.5 : 0.0,
@@ -411,7 +413,7 @@ class _SundayCheckInSheetState extends ConsumerState<SundayCheckInSheet> {
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         decoration: BoxDecoration(
           color: c.bg,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(context.estilo.radio(10)),
           border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
         ),
         child: Column(
@@ -449,7 +451,7 @@ class _SundayCheckInSheetState extends ConsumerState<SundayCheckInSheet> {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: c.bg3,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(context.estilo.radio(14)),
         border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
       ),
       child: Column(
@@ -491,7 +493,7 @@ class _SundayCheckInSheetState extends ConsumerState<SundayCheckInSheet> {
                   unawaited(HapticFeedback.selectionClick());
                   onChanged(starVal);
                 },
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(context.estilo.radio(8)),
                 child: Padding(
                   padding: const EdgeInsets.all(4.0),
                   child: Icon(

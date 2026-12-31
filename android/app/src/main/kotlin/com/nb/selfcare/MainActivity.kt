@@ -14,6 +14,7 @@ import android.os.Vibrator
 import android.os.VibratorManager
 import android.provider.Settings
 import android.speech.SpeechRecognizer
+import android.view.WindowManager
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
@@ -26,11 +27,19 @@ import com.nb.selfcare.notifications.NotificationChannels
 import com.nb.selfcare.notifications.ReminderActionReceiver
 import com.nb.selfcare.notifications.ReminderScheduler
 import com.nb.selfcare.notifications.ReminderSpec
+import com.nb.selfcare.widget.Widgets
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import kotlinx.coroutines.launch
+
+/** Métodos del canal de la suite → (proveedor firmado de la otra app, método). */
+private val PROVEEDORES = mapOf(
+    "soundPlaylists" to ("content://com.nbsound.nb_sound_mobile.suite" to "playlists"),
+    "soundReproducir" to ("content://com.nbsound.nb_sound_mobile.suite" to "reproducir"),
+    "booksLectura" to ("content://com.nbbooks.nb_books_mobile.suite" to "lectura"),
+)
 
 /**
  * Puente nativo de NB SelfCare: Health Connect, permisos del sistema y
@@ -104,9 +113,51 @@ class MainActivity : FlutterFragmentActivity() {
         MethodChannel(messenger, HEALTH_CHANNEL).setMethodCallHandler(::onHealthCall)
         MethodChannel(messenger, SYSTEM_CHANNEL).setMethodCallHandler(::onSystemCall)
         MethodChannel(messenger, NOTIFICATIONS_CHANNEL).setMethodCallHandler(::onNotificationsCall)
+        val inicio = MethodChannel(messenger, "com.nb.selfcare/widgets")
+        Widgets.canal = inicio
+        inicio.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "publicar" -> {
+                    Widgets.publicar(applicationContext, call.argument<String>("cual")!!, call.argument<String>("datos")!!)
+                    result.success(null)
+                }
+                "fijar" -> result.success(Widgets.fijar(applicationContext, call.arguments as String))
+                else -> result.notImplemented()
+            }
+        }
         val u = AppUpdater(this)
         updater = u
         MethodChannel(messenger, UPDATER_CHANNEL).setMethodCallHandler(u)
+        // Puente con NB Hub Mobile: Dart entrega aquí el tablero que sirve SuitePuente.
+        MethodChannel(messenger, "com.nb.selfcare/suite").setMethodCallHandler { call, result ->
+            if (call.method == "publicar") {
+                SuitePuente.publicar(
+                    applicationContext,
+                    call.argument<String>("tablero")?.takeIf { it.length <= 64 * 1024 },
+                    call.argument<String>("contrato")?.takeIf { it.length <= 4 * 1024 },
+                )
+                result.success(null)
+            } else if (call.method in PROVEEDORES) {
+                // Contratos estables v1 de NB Sound Mobile (solo nombres y recuentos) y de
+                // NB Books Mobile (`lectura-v1.json`). La llamada cruza a otro proceso: va en
+                // un hilo aparte para no bloquear la interfaz si la otra app tarda.
+                val (proveedor, metodo) = PROVEEDORES.getValue(call.method)
+                val id = call.argument<String>("id")
+                Thread {
+                    val r = runCatching {
+                        contentResolver.call(Uri.parse(proveedor), metodo, id, null)
+                    }.getOrNull()
+                    val respuesta = when {
+                        r == null -> mapOf("error" to "SUITE_ABSENT")
+                        r.getString("error") != null -> mapOf("error" to r.getString("error"))
+                        else -> mapOf("json" to (r.getString("json") ?: "[]").take(64 * 1024))
+                    }
+                    runOnUiThread { result.success(respuesta) }
+                }.start()
+            } else {
+                result.notImplemented()
+            }
+        }
         MethodChannel(messenger, APP_ICON_CHANNEL).setMethodCallHandler { call, result ->
             when (call.method) {
                 "setIcon" -> {
@@ -126,6 +177,7 @@ class MainActivity : FlutterFragmentActivity() {
     override fun onDestroy() {
         updater?.dispose()
         updater = null
+        Widgets.canal = null
         super.onDestroy()
     }
 
@@ -251,6 +303,11 @@ class MainActivity : FlutterFragmentActivity() {
             )
             "vibrate" -> {
                 vibrate(call.argument<List<Number>>("pattern")?.map { it.toLong() } ?: emptyList())
+                result.success(true)
+            }
+            "keepScreenOn" -> {
+                val bandera = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+                if (call.argument<Boolean>("on") == true) window.addFlags(bandera) else window.clearFlags(bandera)
                 result.success(true)
             }
             "isOnDeviceSpeechAvailable" -> result.success(

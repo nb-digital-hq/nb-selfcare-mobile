@@ -73,6 +73,8 @@ void main() {
         '/ajustes',
         '/protocolo',
         '/libre',
+        '/compra',
+        '/rutinas',
       ]) {
         testWidgets('ronda $round $theme $route', semanticsEnabled: false, (
           WidgetTester tester,

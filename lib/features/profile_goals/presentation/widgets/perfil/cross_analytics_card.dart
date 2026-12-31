@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../../core/l10n/l10n.dart';
 import '../../../../../core/services/cross_analytics_engine.dart';
 import '../../../../../shared/theme/sc_colors.dart';
+import '../../../../../shared/theme/sc_estilo.dart';
 import '../../../../../shared/theme/sc_theme.dart';
 import '../../../../../shared/utils/number_formats.dart';
 import '../../../../../shared/widgets/health_card.dart';
@@ -73,7 +74,7 @@ class CrossAnalyticsCard extends ConsumerWidget {
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
                     color: c.bg3,
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(context.estilo.radio(14)),
                     border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                   ),
                   child: Column(
@@ -144,7 +145,7 @@ class CrossAnalyticsCard extends ConsumerWidget {
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
                         color: c.bg3,
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(context.estilo.radio(14)),
                         border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                       ),
                       child: Row(
@@ -154,7 +155,7 @@ class CrossAnalyticsCard extends ConsumerWidget {
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                             decoration: BoxDecoration(
                               color: c.isFlat ? c.line2 : c.accent.withValues(alpha: 0.15),
-                              borderRadius: BorderRadius.circular(8),
+                              borderRadius: BorderRadius.circular(context.estilo.radio(8)),
                             ),
                             child: Text(
                               context.l10n.perfilR(NumberFormats.fixed(ins.correlationR, 2)),

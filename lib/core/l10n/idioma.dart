@@ -1,6 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/widgets.dart' show Locale, WidgetsFlutterBinding;
+import 'package:flutter/widgets.dart'
+    show Locale, WidgetsBinding, WidgetsBindingObserver, WidgetsFlutterBinding;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
@@ -30,8 +31,27 @@ Locale localeDe(Idioma preferido, {Locale? delSistema}) {
 /// Locale del sistema a través del binding, para que las pruebas puedan fijarlo.
 Locale _localeDelSistema() => WidgetsFlutterBinding.ensureInitialized().platformDispatcher.locale;
 
+/// El idioma del teléfono, también si cambia con la app abierta.
+class LocaleDelSistema extends Notifier<Locale> with WidgetsBindingObserver {
+  @override
+  Locale build() {
+    final WidgetsBinding binding = WidgetsFlutterBinding.ensureInitialized()..addObserver(this);
+    ref.onDispose(() => binding.removeObserver(this));
+    return _localeDelSistema();
+  }
+
+  @override
+  void didChangeLocales(List<Locale>? locales) => state = _localeDelSistema();
+}
+
+final NotifierProvider<LocaleDelSistema, Locale> localeDelSistemaProvider =
+    NotifierProvider<LocaleDelSistema, Locale>(LocaleDelSistema.new);
+
 Idioma idiomaDeClave(String? clave) =>
     Idioma.values.firstWhere((Idioma i) => i.name == clave, orElse: () => Idioma.sistema);
+
+/// Idioma guardado, leído en `main()` antes del primer fotograma.
+final Provider<Idioma> idiomaInicialProvider = Provider<Idioma>((Ref ref) => Idioma.sistema);
 
 /// Preferencia de idioma, persistida. Al cambiar fija también el formato de
 /// cifras y fechas de `intl` ("82,5" en español y portugués, "82.5" en inglés).
@@ -39,8 +59,14 @@ class IdiomaController extends Notifier<Idioma> {
   @override
   Idioma build() {
     unawaited(_hidratar());
-    _aplicar(Idioma.sistema);
-    return Idioma.sistema;
+    ref.listen(localeDelSistemaProvider, (Locale? antes, Locale ahora) {
+      if (state != Idioma.sistema || antes?.languageCode == ahora.languageCode) return;
+      _aplicar(state);
+      unawaited(_retraducir());
+    });
+    final Idioma inicial = ref.read(idiomaInicialProvider);
+    _aplicar(inicial);
+    return inicial;
   }
 
   Future<void> _hidratar() async {
@@ -52,12 +78,20 @@ class IdiomaController extends Notifier<Idioma> {
         state = idioma;
       }
       // Los alimentos de partida siguen al idioma de la interfaz.
-      await DatabaseSeeder.retraducirSemilla(
-        ref.read(appDatabaseProvider),
-        localeDe(idioma).languageCode,
-      );
+      await _retraducir();
     } on Object {
       // Sin base de datos (pruebas o cierre) se queda el idioma del sistema.
+    }
+  }
+
+  Future<void> _retraducir() async {
+    try {
+      await DatabaseSeeder.retraducirSemilla(
+        ref.read(appDatabaseProvider),
+        localeDe(state).languageCode,
+      );
+    } on Object {
+      // Se reintenta en la próxima apertura.
     }
   }
 
@@ -78,7 +112,10 @@ final NotifierProvider<IdiomaController, Idioma> idiomaControllerProvider =
 
 /// Locale efectivo de la interfaz.
 final Provider<Locale> localeActivoProvider = Provider<Locale>(
-  (Ref ref) => localeDe(ref.watch(idiomaControllerProvider)),
+  (Ref ref) => localeDe(
+    ref.watch(idiomaControllerProvider),
+    delSistema: ref.watch(localeDelSistemaProvider),
+  ),
 );
 
 /// Textos en el idioma activo para servicios sin `BuildContext` (avisos,

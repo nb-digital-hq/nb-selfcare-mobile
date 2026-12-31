@@ -26,25 +26,6 @@ abstract final class ScSpace {
   static const double bottomInset = 120;
 }
 
-/// Radios de esquina del sistema.
-///
-/// En Modo Papel las esquinas se cierran (aspecto de ficha impresa y bordes más
-/// nítidos en la pantalla mate); por eso los componentes usan [ScRadius.cardOf].
-abstract final class ScRadius {
-  static const double card = 20;
-  static const double tile = 16;
-  static const double control = 14;
-  static const double pill = 999;
-
-  static const double paperCard = 14;
-  static const double paperTile = 10;
-  static const double paperControl = 8;
-
-  static double cardOf(ScColors c) => c.isFlat ? paperCard : card;
-  static double tileOf(ScColors c) => c.isFlat ? paperTile : tile;
-  static double controlOf(ScColors c) => c.isFlat ? paperControl : control;
-}
-
 /// Duraciones y curvas de las microinteracciones.
 ///
 /// En Modo Papel (E-Ink) y con "Quitar animaciones" del sistema todas las

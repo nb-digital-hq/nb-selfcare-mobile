@@ -133,6 +133,25 @@ class ClienteDeEscritorio implements SondeadorDePc {
     );
   }
 
+  /// Entrega las casillas marcadas en la compra y recibe la lista y las rutinas.
+  Future<Map<String, Object?>> acompanar({
+    required String nodo,
+    required String credencial,
+    required Map<String, Object?> peticion,
+  }) {
+    if (!identificadorValido(nodo) || !credencialValida(credencial)) {
+      throw const FalloDeEnlace('INVALID_INPUT');
+    }
+    return _peticion(
+      'POST',
+      '/v1/acompanante',
+      datos: peticion,
+      nodo: nodo,
+      token: credencial,
+      limite: 1024 * 1024,
+    );
+  }
+
   /// Avisa al escritorio de los conflictos que este teléfono resolvió quedándose con
   /// la versión del escritorio. Devuelve los registros que el escritorio confirmó.
   Future<List<String>> avisarResoluciones({

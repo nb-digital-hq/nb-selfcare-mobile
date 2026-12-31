@@ -8,6 +8,7 @@ import '../../../../../shared/theme/sc_colors.dart';
 import '../../../../../shared/theme/sc_tokens.dart';
 import '../../../../../shared/widgets/app_icons.dart';
 import '../../../../../shared/widgets/health_card.dart';
+import '../../../../../shared/widgets/palabras_enteras.dart';
 import '../metric_detail_sheet.dart';
 import 'body_metric_catalog.dart';
 
@@ -191,11 +192,13 @@ class _MetricCell extends StatelessWidget {
                   Icon(spec.icon, size: 15, color: c.text3),
                   const SizedBox(width: 6),
                   Expanded(
-                    child: Text(
-                      spec.title,
-                      style: context.type.caption.copyWith(fontSize: 12, color: c.text2),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                    child: PalabrasEnteras(
+                      child: Text(
+                        spec.title,
+                        style: context.type.caption.copyWith(fontSize: 12, color: c.text2),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ),
                 ],

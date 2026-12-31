@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/database/app_database.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/theme/sc_tokens.dart';
 import '../../../../shared/utils/date_formats.dart';
@@ -73,13 +74,13 @@ class JournalMoodPicker extends StatelessWidget {
               child: Material(
                 color: selected == i + 1 ? (c.isFlat ? c.bg3 : c.soft) : (c.isFlat ? c.bg2 : c.bg3),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(ScRadius.tileOf(c) - 4),
+                  borderRadius: BorderRadius.circular(context.estilo.radioFila - 4),
                   side: selected == i + 1
                       ? BorderSide(color: c.isFlat ? c.text : c.accent, width: 2)
-                      : (c.isFlat ? BorderSide(color: c.line2, width: 1.5) : BorderSide.none),
+                      : (context.estilo.borde(c)),
                 ),
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(ScRadius.tileOf(c) - 4),
+                  borderRadius: BorderRadius.circular(context.estilo.radioFila - 4),
                   onTap: () => onChanged(i + 1),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
@@ -183,7 +184,7 @@ class _EntryCard extends StatelessWidget {
       padding: const EdgeInsets.all(ScSpace.m),
       decoration: BoxDecoration(
         color: c.isFlat ? c.bg2 : c.bg3,
-        borderRadius: BorderRadius.circular(ScRadius.tileOf(c) - 4),
+        borderRadius: BorderRadius.circular(context.estilo.radioFila - 4),
         border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
       ),
       child: Column(
@@ -226,7 +227,7 @@ class _EntryCard extends StatelessWidget {
           if (photo != null || legacyPhotoPath != null) ...<Widget>[
             const SizedBox(height: ScSpace.s),
             ClipRRect(
-              borderRadius: BorderRadius.circular(ScRadius.control - 2),
+              borderRadius: BorderRadius.circular(context.estilo.radioControl - 2),
               child: photo != null
                   ? Image.memory(
                       photo,
@@ -258,7 +259,7 @@ class _EntryCard extends StatelessWidget {
               ),
               decoration: BoxDecoration(
                 color: c.isFlat ? c.bg3 : c.bg2,
-                borderRadius: BorderRadius.circular(ScRadius.controlOf(c) - 2),
+                borderRadius: BorderRadius.circular(context.estilo.radioControl - 2),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,

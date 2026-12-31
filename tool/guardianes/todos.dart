@@ -5,6 +5,7 @@ import 'dart:io';
 const List<String> _guardianes = <String>[
   'red',
   'registro',
+  'accesible',
   'secretos',
   'i18n',
   'licencias',

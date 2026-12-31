@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/sc_colors.dart';
-import '../theme/sc_tokens.dart';
+import '../theme/sc_estilo.dart';
 import 'pressable.dart';
 
 /// Tarjeta base del sistema.
 ///
-/// En color: superficie elevada sin borde (la separación la da el tono, no
-/// una línea); si es pulsable, se hunde levemente al tocarla. En Modo Papel: ficha con
+/// Superficie elevada; el contorno y el realce los pone el lenguaje activo.
+/// Si es pulsable, se hunde levemente al tocarla. En Modo Papel: ficha con
 /// borde de tinta de 1,5 px, esquinas más cerradas y sin efectos.
 class HealthCard extends StatelessWidget {
   const HealthCard({
@@ -30,18 +30,26 @@ class HealthCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ScColors c = context.sc;
-    final BorderRadius radius = BorderRadius.circular(ScRadius.cardOf(c));
-    final BorderSide side = c.isFlat
-        ? BorderSide(color: borderColor ?? c.line2, width: 1.5)
-        : (borderColor == null ? BorderSide.none : BorderSide(color: borderColor!));
+    final BorderRadius radius = BorderRadius.circular(context.estilo.radioTarjeta);
+    final BorderSide side = borderColor == null
+        ? context.estilo.borde(c)
+        : BorderSide(color: borderColor!, width: c.isFlat ? 1.5 : 1);
+    final Color fondo = backgroundColor ?? c.bg2;
+    final Gradient? bisel = context.estilo.bisel(c, fondo);
 
     Widget content = Padding(padding: padding, child: child);
+    if (bisel != null) {
+      content = Ink(
+        decoration: BoxDecoration(gradient: bisel),
+        child: content,
+      );
+    }
     if (onTap != null) content = InkWell(onTap: onTap, child: content);
 
     final Widget card = Padding(
       padding: margin,
       child: Material(
-        color: backgroundColor ?? c.bg2,
+        color: fondo,
         shape: RoundedRectangleBorder(borderRadius: radius, side: side),
         clipBehavior: Clip.antiAlias,
         child: content,

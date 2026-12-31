@@ -185,25 +185,31 @@ class _MacroWideRow extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: <Widget>[
-            Expanded(child: Text(label, style: context.type.label)),
-            Text.rich(
-              TextSpan(
-                children: <InlineSpan>[
-                  TextSpan(
-                    text: NumberFormats.group(currentG),
-                    style: context.type.metricS.copyWith(fontSize: 16),
-                  ),
-                  TextSpan(
-                    text: ' / ${targetG.round()} g',
-                    style: context.type.caption.copyWith(color: c.text3),
-                  ),
-                ],
+        SizedBox(
+          width: double.infinity,
+          // Con la letra muy ampliada la cifra baja de línea en vez de desbordar.
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.end,
+            spacing: ScSpace.s,
+            children: <Widget>[
+              Text(label, style: context.type.label),
+              Text.rich(
+                TextSpan(
+                  children: <InlineSpan>[
+                    TextSpan(
+                      text: NumberFormats.group(currentG),
+                      style: context.type.metricS.copyWith(fontSize: 16),
+                    ),
+                    TextSpan(
+                      text: ' / ${targetG.round()} g',
+                      style: context.type.caption.copyWith(color: c.text3),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
         const SizedBox(height: ScSpace.s - 2),
         ScProgressBar(value: ratio, color: barColor, height: 7),

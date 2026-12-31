@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/platform/plataforma.dart';
 import '../../../shared/theme/sc_colors.dart';
+import '../../../shared/theme/sc_estilo.dart';
 import '../../../shared/theme/sc_theme.dart';
 import '../../../shared/theme/sc_tokens.dart';
 import '../../../shared/theme/theme_controller.dart';
@@ -191,7 +192,7 @@ class _Tema extends StatelessWidget {
       child: Material(
         color: activo && !c.isFlat ? c.soft : c.bg2,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(ScRadius.tileOf(c)),
+          borderRadius: BorderRadius.circular(context.estilo.radioFila),
           side: borde,
         ),
         clipBehavior: Clip.antiAlias,

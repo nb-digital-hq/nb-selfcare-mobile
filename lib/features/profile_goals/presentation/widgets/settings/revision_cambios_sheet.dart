@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../../core/l10n/l10n.dart';
 import '../../../../../core/sync/campos_sincronizacion.dart';
 import '../../../../../shared/theme/sc_colors.dart';
+import '../../../../../shared/theme/sc_estilo.dart';
 import '../../../../../shared/theme/sc_theme.dart';
 import '../../../application/enlace_pc.dart';
 
@@ -127,7 +128,7 @@ class _Tarjeta extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: c.bg2,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(context.estilo.radio(16)),
         border: Border.all(color: c.line),
       ),
       child: Column(

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/database/app_database.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/utils/biometric_formulas.dart';
 import '../../../../shared/utils/number_formats.dart';
@@ -135,7 +136,7 @@ class _ManualWeighInSheetState extends State<ManualWeighInSheet> {
                 height: 42,
                 decoration: BoxDecoration(
                   color: c.soft,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(context.estilo.radio(14)),
                   border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                 ),
                 child: Icon(AppIcons.bascula, color: c.accent, size: 22),
@@ -213,7 +214,7 @@ class _ManualWeighInSheetState extends State<ManualWeighInSheet> {
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: c.bg3,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(context.estilo.radio(14)),
                 border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
               ),
               child: Row(
@@ -272,13 +273,13 @@ class _StepChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final ScColors c = context.sc;
     return InkWell(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(context.estilo.radio(12)),
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
           color: c.bg3,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(context.estilo.radio(12)),
           border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
         ),
         child: Text(

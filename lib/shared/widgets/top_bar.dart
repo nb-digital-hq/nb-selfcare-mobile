@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/sc_colors.dart';
+import '../theme/sc_estilo.dart';
 import '../theme/sc_theme.dart';
 import '../theme/sc_tokens.dart';
 import '../utils/responsive.dart';
@@ -137,7 +138,7 @@ class TopBarAction extends StatelessWidget {
         backgroundColor: c.isFlat ? Colors.transparent : c.bg3,
         foregroundColor: c.text,
         fixedSize: const Size(44, 44),
-        side: c.isFlat ? BorderSide(color: c.line2, width: 1.5) : BorderSide.none,
+        side: context.estilo.borde(c),
       ),
       icon: Icon(icon, size: 21),
     );

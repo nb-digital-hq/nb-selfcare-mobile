@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 
 class MacroDetailBox extends StatelessWidget {
@@ -27,7 +28,7 @@ class MacroDetailBox extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: c.bg2,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(context.estilo.radio(14)),
         border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
       ),
       child: Column(
@@ -77,9 +78,9 @@ class GramStepButton extends StatelessWidget {
     final ScColors c = context.sc;
     return Material(
       color: c.bg3,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(context.estilo.radio(12)),
       child: InkWell(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(context.estilo.radio(12)),
         onTap: () {
           unawaited(HapticFeedback.selectionClick());
           onTap();
@@ -87,7 +88,7 @@ class GramStepButton extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 13),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(context.estilo.radio(12)),
             border: Border.all(color: c.isFlat ? c.line2 : c.line, width: c.isFlat ? 1.4 : 1.0),
           ),
           child: Text(

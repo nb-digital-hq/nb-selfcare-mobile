@@ -8,6 +8,7 @@ import '../../../../../core/database/app_database.dart';
 import '../../../../../core/domain/enums.dart';
 import '../../../../../core/l10n/l10n.dart';
 import '../../../../../shared/theme/sc_colors.dart';
+import '../../../../../shared/theme/sc_estilo.dart';
 import '../../../../../shared/theme/sc_theme.dart';
 import '../../../../../shared/utils/number_formats.dart';
 import '../../../../../shared/widgets/app_icons.dart';
@@ -102,6 +103,7 @@ class _EditGoalsSheetState extends ConsumerState<EditGoalsSheet> {
                   ),
                 ),
                 IconButton(
+                  tooltip: context.l10n.commonClose,
                   icon: Icon(AppIcons.close, color: c.text2),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
@@ -139,7 +141,7 @@ class _EditGoalsSheetState extends ConsumerState<EditGoalsSheet> {
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   color: c.bg3,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(context.estilo.radio(14)),
                   border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                 ),
                 child: Column(

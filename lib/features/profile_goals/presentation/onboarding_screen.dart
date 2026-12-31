@@ -10,6 +10,7 @@ import '../../../core/domain/care_enums.dart';
 import '../../../core/domain/enums.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../shared/theme/sc_colors.dart';
+import '../../../shared/theme/sc_estilo.dart';
 import '../../../shared/theme/sc_theme.dart';
 import '../../../shared/theme/sc_tokens.dart';
 import '../../../shared/theme/theme_controller.dart';
@@ -175,7 +176,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                 height: 6,
                                 decoration: BoxDecoration(
                                   color: i <= _step ? (c.isFlat ? c.text : c.accent) : c.bg3,
-                                  borderRadius: BorderRadius.circular(ScRadius.pill),
+                                  borderRadius: BorderRadius.circular(ScEstilo.pildora),
                                   border: c.isFlat ? Border.all(color: c.line2) : null,
                                 ),
                               ),

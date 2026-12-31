@@ -23,6 +23,11 @@ Balance de energía (lo comido frente a tu meta y lo ganado entrenando), proteí
 y fibra, grado de procesamiento (NOVA), el balance de la semana, las comidas del día y el agua. Toca un registro
 para cambiar los gramos o moverlo a otra comida; desliza o usa el menú para borrarlo, con Deshacer.
 
+## Lista de la compra
+
+Con el ordenador vinculado llega la compra del plan de esta semana y la siguiente, ordenada por pasillos. También puedes
+añadir lo tuyo. Funciona sin conexión y lo marcado vuelve al ordenador al sincronizar.
+
 ## Agua
 
 +250 ml, +500 ml o un vaso a medida, en Inicio o en Comida. Cumplir la meta da 15 monedas.

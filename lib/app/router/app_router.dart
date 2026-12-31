@@ -3,7 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/database/app_database.dart';
+import '../../core/navegacion/enlace_suite.dart';
 import '../../core/navegacion/persistencia.dart';
+import '../../features/acompanante/presentation/compra_screen.dart';
+import '../../features/acompanante/presentation/rutinas_screen.dart';
 import '../../features/body_metrics/presentation/cuerpo_screen.dart';
 import '../../features/care/presentation/cuidado_screen.dart';
 import '../../features/fasting/presentation/fasting_screen.dart';
@@ -85,6 +88,10 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
     initialLocation: MemoriaDeNavegacion.ramaInicial,
     refreshListenable: notifier,
     redirect: (BuildContext context, GoRouterState state) {
+      // Enlaces `nb-selfcare://` de la suite (NB Spotlight, tablero de NB Hub): se traducen
+      // antes que nada; la regla de bienvenida de abajo se aplica en la siguiente pasada.
+      final String? enlace = rutaDesdeEnlaceSuite(state.uri);
+      if (enlace != null) return enlace;
       if (notifier.isLoading) return null;
 
       final bool hasProfile = notifier.hasProfile;
@@ -189,6 +196,20 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
         path: '/onboarding',
         pageBuilder: (BuildContext context, GoRouterState state) =>
             const MaterialPage(child: OnboardingScreen()),
+      ),
+
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: '/compra',
+        pageBuilder: (BuildContext context, GoRouterState state) =>
+            const MaterialPage(child: CompraScreen()),
+      ),
+
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: '/rutinas',
+        pageBuilder: (BuildContext context, GoRouterState state) =>
+            const MaterialPage(child: RutinasScreen()),
       ),
 
       GoRoute(

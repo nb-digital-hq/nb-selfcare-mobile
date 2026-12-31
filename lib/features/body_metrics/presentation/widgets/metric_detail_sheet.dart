@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/widgets/app_icons.dart';
 import '../../../../shared/widgets/sheet.dart';
@@ -57,7 +58,7 @@ class BiometricMetricDetailSheet extends StatelessWidget {
                 height: 46,
                 decoration: BoxDecoration(
                   color: c.soft,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(context.estilo.radio(14)),
                   border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                 ),
                 child: Icon(spec.icon, color: c.accent, size: 22),
@@ -110,7 +111,7 @@ class BiometricMetricDetailSheet extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: c.bg3,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(context.estilo.radio(18)),
               border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
             ),
             child: Column(
@@ -167,7 +168,7 @@ class BiometricMetricDetailSheet extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: c.bg3,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(context.estilo.radio(14)),
               border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
             ),
             child: Column(

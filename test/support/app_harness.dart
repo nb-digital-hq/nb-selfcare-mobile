@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,6 +11,7 @@ import 'package:nb_selfcare/core/clock/clock.dart';
 import 'package:nb_selfcare/core/database/app_database.dart';
 import 'package:nb_selfcare/core/database/seeder/database_seeder.dart';
 import 'package:nb_selfcare/core/domain/enums.dart';
+import 'package:nb_selfcare/core/l10n/idioma.dart';
 import 'package:nb_selfcare/features/body_metrics/application/weigh_in_service.dart';
 import 'package:nb_selfcare/features/fasting/application/fasting_service.dart';
 import 'package:nb_selfcare/features/journal/application/journal_service.dart';
@@ -17,6 +20,7 @@ import 'package:nb_selfcare/features/nutrition_hydration/application/hydration_s
 import 'package:nb_selfcare/features/profile_goals/application/onboarding_service.dart';
 import 'package:nb_selfcare/shared/theme/theme_controller.dart';
 
+import 'entrega_del_pc.dart';
 import 'test_container.dart';
 
 /// Arnés de la app completa (router, tema, base de datos sembrada) para pruebas
@@ -59,6 +63,28 @@ Future<void> seedHarness(AppDatabase db, SeedProfile profile, String themeKey) a
       );
   first.dispose();
   if (profile == SeedProfile.fresh) return;
+
+  final bool extremo = profile == SeedProfile.extreme;
+  await db.writeUiPreference(
+    'acompanante.pc',
+    jsonEncode(
+      extremo
+          ? entregaDelPc(
+              nombreArroz: 'Arroz integral de grano largo cultivado en terrazas inundadas a mano',
+              rutina: 'Entrenamientointerminabledefuerza y movilidad para toda la semana',
+            )
+          : entregaDelPc(),
+    ),
+  );
+  if (extremo) {
+    await db.writeUiPreference(
+      'acompanante.propios',
+      jsonEncode(<Object?>[
+        for (int i = 0; i < 60; i++)
+          <String, Object?>{'texto': 'Producto anotado a mano número $i', 'comprado': i.isEven},
+      ]),
+    );
+  }
 
   final int days = profile == SeedProfile.extreme ? 60 : 30;
   for (int d = days; d >= 1; d--) {
@@ -155,6 +181,7 @@ Future<ProviderContainer> pumpHarness(
   required String route,
   Size size = const Size(393, 873),
   double textScale = 1,
+  String? idioma,
 }) async {
   tester.view.physicalSize = size * 2;
   tester.view.devicePixelRatio = 2;
@@ -167,6 +194,7 @@ Future<ProviderContainer> pumpHarness(
       overrides: [
         appDatabaseProvider.overrideWithValue(db),
         clockProvider.overrideWithValue(Clock.fixed(harnessNow)),
+        if (idioma != null) localeActivoProvider.overrideWithValue(Locale(idioma)),
       ],
       child: const NbSelfcareApp(),
     ),

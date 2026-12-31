@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pulso Nocturno, el tema predeterminado: solo la vista previa y lo que tarda la app en mandar el suyo. -->
+<resources>
+    <color name="widget_fondo">#211719</color>
+    <color name="widget_alta">#4A3438</color>
+    <color name="widget_texto">#F7EFF0</color>
+    <color name="widget_texto2">#CBB8BB</color>
+    <color name="widget_acento">#F06C72</color>
+    <color name="widget_tinta">#161011</color>
+</resources>

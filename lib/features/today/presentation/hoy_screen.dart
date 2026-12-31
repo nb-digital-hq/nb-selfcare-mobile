@@ -9,6 +9,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/navegacion/persistencia.dart';
 import '../../../core/services/text_assistant.dart';
 import '../../../shared/theme/sc_colors.dart';
+import '../../../shared/theme/sc_estilo.dart';
 import '../../../shared/theme/sc_tokens.dart';
 import '../../../shared/utils/current_date_provider.dart';
 import '../../../shared/utils/date_time_extensions.dart';
@@ -72,7 +73,7 @@ class _HoyScreenState extends ConsumerState<HoyScreen> {
     final AsyncValue<TodayOverview> overview = ref.watch(todayOverviewProvider(today.dateKey));
 
     return Scaffold(
-      backgroundColor: c.bg,
+      backgroundColor: context.estilo.fondoRaiz(c),
       body: overview.when(
         data: (TodayOverview data) => _buildContent(context, data),
         loading: () => const Center(child: CircularProgressIndicator()),

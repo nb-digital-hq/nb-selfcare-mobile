@@ -4,6 +4,7 @@ import '../../../core/database/app_database.dart';
 import '../../../core/database/daos/care_dao.dart';
 import '../../../core/database/daos/supplement_dao.dart';
 import '../../../core/domain/care_enums.dart';
+import '../../../core/services/lectura_books.dart';
 import '../../../shared/utils/current_date_provider.dart';
 import '../../../shared/utils/date_time_extensions.dart';
 import '../../profile_goals/application/profile_queries.dart';
@@ -126,6 +127,16 @@ final todayHabitsProvider = Provider.family<List<({CustomHabit habit, bool done}
       if (TreatmentSchedule.appliesOn(h.daysOfWeekBitmask, weekday))
         (habit: h, done: done.contains(h.id)),
   ];
+});
+
+/// La lectura de NB Books para el día [dateKey]: solo hoy (no hay histórico de otros
+/// días) y solo con la función encendida en Configuración → NB Hub.
+final lecturaDelDiaProvider = Provider.autoDispose.family<LecturaHoy?, String>((
+  Ref ref,
+  String dateKey,
+) {
+  if (dateKey != ref.watch(currentDateKeyProvider)) return null;
+  return ref.watch(lecturaBooksHoyProvider).value;
 });
 
 // -----------------------------------------------------------------------------
@@ -364,11 +375,17 @@ final careTodaySummaryProvider = Provider.family<CareTodaySummary, String>((
   final List<TodayDose> pending = doses
       .where((TodayDose d) => d.slot.status == DoseStatus.pending)
       .toList();
+  // «Leer» de NB Books cuenta como un hábito más del día, igual que en el escritorio.
+  final LecturaHoy? leer = modules.contains(CareModule.habits)
+      ? ref.watch(lecturaDelDiaProvider(dateKey))
+      : null;
   return CareTodaySummary(
     dosesPending: pending.length,
     dosesTotal: doses.length,
     nextDose: pending.firstOrNull,
-    habitsDone: habits.where((({CustomHabit habit, bool done}) h) => h.done).length,
-    habitsTotal: habits.length,
+    habitsDone:
+        habits.where((({CustomHabit habit, bool done}) h) => h.done).length +
+        (leer?.hecho ?? false ? 1 : 0),
+    habitsTotal: habits.length + (leer == null ? 0 : 1),
   );
 });

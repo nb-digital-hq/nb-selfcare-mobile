@@ -28,6 +28,13 @@ class Memoria implements AlmacenSeguroDeEnlace {
 
 /// Escritorio simulado: responde un ciclo vacío y registra el orden de las llamadas.
 class CanalSintetico implements CanalDeSincronizacion {
+  @override
+  Future<Map<String, Object?>> acompanar({
+    required String nodo,
+    required String credencial,
+    required Map<String, Object?> peticion,
+  }) async => throw const FalloDeEnlace('UNSUPPORTED');
+
   CanalSintetico(this.avisar);
   final Future<List<String>> Function(List<String>) avisar;
   final llamadas = <String>[];

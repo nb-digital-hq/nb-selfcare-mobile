@@ -4470,11 +4470,11 @@
   "quitAdd": "Añadir",
   "quitEmptyTitle": "Empieza hoy, a tu ritmo",
   "quitEmptyBody": "Elige un hábito de la lista o escribe el tuyo. Verás cuánto llevas, lo que recupera tu cuerpo, el dinero que ahorras y cada hito que superas.",
-  "quitPrivacyNote": "Tus contadores se quedan en este teléfono, como todo en NB SelfCare.",
+  "quitPrivacyNote": "Tus contadores se quedan en tus equipos: aquí y, si lo vinculas, en tu ordenador.",
   "quitNotFound": "Este contador ya no existe.",
   "quitNewTitle": "Nuevo contador",
   "quitEditTitle": "Editar contador",
-  "quitNewBody": "Nada de lo que escribas sale del teléfono.",
+  "quitNewBody": "Lo que escribas solo lo ves tú.",
   "quitWhat": "¿Qué quieres dejar?",
   "quitCustomName": "Nombre del hábito",
   "quitCustomNameHint": "Ej.: comer de noche, comprar por impulso…",
@@ -5439,10 +5439,10 @@
   "settingsLanguageSystem": "El del teléfono",
   "pcTitulo": "Tu ordenador",
   "pcSubtitulo": "Sincroniza con NB SelfCare de escritorio, sin nube",
-  "pcExplicacion": "Abre NB SelfCare en el ordenador, ve a Ajustes > Teléfono y escanea el código. Los datos viajan cifrados por tu red local; nada pasa por internet.",
+  "pcExplicacion": "Abre NB SelfCare en el ordenador, pulsa Dispositivos en la barra superior y escanea el código. Los datos viajan cifrados por tu red local; nada pasa por internet.",
   "pcVincular": "Vincular con el ordenador",
   "pcEscanearTitulo": "Escanea el código del ordenador",
-  "pcEscanearAyuda": "Lo encuentras en NB SelfCare de escritorio, en Ajustes > Teléfono.",
+  "pcEscanearAyuda": "Lo encuentras en NB SelfCare de escritorio, en Dispositivos, en la barra superior.",
   "pcVinculado": "Vinculado",
   "pcUltima": "Última sincronización: {cuando}",
   "@pcUltima": {
@@ -5487,8 +5487,223 @@
   "pcErrorPermiso": "El ordenador ya no autoriza este teléfono. Vuelve a vincularlo.",
   "pcConCodigo": "Usar código en texto",
   "pcCodigoTitulo": "Código del ordenador",
-  "pcCodigoAyuda": "Pega el código que muestra el ordenador en Ajustes > Teléfono.",
+  "pcCodigoAyuda": "Pega el código que muestra el ordenador en Dispositivos, en la barra superior.",
   "pcCodigoVincular": "Vincular",
+  "lenguajeTitulo": "Lenguaje de diseño",
+  "lenguajeTonal": "Tonal",
+  "lenguajeSuave": "Suave",
+  "lenguajeNitido": "Nítido",
+  "lenguajeTonalNota": "Superficies de color y formas redondeadas.",
+  "lenguajeSuaveNota": "Tarjetas con trazo fino y cápsulas suaves.",
+  "lenguajeNitidoNota": "Fondo continuo, esquinas rectas y barra de acento.",
+  "acompananteVincular": "Vincular mi ordenador",
+  "compraTitulo": "Lista de la compra",
+  "compraAccesoVacia": "Anota lo que falta y márcalo en la tienda",
+  "compraFaltan": "{n, plural, =0{Todo comprado} =1{Falta 1 producto} other{Faltan {n} productos}}",
+  "@compraFaltan": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "compraAvance": "{hechos} de {total} en el carrito",
+  "@compraAvance": {
+    "placeholders": {
+      "hechos": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "compraTodo": "Lo tienes todo",
+  "compraSemanaDel": "Semana del {fecha}",
+  "@compraSemanaDel": {
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "compraProteinas": "Carnes, pescado y huevos",
+  "compraLacteos": "Lácteos",
+  "compraFrutas": "Frutas y verduras",
+  "compraCereales": "Cereales y pan",
+  "compraLegumbres": "Legumbres",
+  "compraDespensa": "Despensa",
+  "compraAnadido": "Lo que añades tú",
+  "compraAnadirPista": "Papel, café, detergente…",
+  "compraAnadir": "Añadir a la lista",
+  "compraQuitar": "Quitar {nombre}",
+  "@compraQuitar": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "compraQuitarComprado": "Quitar lo comprado",
+  "compraQuitado": "Quitado de la lista",
+  "compraSinPlan": "Planifica la semana en NB SelfCare del ordenador y aquí aparecerá lo que hay que comprar.",
+  "compraSinPc": "Si vinculas NB SelfCare del ordenador, la compra del plan de la semana llega sola.",
+  "rutinasTitulo": "Rutinas",
+  "rutinasAccesoVacia": "Sigue a la figura, a tu ritmo",
+  "rutinaHoy": "Hoy: {nombre} · unos {min} min",
+  "@rutinaHoy": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "rutinaHoyToca": "Hoy",
+  "rutinasTuyas": "Tus rutinas",
+  "rutinasListas": "Listas para empezar",
+  "rutinasSinRutinas": "Crea una rutina en NB SelfCare del ordenador y podrás hacerla aquí.",
+  "rutinasSinPc": "Las rutinas que crees en NB SelfCare del ordenador llegan aquí al vincularlo.",
+  "rutinaPrimeros": "Primeros pasos",
+  "rutinaPrimerosNota": "Todo el cuerpo, sin material.",
+  "rutinaMancuernas": "Fuerza con mancuernas",
+  "rutinaMancuernasNota": "Tres días con un par de mancuernas.",
+  "rutinaMovilidad": "Movilidad suave",
+  "rutinaMovilidadNota": "Estiramientos para soltar la espalda.",
+  "rutinaActivar": "Diez minutos y listo",
+  "rutinaActivarNota": "Corta y enérgica, de lunes a viernes.",
+  "rutinaMinutos": "unos {min} min",
+  "@rutinaMinutos": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "rutinaMinutosReales": "{min} min",
+  "@rutinaMinutosReales": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "rutinaSeries": "{n, plural, =1{1 serie} other{{n} series}}",
+  "@rutinaSeries": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rutinaRepeticiones": "{n, plural, =1{1 repetición} other{{n} repeticiones}}",
+  "@rutinaRepeticiones": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rutinaSegundos": "{n} segundos",
+  "@rutinaSegundos": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "rutinaEmpezar": "Empezar rutina",
+  "rutinaDescansa": "Descansa",
+  "rutinaSerie": "Serie {a} de {b}",
+  "@rutinaSerie": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "rutinaViene": "Sigue: {nombre}, serie {a} de {b}",
+  "@rutinaViene": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      },
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "rutinaSeguridad": "Si un movimiento duele, sáltalo.",
+  "rutinaHecha": "Hecha",
+  "rutinaAnterior": "Paso anterior",
+  "rutinaSaltar": "Saltar esta serie",
+  "rutinaSaltarDescanso": "Saltar el descanso",
+  "rutinaComoFue": "¿Cómo la sentiste? Se guarda como entrenamiento.",
+  "rutinaGuardar": "Guardar entrenamiento",
+  "rutinaSinGuardar": "Salir sin guardar",
+  "widgetsTitulo": "Widgets de inicio",
+  "widgetsNota": "Agua, ayuno y tomas sin abrir la app",
+  "widgetsAMano": "Mantén pulsada la pantalla de inicio, abre «Widgets» y busca NB SelfCare.",
+  "widgetAgua": "Agua",
+  "widgetAguaNota": "Lo que llevas hoy y dos vasos a un toque",
+  "widgetAguaDe": "de {n} ml",
+  "@widgetAguaDe": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetAguaHecho": "Meta de hoy cumplida",
+  "widgetAyuno": "Ayuno",
+  "widgetAyunoNota": "El tiempo en curso y a qué hora cumples la meta",
+  "widgetAyunoMeta": "{horas} h a las {hora}",
+  "@widgetAyunoMeta": {
+    "placeholders": {
+      "horas": {
+        "type": "String"
+      },
+      "hora": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetAyunoHecho": "Meta de {horas} h cumplida",
+  "@widgetAyunoHecho": {
+    "placeholders": {
+      "horas": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetAyunoSin": "Sin ayuno en curso. Toca para empezar.",
+  "widgetTomas": "Tomas de hoy",
+  "widgetTomasNota": "Tus medicamentos y suplementos, con su casilla",
+  "widgetTomasVacio": "Añade un medicamento o suplemento en Cuidado y aquí verás sus tomas.",
+  "widgetTomasMarcar": "Marcar {n} como tomado",
+  "@widgetTomasMarcar": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetTomasHecha": "{n}, resuelto",
+  "@widgetTomasHecha": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "temasTitle": "Temas",
   "temasTileHint": "Cien temas de la suite, con los de NB SelfCare primero",
   "temasPersonales": "Personales",
@@ -5502,7 +5717,97 @@
   },
   "hubTileHint": "Continuidad con tu ordenador y estado del vínculo",
   "hubEstadoTitulo": "Continuidad con el ordenador",
-  "hubEstadoTexto": "NB SelfCare se sincroniza con su versión de escritorio por tu red local, cifrado y sin nube. El vínculo único de la suite (NB Mesh) se gestiona desde NB Hub y aparecerá aquí cuando lo actives.",
+  "hubEstadoTexto": "NB SelfCare se sincroniza con su versión de escritorio por tu red local, cifrado y sin nube. El vínculo único de la suite (NB Mesh) lo gestiona NB Hub Mobile; este enlace propio sigue funcionando sin él.",
   "hubEstadoVinculado": "Estado: vinculado con el ordenador",
-  "hubEstadoSinVincular": "Estado: sin vincular"
+  "hubEstadoSinVincular": "Estado: sin vincular",
+  "hubSuiteTitulo": "En el ecosistema de NB Hub",
+  "hubSuiteTablero": "Tus metas del día, el anillo del día, la racha y el estado de las copias llegan al tablero de NB Hub desde NB SelfCare de escritorio, con lo que sincronizas con él. Nunca se publican tratamientos, tomas, síntomas, diario ni medidas del cuerpo.",
+  "hubSuiteAgenda": "Tus chequeos preventivos y el ayuno en curso aparecen en la Agenda de Vida, y la búsqueda de toda la suite encuentra alimentos, recetas y ejercicios.",
+  "hubSuiteEnlaces": "Los resultados de NB SelfCare en NB Hub Mobile abren esta app directamente en la sección que corresponde.",
+  "permissionOpenSettings": "Abrir ajustes",
+  "permissionDeniedCamera": "NB SelfCare no tiene permiso de cámara. Actívalo en los ajustes de la app para escanear códigos.",
+  "permissionDeniedNotifications": "Las notificaciones están desactivadas: los avisos no se verán. Actívalas en los ajustes de la app.",
+  "permissionDeniedExactAlarms": "Sin alarmas exactas los recordatorios pueden llegar con unos minutos de retraso.",
+  "permissionDeniedMicrophone": "NB SelfCare no tiene permiso de micrófono. Actívalo en los ajustes de la app para dictar.",
+  "cuerpoScalePermissionDenied": "NB SelfCare no tiene permiso de dispositivos cercanos (Bluetooth). Concédelo en los ajustes de la app para leer la báscula.",
+  "hubSoundTitulo": "Música de NB Sound",
+  "hubSoundTexto": "Usa tus playlists de NB Sound para entrenar o respirar. Solo se ven nombres y número de canciones.",
+  "hubSoundActivar": "Usar playlists de NB Sound",
+  "hubSoundAusente": "Requiere NB Sound instalado en este teléfono.",
+  "hubSoundApagado": "Activa «Compartir playlists con apps de la suite» en NB Sound.",
+  "hubSoundSinPermiso": "NB Sound no permitió el acceso.",
+  "hubSoundVacio": "NB Sound no tiene playlists.",
+  "hubSoundCanciones": "{n} canciones",
+  "@hubSoundCanciones": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hubSoundReproducir": "Reproducir en NB Sound",
+  "hubBooksTitulo": "Hábito «Leer» con NB Books",
+  "hubBooksTexto": "Cuenta lo que lees en NB Books como el hábito «Leer» del día: su meta diaria o, sin meta, 10 minutos. Solo se ven los minutos y la racha.",
+  "hubBooksActivar": "Contar la lectura de NB Books",
+  "hubBooksAusente": "Requiere NB Books instalado en este teléfono.",
+  "hubBooksSinPermiso": "NB Books no permitió el acceso.",
+  "hubBooksSinDatos": "NB Books aún no tiene lectura: ábrelo y lee un rato.",
+  "hubBooksHoy": "Hoy: {min} de {meta} min · {dias, plural, =1{racha de 1 día} other{racha de {dias} días}}",
+  "@hubBooksHoy": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "meta": {
+        "type": "int"
+      },
+      "dias": {
+        "type": "int"
+      }
+    }
+  },
+  "careHabitRead": "Leer",
+  "careHabitReadAuto": "Lo marca NB Books: {min} de {meta} min hoy.",
+  "@careHabitReadAuto": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "meta": {
+        "type": "int"
+      }
+    }
+  },
+  "foodRestar25": "Restar 25 g",
+  "foodSumar25": "Sumar 25 g",
+  "careHabitIconName": "{clave, select, tooth{Manos} sun{Sol} leaf{Hoja} book{Libro} walk{Caminar} drop{Gota} heart{Corazón} bed{Dormir} phone_off{Sin teléfono} other{Destellos}}",
+  "@careHabitIconName": {
+    "placeholders": {
+      "clave": {
+        "type": "String"
+      }
+    }
+  },
+  "backupAutoTitle": "Las que se hacen solas",
+  "backupAutoNone": "Todavía no hay ninguna. La app hace una al día.",
+  "backupAutoHint": "Una al día. Se conservan las {n} últimas en este teléfono.",
+  "backupTapToRestore": "Toca para recuperarla",
+  "backupBeforeRestore": "Lo que tenías antes de la última restauración",
+  "backupRestoreSavedTitle": "¿Recuperar esta copia?",
+  "backupRestoreSavedBody": "Tus datos volverán a como estaban el {cuando}. Lo que tienes ahora se guarda antes, por si quieres volver.",
+  "backupRestoreSavedAction": "Recuperar",
+  "@backupAutoHint": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@backupRestoreSavedBody": {
+    "placeholders": {
+      "cuando": {
+        "type": "String"
+      }
+    }
+  }
 }

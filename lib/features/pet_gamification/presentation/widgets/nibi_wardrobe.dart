@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_tokens.dart';
 import '../../../../shared/widgets/app_icons.dart';
 import '../../../../shared/widgets/pressable.dart';
@@ -132,7 +133,7 @@ class HabitatThumb extends StatelessWidget {
   Widget build(BuildContext context) {
     final ScColors c = context.sc;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(ScRadius.controlOf(c)),
+      borderRadius: BorderRadius.circular(context.estilo.radioControl),
       child: SizedBox(
         width: width,
         height: height,
@@ -194,7 +195,7 @@ class _Tile extends StatelessWidget {
           child: Material(
             color: c.isFlat ? c.bg2 : c.bg3,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(ScRadius.tileOf(c)),
+              borderRadius: BorderRadius.circular(context.estilo.radioFila),
               side: BorderSide(
                 color: selected
                     ? (c.isFlat ? c.text : c.accent)

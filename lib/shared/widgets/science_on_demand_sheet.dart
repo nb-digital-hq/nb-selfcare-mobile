@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/l10n.dart';
 import '../theme/sc_colors.dart';
+import '../theme/sc_estilo.dart';
 import '../theme/sc_theme.dart';
 import '../utils/number_formats.dart';
 import 'app_icons.dart';
@@ -102,7 +103,7 @@ class ScienceOnDemandSheet extends StatelessWidget {
                 height: 44,
                 decoration: BoxDecoration(
                   color: c.accent.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(context.estilo.radio(12)),
                   border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                 ),
                 child: Icon(spec.icon, color: c.accent, size: 24),
@@ -144,6 +145,7 @@ class ScienceOnDemandSheet extends StatelessWidget {
                 ),
               ),
               IconButton(
+                tooltip: context.l10n.commonClose,
                 icon: Icon(AppIcons.close, color: c.text2),
                 onPressed: () => Navigator.of(context).pop(),
               ),
@@ -156,7 +158,7 @@ class ScienceOnDemandSheet extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: c.soft,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(context.estilo.radio(12)),
               border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : Border.all(color: c.line),
             ),
             child: Row(
@@ -214,7 +216,7 @@ class ScienceOnDemandSheet extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               decoration: BoxDecoration(
                 color: c.bg,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(context.estilo.radio(10)),
                 border: Border.all(color: c.isFlat ? c.line2 : c.line),
               ),
               child: Text(

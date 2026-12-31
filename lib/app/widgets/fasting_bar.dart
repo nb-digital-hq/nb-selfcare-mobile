@@ -11,6 +11,7 @@ import '../../core/l10n/l10n.dart';
 import '../../features/fasting/application/fasting_queries.dart';
 import '../../features/fasting/presentation/metabolic_phase_l10n.dart';
 import '../../shared/theme/sc_colors.dart';
+import '../../shared/theme/sc_estilo.dart';
 import '../../shared/theme/sc_tokens.dart';
 import '../../shared/widgets/app_icons.dart';
 import '../../shared/widgets/progress_ring.dart';
@@ -83,7 +84,7 @@ class _FastingBarState extends ConsumerState<FastingBar> {
         child: Material(
           color: c.bg2,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(ScRadius.tileOf(c)),
+            borderRadius: BorderRadius.circular(context.estilo.radioFila),
             side: BorderSide(color: c.isFlat ? c.line2 : c.line, width: c.isFlat ? 1.5 : 1),
           ),
           clipBehavior: Clip.antiAlias,

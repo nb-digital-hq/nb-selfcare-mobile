@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/l10n/l10n.dart';
 import '../../../../../shared/theme/sc_colors.dart';
+import '../../../../../shared/theme/sc_estilo.dart';
 import '../../../../../shared/theme/sc_theme.dart';
 import '../../../../../shared/widgets/app_icons.dart';
 
@@ -19,7 +20,7 @@ class CustomizationBanner extends StatelessWidget {
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: c.isFlat ? c.bg2 : c.soft,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(context.estilo.radio(18)),
           border: Border.all(
             color: c.isFlat ? c.line2 : c.accent.withValues(alpha: 0.45),
             width: 1.5,

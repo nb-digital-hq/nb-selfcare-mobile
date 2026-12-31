@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:drift/drift.dart' hide isNull;
+import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nb_selfcare/core/database/app_database.dart';
@@ -471,6 +471,11 @@ void main() {
         }
       }
       expect(estados, unorderedEquals(['primero', 'segundo']));
+
+      // Y la más reciente se puede recuperar: deshace la última restauración.
+      final antes = await serviceFor(target).estadoAnterior();
+      expect(antes, isNotNull);
+      expect(await serviceFor(target).restoreDatabaseFromFile(antes!.path), isTrue);
     },
   );
 

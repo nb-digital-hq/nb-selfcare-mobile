@@ -4,6 +4,7 @@ import '../../../../../shared/theme/sc_colors.dart';
 import '../../../../../shared/theme/sc_tokens.dart';
 import '../../../../../shared/widgets/card_header.dart';
 import '../../../../../shared/widgets/health_card.dart';
+import '../../../../../shared/widgets/palabras_enteras.dart';
 import '../../../../../shared/widgets/progress_bar.dart';
 
 /// Esqueleto común de las tarjetas de métrica de Hoy: rótulo de color, cifra
@@ -54,19 +55,21 @@ class BentoMetricCard extends StatelessWidget {
         metric,
         if (caption != null) ...<Widget>[
           const SizedBox(height: ScSpace.xs + 2),
-          Text(
-            caption!,
-            style: captionEmphasis
-                ? type.caption.copyWith(
-                    color: c.isFlat ? c.text : tone,
-                    fontWeight: FontWeight.w700,
-                  )
-                : type.caption,
+          PalabrasEnteras(
+            child: Text(
+              caption!,
+              style: captionEmphasis
+                  ? type.caption.copyWith(
+                      color: c.isFlat ? c.text : tone,
+                      fontWeight: FontWeight.w700,
+                    )
+                  : type.caption,
+            ),
           ),
         ],
         if (secondaryCaption != null) ...<Widget>[
           const SizedBox(height: ScSpace.xxs),
-          Text(secondaryCaption!, style: type.caption),
+          PalabrasEnteras(child: Text(secondaryCaption!, style: type.caption)),
         ],
       ],
     );

@@ -12,6 +12,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.nb.selfcare.R
+import com.nb.selfcare.widget.Widgets
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.LocalDateTime
@@ -197,6 +198,23 @@ class ReminderActionReceiver : BroadcastReceiver() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
 
+        /** Apunta una acción con su hora; también lo usan los botones de los widgets. */
+        fun anotar(context: Context, key: String) {
+            val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val array = JSONArray(prefs.getString(KEY_PENDING, null) ?: "[]")
+            array.put(JSONObject().put("key", key).put("at", System.currentTimeMillis()))
+            // Se escribe ya: el proceso puede morir en cuanto termine el aviso.
+            prefs.edit().putString(KEY_PENDING, array.toString()).commit()
+        }
+
+        /** Lo apuntado que la app aún no aplicó, sin borrarlo. */
+        fun pendientes(context: Context): List<Pair<String, Long>> {
+            val raw = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_PENDING, null)
+                ?: return emptyList()
+            val array = JSONArray(raw)
+            return (0 until array.length()).map { array.getJSONObject(it).let { o -> o.getString("key") to o.getLong("at") } }
+        }
+
         /** Devuelve y borra las acciones pendientes. */
         fun consume(context: Context): List<Map<String, Any>> {
             val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -213,10 +231,8 @@ class ReminderActionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val key = intent.getStringExtra(EXTRA_KEY) ?: return
         val id = intent.getIntExtra(ReminderScheduler.EXTRA_ID, -1)
-        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val array = JSONArray(prefs.getString(KEY_PENDING, null) ?: "[]")
-        array.put(JSONObject().put("key", key).put("at", System.currentTimeMillis()))
-        prefs.edit().putString(KEY_PENDING, array.toString()).apply()
+        anotar(context, key)
+        Widgets.alAnotar(context)
         NotificationManagerCompat.from(context).cancel(7000 + id)
     }
 }

@@ -9,6 +9,7 @@ import '../../../core/domain/care_enums.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/navegacion/persistencia.dart';
 import '../../../shared/theme/sc_colors.dart';
+import '../../../shared/theme/sc_estilo.dart';
 import '../../../shared/theme/sc_tokens.dart';
 import '../../../shared/utils/current_date_provider.dart';
 import '../../../shared/widgets/entrance.dart';
@@ -54,7 +55,7 @@ class CuidadoScreen extends ConsumerWidget {
     ];
 
     return Scaffold(
-      backgroundColor: c.bg,
+      backgroundColor: context.estilo.fondoRaiz(c),
       body: SafeArea(
         bottom: false,
         child: ScrollPersistido(

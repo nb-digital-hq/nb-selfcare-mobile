@@ -2,9 +2,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/l10n/l10n.dart';
 import '../../../../../shared/theme/sc_colors.dart';
+import '../../../../../shared/theme/sc_estilo.dart';
 import '../../../../../shared/theme/sc_theme.dart';
 import '../../../../../shared/theme/sc_tokens.dart';
 import '../../../../../shared/widgets/app_icons.dart';
+import '../../../../../shared/widgets/palabras_enteras.dart';
 import '../../../../../shared/widgets/pressable.dart';
 
 /// Formas de registrar comida: búsqueda, código de barras y accesos rápidos.
@@ -83,7 +85,7 @@ class _AtajoBoton extends StatelessWidget {
       excludeSemantics: true,
       child: InkWell(
         onTap: atajo.accion,
-        borderRadius: BorderRadius.circular(ScRadius.tileOf(c)),
+        borderRadius: BorderRadius.circular(context.estilo.radioFila),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: ScSpace.s, horizontal: 2),
           child: Column(
@@ -99,16 +101,18 @@ class _AtajoBoton extends StatelessWidget {
                 child: Icon(atajo.icono, size: 22, color: c.isFlat ? c.text : c.accent),
               ),
               const SizedBox(height: ScSpace.s - 2),
-              Text(
-                atajo.titulo,
-                maxLines: 2,
-                textAlign: TextAlign.center,
-                overflow: TextOverflow.ellipsis,
-                style: context.type.caption.copyWith(
-                  color: c.text,
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w600,
-                  height: 1.2,
+              PalabrasEnteras(
+                child: Text(
+                  atajo.titulo,
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.type.caption.copyWith(
+                    color: c.text,
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w600,
+                    height: 1.2,
+                  ),
                 ),
               ),
             ],
@@ -135,7 +139,7 @@ class _SearchField extends StatelessWidget {
       child: Material(
         color: c.bg2,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(ScRadius.tileOf(c)),
+          borderRadius: BorderRadius.circular(context.estilo.radioFila),
           side: BorderSide(color: c.isFlat ? c.line2 : c.line, width: c.isFlat ? 1.5 : 1),
         ),
         clipBehavior: Clip.antiAlias,

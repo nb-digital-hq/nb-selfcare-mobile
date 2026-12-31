@@ -8,6 +8,7 @@ import '../../../../core/database/app_database.dart';
 import '../../../../core/domain/metabolic_phase.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_tokens.dart';
 import '../../../../shared/utils/date_formats.dart';
 import '../../../../shared/utils/date_time_extensions.dart';
@@ -208,7 +209,7 @@ class _Cell extends StatelessWidget {
     return Tooltip(
       message: tooltip ?? label,
       child: InkWell(
-        borderRadius: BorderRadius.circular(ScRadius.control),
+        borderRadius: BorderRadius.circular(context.estilo.radioControl),
         onTap: onTap,
         child: content,
       ),

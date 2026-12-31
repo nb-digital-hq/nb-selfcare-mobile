@@ -19,6 +19,8 @@ const List<String> _mainRoutes = <String>[
   '/protocolo',
   '/cuidado',
   '/libre',
+  '/compra',
+  '/rutinas',
   '/ajustes/icono',
   '/ajustes/acerca',
 ];

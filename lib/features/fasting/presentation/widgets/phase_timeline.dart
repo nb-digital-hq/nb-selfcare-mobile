@@ -120,22 +120,20 @@ class _PhaseTimelineStep extends StatelessWidget {
             child: Padding(
               padding: EdgeInsets.only(bottom: isLast ? 2 : 16),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  // Si no caben en la misma línea, las horas bajan bajo el título.
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    spacing: 8,
                     children: <Widget>[
-                      Expanded(
-                        child: Text(
-                          title,
-                          softWrap: true,
-                          style: context.type.label.copyWith(
-                            fontSize: 14.5,
-                            color: isActive ? resolvedColor : (isCompleted ? c.text2 : c.text),
-                          ),
+                      Text(
+                        title,
+                        style: context.type.label.copyWith(
+                          fontSize: 14.5,
+                          color: isActive ? resolvedColor : (isCompleted ? c.text2 : c.text),
                         ),
                       ),
-                      const SizedBox(width: 8),
                       Text(
                         hoursLabel,
                         style: context.type.metricS.copyWith(fontSize: 12.5, color: c.text3),

@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/database/app_database.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_tokens.dart';
 import '../../../../shared/utils/number_formats.dart';
 import '../../../../shared/widgets/card_header.dart';
@@ -180,7 +181,7 @@ class _DoseRow extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         onLongPress: onLongPress,
-        borderRadius: BorderRadius.circular(ScRadius.controlOf(c)),
+        borderRadius: BorderRadius.circular(context.estilo.radioControl),
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 52),
           child: Row(

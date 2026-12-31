@@ -7,7 +7,9 @@ import '../../../../../core/clock/clock.dart';
 import '../../../../../core/database/app_database.dart';
 import '../../../../../core/l10n/l10n.dart';
 import '../../../../../shared/theme/sc_colors.dart';
+import '../../../../../shared/theme/sc_estilo.dart';
 import '../../../../../shared/theme/sc_theme.dart';
+import '../../../../../shared/utils/cycle_phase_calculator.dart';
 import '../../../../../shared/widgets/card_header.dart';
 import '../../../../../shared/widgets/health_card.dart';
 import '../../../../../shared/widgets/science_on_demand_sheet.dart';
@@ -85,13 +87,22 @@ class FemaleCycleCard extends ConsumerWidget {
           const SizedBox(height: 10),
           cycleAsync.when(
             data: (FemaleCycleLog? latest) {
-              if (latest == null) {
+              // La misma regla que ajusta la meta del día (y la del ordenador): así la fase
+              // que se lee aquí es la que se está aplicando.
+              final CyclePhaseInfo fase = latest == null
+                  ? CyclePhaseInfo.unknown
+                  : CyclePhaseCalculator.phaseFor(
+                      cycleStart: latest.cycleStartDate,
+                      cycleLengthDays: latest.cycleLengthDays,
+                      date: ref.read(clockProvider).now(),
+                    );
+              if (fase.phase == FemaleCyclePhase.unknown) {
                 return Container(
                   width: double.infinity,
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
                     color: c.bg3,
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(context.estilo.radio(14)),
                     border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                   ),
                   child: Column(
@@ -126,36 +137,32 @@ class FemaleCycleCard extends ConsumerWidget {
                 );
               }
 
-              final DateTime today = ref.read(clockProvider).now();
-              final int diffDays = today.difference(latest.cycleStartDate).inDays;
-              final int cycleLength = latest.cycleLengthDays > 0 ? latest.cycleLengthDays : 28;
-              final int currentCycleDay = (diffDays % cycleLength) + 1;
-
-              String phaseName;
-              String phaseDesc;
-              bool isLuteal = false;
-
-              if (currentCycleDay <= 5) {
-                phaseName = context.l10n.perfilFaseMenstrual;
-                phaseDesc = context.l10n.perfilDiasDeRenovacionPriorizaDescanso;
-              } else if (currentCycleDay <= 13) {
-                phaseName = context.l10n.perfilFaseFolicular;
-                phaseDesc = context.l10n.perfilSensibilidadALaInsulinaOptima;
-              } else if (currentCycleDay <= 16) {
-                phaseName = context.l10n.perfilFaseDeOvulacion;
-                phaseDesc = context.l10n.perfilPicoDeEstrogenosFuerzaY;
-              } else {
-                phaseName = context.l10n.perfilFaseLuteaPremenstrual;
-                phaseDesc = context.l10n.perfilAumentoDeProgesteronaGastoBasal;
-                isLuteal = true;
-              }
+              final (String phaseName, String phaseDesc) = switch (fase.phase) {
+                FemaleCyclePhase.menstrual => (
+                  context.l10n.perfilFaseMenstrual,
+                  context.l10n.perfilDiasDeRenovacionPriorizaDescanso,
+                ),
+                FemaleCyclePhase.follicular || FemaleCyclePhase.unknown => (
+                  context.l10n.perfilFaseFolicular,
+                  context.l10n.perfilSensibilidadALaInsulinaOptima,
+                ),
+                FemaleCyclePhase.ovulatory => (
+                  context.l10n.perfilFaseDeOvulacion,
+                  context.l10n.perfilPicoDeEstrogenosFuerzaY,
+                ),
+                FemaleCyclePhase.luteal => (
+                  context.l10n.perfilFaseLuteaPremenstrual,
+                  context.l10n.perfilAumentoDeProgesteronaGastoBasal,
+                ),
+              };
+              final bool isLuteal = fase.isLutealMetabolicSurge;
 
               return Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
                   color: c.bg3,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(context.estilo.radio(14)),
                   border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                 ),
                 child: Column(
@@ -170,13 +177,13 @@ class FemaleCycleCard extends ConsumerWidget {
                             color: c.isFlat
                                 ? c.line2
                                 : (isLuteal ? c.accent.withValues(alpha: 0.18) : c.soft),
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(context.estilo.radio(10)),
                           ),
                           child: Text(
                             context.l10n.perfilDiaDe(
-                              (phaseName).toString(),
-                              (currentCycleDay).toString(),
-                              (cycleLength).toString(),
+                              phaseName,
+                              fase.cycleDay.toString(),
+                              fase.totalCycleLengthDays.toString(),
                             ),
                             style: TextStyle(
                               fontFamily: ScFonts.display,
@@ -215,7 +222,7 @@ class FemaleCycleCard extends ConsumerWidget {
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
                           color: c.isFlat ? c.bg2 : c.accent.withValues(alpha: 0.08),
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(context.estilo.radio(10)),
                           border: Border.all(
                             color: c.isFlat ? c.line2 : c.accent.withValues(alpha: 0.25),
                           ),

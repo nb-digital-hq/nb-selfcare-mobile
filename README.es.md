@@ -36,13 +36,13 @@ suite comunitaria de NB Digital, con licencia Apache 2.0.
 | Área | Qué tienes |
 |---|---|
 | **Inicio** | Disposición del día (sueño, pulso, carga), tablero de tarjetas que ordenas y redimensionas, diario con ánimo, energía y estrés, y revisión del domingo |
-| **Comida** | Catálogo sin conexión, escáner de códigos con Open Food Facts, escribir o dictar comidas, combos, recetas, menú sugerido, balance, macros, minerales, grado NOVA y agua |
-| **Cuerpo** | Báscula Xiaomi Mi Scale 2 por Bluetooth con 13 métricas, peso a mano, cinta métrica, tendencia, detector de falsa subida, metas intermedias, evolución y entrenamientos en segundos |
+| **Comida** | Catálogo sin conexión, escáner de códigos con Open Food Facts, escribir o dictar comidas, combos, recetas, menú sugerido, balance, macros, minerales, grado NOVA, agua y la lista de la compra de tu plan semanal |
+| **Cuerpo** | Báscula Xiaomi Mi Scale 2 por Bluetooth con 13 métricas, peso a mano, cinta métrica, tendencia, detector de falsa subida, metas intermedias, evolución, entrenamientos en segundos y rutinas guiadas con una figura animada |
 | **Cuidado** | Medicamentos y suplementos con reserva y avisos discretos, hábitos propios, suelo pélvico guiado, pausas activas, signos vitales, síntomas, chequeos preventivos, alcohol y tabaco, y **Libre**, contadores para dejar hábitos sin culpa |
 | **Ayuno** | Protocolos, fases metabólicas, avisos de seguridad y cronómetro en la pantalla de bloqueo que no gasta batería (Android) |
 | **Nibi** | Un dragón dibujado en código que refleja tus hábitos, monedas, escudos de racha, tienda, armario y respiración guiada |
 | **Perfil** | Gasto diario que se ajusta cada 14 días, protocolo semanal, ciclo menstrual, patrones entre hábitos e informe PDF |
-| **Personalización** | 100 temas de la suite, cuatro de aspecto papel, e ícono de la app por tema (Android) |
+| **Personalización** | 100 temas de la suite, cuatro de aspecto papel, tres lenguajes de diseño, ícono de la app por tema y widgets de agua, ayuno y tomas en la pantalla de inicio (Android) |
 | **Idiomas** | Español, inglés y portugués |
 
 ## Garantías de privacidad
@@ -93,6 +93,10 @@ Más detalle en [docs/architecture](docs/architecture/README.md).
 |---|---|---|
 | ![Perfil: metas y gasto diario](docs/assets/screenshots/es/profile.webp) | ![Inicio en el tema Papel claro](docs/assets/screenshots/es/paper.webp) | ![Ajustes: idioma, temas y equipos](docs/assets/screenshots/es/settings.webp) |
 
+| Lista de la compra | Rutinas |
+|---|---|
+| ![La compra de la semana, por pasillos](docs/assets/screenshots/es/shopping.webp) | ![Rutinas del ordenador y otras listas para empezar](docs/assets/screenshots/es/workouts.webp) |
+
 [Explora los 100 temas de la suite.](docs/assets/screenshots/es/themes.webp)
 
 El perfil, las comidas, los pesajes, los medicamentos y los registros de estas imágenes son ficticios, creados por
@@ -105,11 +109,11 @@ Descarga desde la página de publicaciones y verifica con `SHA256SUMS` y su firm
 
 | Dispositivo | Paquete |
 |---|---|
-| La mayoría de teléfonos Android (64 bits) | `NB-SelfCare-Mobile-1.0.0-arm64-v8a.apk` |
-| Teléfonos Android antiguos de 32 bits | `NB-SelfCare-Mobile-1.0.0-armeabi-v7a.apk` |
-| Emuladores Android, Chromebooks Intel/AMD | `NB-SelfCare-Mobile-1.0.0-x86_64.apk` |
-| Cualquier Android | `NB-SelfCare-Mobile-1.0.0-universal.apk` |
-| iPhone y iPad | `NB-SelfCare-Mobile-1.0.0-ios-unsigned.ipa` (**sin probar**) |
+| La mayoría de teléfonos Android (64 bits) | `NB-SelfCare-Mobile-1.1.0-arm64-v8a.apk` |
+| Teléfonos Android antiguos de 32 bits | `NB-SelfCare-Mobile-1.1.0-armeabi-v7a.apk` |
+| Emuladores Android, Chromebooks Intel/AMD | `NB-SelfCare-Mobile-1.1.0-x86_64.apk` |
+| Cualquier Android | `NB-SelfCare-Mobile-1.1.0-universal.apk` |
+| iPhone y iPad | `NB-SelfCare-Mobile-1.1.0-ios-unsigned.ipa` (**sin probar**) |
 
 Android 8.0 o posterior es la plataforma verificada. Como la app no viene de una tienda, Android avisa antes de
 instalarla. La edición de iOS se publica **sin probar en un dispositivo real** y sin firma de Apple: hay que firmarla

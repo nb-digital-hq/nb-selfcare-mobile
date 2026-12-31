@@ -12,6 +12,7 @@ import '../../../../core/l10n/l10n.dart';
 import '../../../../core/network/open_food_facts_service.dart';
 import '../../../../core/platform/system_permissions.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/widgets/app_icons.dart';
 import 'custom_food_sheet.dart';
@@ -251,7 +252,7 @@ class _BarcodeScannerSheetState extends ConsumerState<BarcodeScannerSheet> {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
                 color: c.bg2.withValues(alpha: c.isFlat ? 1.0 : 0.92),
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(context.estilo.radio(18)),
                 border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
               ),
               child: Row(
@@ -313,7 +314,7 @@ class _BarcodeScannerSheetState extends ConsumerState<BarcodeScannerSheet> {
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: c.bg2.withValues(alpha: c.isFlat ? 1.0 : 0.95),
-                  borderRadius: BorderRadius.circular(22),
+                  borderRadius: BorderRadius.circular(context.estilo.radio(22)),
                   border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                 ),
                 child: Column(
@@ -349,7 +350,7 @@ class _BarcodeScannerSheetState extends ConsumerState<BarcodeScannerSheet> {
                             style: OutlinedButton.styleFrom(
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(context.estilo.radio(14)),
                               ),
                             ),
                             icon: const Icon(Icons.dialpad_rounded, size: 18),
@@ -363,7 +364,7 @@ class _BarcodeScannerSheetState extends ConsumerState<BarcodeScannerSheet> {
                             style: FilledButton.styleFrom(
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(context.estilo.radio(14)),
                               ),
                             ),
                             icon: const Icon(AppIcons.add, size: 18),
@@ -451,7 +452,7 @@ class _ManualBarcodeDialogState extends State<_ManualBarcodeDialog> {
           hintText: context.l10n.foodEj8480000123456,
           filled: true,
           fillColor: c.bg3,
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(context.estilo.radio(14))),
         ),
         onSubmitted: (String val) {
           if (val.trim().length >= 6) {

@@ -30,14 +30,14 @@ class HydrationDao {
   }
 
   /// Inserta un vaso de agua (ej. +250ml, +500ml).
-  Future<int> insertGlass({required String dateKey, required int volumeMl}) {
+  Future<int> insertGlass({required String dateKey, required int volumeMl, DateTime? at}) {
     return _db
         .into(_db.hydrationLogs)
         .insert(
           HydrationLogsCompanion(
             dateKey: Value(dateKey),
             volumeMl: Value(volumeMl),
-            loggedAt: Value(_clock.now()),
+            loggedAt: Value(at ?? _clock.now()),
           ),
         );
   }

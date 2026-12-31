@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/widgets/app_icons.dart';
 
@@ -39,7 +40,7 @@ class CustomFoodExtras extends StatelessWidget {
       children: <Widget>[
         // 3. Sección expandible: Electrolitos, Código de Barras y Nutri-Score
         InkWell(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(context.estilo.radio(14)),
           onTap: () {
             unawaited(HapticFeedback.selectionClick());
             onToggle();
@@ -48,7 +49,7 @@ class CustomFoodExtras extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             decoration: BoxDecoration(
               color: c.bg3,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(context.estilo.radio(14)),
               border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
             ),
             child: Row(
@@ -113,7 +114,9 @@ class CustomFoodExtras extends StatelessWidget {
                     labelText: context.l10n.foodCodigoEanOpcional,
                     filled: true,
                     fillColor: c.bg3,
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(context.estilo.radio(14)),
+                    ),
                   ),
                 ),
               ),
@@ -176,7 +179,7 @@ class CustomFoodNumberField extends StatelessWidget {
         filled: true,
         fillColor: c.bg3,
         contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(context.estilo.radio(14))),
       ),
     );
   }

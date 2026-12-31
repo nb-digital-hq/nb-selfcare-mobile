@@ -16,8 +16,18 @@ abstract interface class CanalDeSincronizacion {
     required String credencial,
     required List<String> registros,
   });
+  Future<Map<String, Object?>> acompanar({
+    required String nodo,
+    required String credencial,
+    required Map<String, Object?> peticion,
+  });
   void cerrar();
 }
+
+/// Cómo se intercambian la compra y las rutinas al terminar un ciclo.
+typedef IntercambioDelAcompanante = Future<void> Function(
+  Future<Map<String, Object?>> Function(Map<String, Object?> peticion) pedir,
+);
 
 class _CanalDelCliente implements CanalDeSincronizacion {
   _CanalDelCliente(this._cliente);
@@ -35,6 +45,12 @@ class _CanalDelCliente implements CanalDeSincronizacion {
     required List<String> registros,
   }) => _cliente.avisarResoluciones(nodo: nodo, credencial: credencial, registros: registros);
   @override
+  Future<Map<String, Object?>> acompanar({
+    required String nodo,
+    required String credencial,
+    required Map<String, Object?> peticion,
+  }) => _cliente.acompanar(nodo: nodo, credencial: credencial, peticion: peticion);
+  @override
   void cerrar() => _cliente.cerrar();
 }
 
@@ -51,8 +67,16 @@ class ResumenDeSincronizacion {
   String toString() => 'ResumenDeSincronizacion([REDACTADO])';
 }
 
+/// El escritorio 1.0 puede pasarse del máximo por página al añadir lo que necesita el
+/// último registro. Rechazarla repetiría la misma página para siempre.
+const _holguraDePagina = 8;
+
 /// Un ciclo completo con el escritorio emparejado: envía lo pendiente, aplica lo
-/// recibido y avanza el cursor. Si el escritorio restauró una copia, vuelve a leer.
+/// recibido y avanza el cursor.
+///
+/// Con un ordenador nuevo, o si el escritorio restauró una copia, primero lee todo lo que
+/// él tiene sin enviar nada; después le ofrece lo que no conoce. Así el historial llega
+/// completo al ordenador nuevo sin duplicar lo que ya estaba en su copia.
 class SincronizadorConPc {
   SincronizadorConPc({
     required this._motor,
@@ -60,6 +84,7 @@ class SincronizadorConPc {
     required bool Function() autorizado,
     required DateTime Function() ahora,
     CanalDeSincronizacion Function(PcEmparejado pc)? crearCanal,
+    this._acompanante,
   }) : _ahora = ahora,
        _crearCanal =
            crearCanal ??
@@ -77,6 +102,7 @@ class SincronizadorConPc {
   final CredencialesDelEnlace _credenciales;
   final DateTime Function() _ahora;
   final CanalDeSincronizacion Function(PcEmparejado) _crearCanal;
+  final IntercambioDelAcompanante? _acompanante;
   bool _enCurso = false;
 
   Future<ResumenDeSincronizacion> sincronizar() async {
@@ -98,9 +124,15 @@ class SincronizadorConPc {
     var recibidos = 0;
     try {
       await _avisarResoluciones(canal, estado.nodo, pc.credencial);
-      for (var vuelta = 0; vuelta < 100; vuelta++) {
+      Set<String>? conocidos;
+      if (await _motor.debeReleer(pc.nodo)) {
+        await _motor.empezarRelectura(pc.nodo);
+        conocidos = <String>{};
+      }
+      var pospuestos = <CambioSincronizado>[];
+      for (var vuelta = 0; vuelta < 1000; vuelta++) {
         final cursor = await _motor.cursor(pc.nodo);
-        final lote = await _motor.pendientes();
+        final lote = conocidos == null ? await _motor.pendientes() : const <CambioSincronizado>[];
         final respuesta = await canal.sincronizar(
           nodo: estado.nodo,
           credencial: pc.credencial,
@@ -121,11 +153,30 @@ class SincronizadorConPc {
         final r = _leerRespuesta(respuesta);
         await _motor.confirmar(lote, r.resultados);
         enviados += r.resultados.where((x) => x.estado == 'aplicado').length;
-        recibidos += await _motor.aplicar(pc.nodo, r.cambios);
+        if (r.reiniciar) {
+          await _motor.empezarRelectura(pc.nodo);
+          conocidos = <String>{};
+          pospuestos = [];
+        }
+        conocidos?.addAll(r.cambios.map((c) => c.registro));
+        final aplicables = [...r.cambios, ...pospuestos];
+        pospuestos = [];
+        recibidos += await _motor.aplicar(
+          pc.nodo,
+          aplicables,
+          conocidos: conocidos,
+          pospuestos: pospuestos,
+        );
         await _motor.guardarCursor(pc.nodo, r.epoca, r.cursor, _ahora().toIso8601String());
-        if (r.reiniciar) continue;
+        if (conocidos != null) {
+          if (r.mas) continue;
+          await _motor.terminarRelectura(conocidos);
+          conocidos = null;
+          continue;
+        }
         if (lote.isEmpty && !r.mas) break;
       }
+      await _intercambiar(canal, estado.nodo, pc.credencial);
       final resumen = await _motor.resumen();
       return ResumenDeSincronizacion(
         enviados: enviados,
@@ -134,6 +185,22 @@ class SincronizadorConPc {
       );
     } finally {
       canal.cerrar();
+    }
+  }
+
+  /// La compra y las rutinas van después del historial y nunca lo detienen: un
+  /// escritorio anterior no las conoce, y un fallo pasajero se reintenta la próxima vez.
+  Future<void> _intercambiar(CanalDeSincronizacion canal, String nodo, String credencial) async {
+    final IntercambioDelAcompanante? acompanante = _acompanante;
+    if (acompanante == null) return;
+    try {
+      await acompanante(
+        (peticion) => canal.acompanar(nodo: nodo, credencial: credencial, peticion: peticion),
+      );
+    } on FalloDeEnlace catch (e) {
+      if (e.codigo == 'CONSENT_REQUIRED') rethrow;
+    } on FormatException {
+      // Una entrega que no se entiende se descarta entera; lo guardado sigue valiendo.
     }
   }
 
@@ -187,7 +254,7 @@ class SincronizadorConPc {
         resultados is! List ||
         cambios is! List ||
         resultados.length > maxCambiosPorLote ||
-        cambios.length > maxCambiosPorLote) {
+        cambios.length > maxCambiosPorLote + _holguraDePagina) {
       throw const FalloDeEnlace('INVALID_INPUT');
     }
     try {

@@ -6,11 +6,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/l10n.dart';
 import '../../../shared/theme/sc_colors.dart';
+import '../../../shared/theme/sc_estilo.dart';
 import '../../../shared/theme/sc_theme.dart';
 import '../../../shared/theme/sc_tokens.dart';
 import '../../../shared/theme/theme_l10n.dart';
 import '../../../shared/utils/responsive.dart';
 import '../../../shared/widgets/app_icons.dart';
+import '../../../shared/widgets/palabras_enteras.dart';
 import '../../../shared/widgets/top_bar.dart';
 import '../application/app_icon_controller.dart';
 import 'widgets/app_logo.dart';
@@ -107,7 +109,7 @@ class _IconCell extends StatelessWidget {
       excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(ScRadius.tileOf(c)),
+        borderRadius: BorderRadius.circular(context.estilo.radioFila),
         child: Column(
           children: <Widget>[
             Expanded(
@@ -149,14 +151,16 @@ class _IconCell extends StatelessWidget {
               ),
             ),
             const SizedBox(height: ScSpace.xs),
-            Text(
-              label,
-              maxLines: 2,
-              textAlign: TextAlign.center,
-              overflow: TextOverflow.ellipsis,
-              style: context.type.caption.copyWith(
-                color: selected ? mark : c.text2,
-                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+            PalabrasEnteras(
+              child: Text(
+                label,
+                maxLines: 2,
+                textAlign: TextAlign.center,
+                overflow: TextOverflow.ellipsis,
+                style: context.type.caption.copyWith(
+                  color: selected ? mark : c.text2,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                ),
               ),
             ),
           ],

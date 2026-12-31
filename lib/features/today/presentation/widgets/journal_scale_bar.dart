@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_tokens.dart';
 
 class JournalScaleBar extends StatelessWidget {
@@ -42,7 +43,7 @@ class JournalScaleBar extends StatelessWidget {
                   label: '$label $level',
                   excludeSemantics: true,
                   child: InkWell(
-                    borderRadius: BorderRadius.circular(ScRadius.controlOf(c) - 4),
+                    borderRadius: BorderRadius.circular(context.estilo.radioControl - 4),
                     onTap: () {
                       unawaited(HapticFeedback.selectionClick());
                       onChanged(level);
@@ -61,7 +62,7 @@ class JournalScaleBar extends StatelessWidget {
                                 : (filled
                                       ? activeColor.withValues(alpha: selected ? 1 : 0.28)
                                       : c.bg3),
-                            borderRadius: BorderRadius.circular(ScRadius.controlOf(c) - 4),
+                            borderRadius: BorderRadius.circular(context.estilo.radioControl - 4),
                             border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                           ),
                           child: Text(

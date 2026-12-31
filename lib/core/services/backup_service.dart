@@ -174,6 +174,26 @@ class BackupService {
     }
   }
 
+  /// Lo que había justo antes de la última restauración, o `null` si nunca se restauró.
+  Future<File?> estadoAnterior() async {
+    final principal = (await _db.customSelect('PRAGMA database_list').get()).singleWhere(
+      (fila) => fila.read<String>('name') == 'main',
+    );
+    final ruta = principal.read<String>('file');
+    final directorio = ruta.isEmpty ? await _temporaryDirectory() : File(ruta).parent;
+    if (!directorio.existsSync()) return null;
+    final copias =
+        directorio
+            .listSync()
+            .whereType<Directory>()
+            .where((d) => p.basename(d.path).startsWith('.nb-selfcare-restauracion-'))
+            .map((d) => File(p.join(d.path, 'respaldo.sqlite')))
+            .where((f) => f.existsSync())
+            .toList()
+          ..sort((a, b) => a.lastModifiedSync().compareTo(b.lastModifiedSync()));
+    return copias.isEmpty ? null : copias.last;
+  }
+
   Future<void> _respaldarAntesDeRestaurar() async {
     final principal = (await _db.customSelect('PRAGMA database_list').get()).singleWhere(
       (fila) => fila.read<String>('name') == 'main',
@@ -291,6 +311,8 @@ class BackupService {
       'UPDATE sc_sync_control SET aplicando = 0, origen = NULL, registro = NULL WHERE id = 1',
       'UPDATE sc_sync_contexto SET epoca = lower(hex(randomblob(16))) WHERE id = 1',
       'UPDATE sc_sync_pares SET cursor = 0, epoca = NULL',
+      // Una relectura a medias del equipo de la copia no es de este.
+      "DELETE FROM ui_preferences WHERE pref_key = 'sync.pc.releer'",
     ]) {
       await _db.customStatement('$sentencia;');
     }

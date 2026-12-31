@@ -134,6 +134,7 @@ class GuidedSessionScreen<T> extends ConsumerStatefulWidget {
 
 class _GuidedSessionScreenState<T> extends ConsumerState<GuidedSessionScreen<T>>
     with TickerProviderStateMixin {
+  late final DeviceGateway _telefono = ref.read(deviceGatewayProvider);
   GuidedClock<T>? _clock;
   bool _vibrate = true;
   RewardGrant? _grant;
@@ -148,6 +149,7 @@ class _GuidedSessionScreenState<T> extends ConsumerState<GuidedSessionScreen<T>>
           ..onStep = _onStep
           ..onDone = _onDone;
     _clock = clock;
+    unawaited(_telefono.mantenerPantalla(encendida: true));
     clock.start();
     _onStep(clock.moment);
   }
@@ -155,6 +157,7 @@ class _GuidedSessionScreenState<T> extends ConsumerState<GuidedSessionScreen<T>>
   @override
   void dispose() {
     _clock?.dispose();
+    unawaited(_telefono.mantenerPantalla(encendida: false));
     super.dispose();
   }
 

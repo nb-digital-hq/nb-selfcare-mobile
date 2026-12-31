@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/domain/enums.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 
 /// Metadatos visuales y semánticos unificados para cada momento de comida.
@@ -149,9 +150,9 @@ class _MealSlotTile extends StatelessWidget {
 
     return Material(
       color: bg,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(context.estilo.radio(14)),
       child: InkWell(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(context.estilo.radio(14)),
         onTap: () {
           unawaited(HapticFeedback.selectionClick());
           onTap();
@@ -159,7 +160,7 @@ class _MealSlotTile extends StatelessWidget {
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 12, vertical: compact ? 9 : 11),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(context.estilo.radio(14)),
             border: Border.all(color: borderColor, width: selected ? 1.8 : (c.isFlat ? 1.4 : 1.0)),
           ),
           child: Row(

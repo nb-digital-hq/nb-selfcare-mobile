@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/utils/number_formats.dart';
 import '../../../../shared/widgets/app_icons.dart';
@@ -97,7 +98,7 @@ class _CustomWaterSheetState extends State<CustomWaterSheet> {
                         final ({int ml, String label}) item = _presets(context.l10n)[row * 2 + col];
                         final bool selected = currentMl == item.ml;
                         return InkWell(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(context.estilo.radio(14)),
                           onTap: () => _selectPreset(item.ml),
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
@@ -105,7 +106,7 @@ class _CustomWaterSheetState extends State<CustomWaterSheet> {
                               color: selected
                                   ? (c.isFlat ? c.bg3 : c.water.withValues(alpha: 0.16))
                                   : c.bg3,
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(context.estilo.radio(14)),
                               border: Border.all(
                                 color: selected
                                     ? (c.isFlat ? c.text : c.water)
@@ -165,7 +166,9 @@ class _CustomWaterSheetState extends State<CustomWaterSheet> {
               suffixText: 'ml',
               filled: true,
               fillColor: c.bg3,
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(context.estilo.radio(14)),
+              ),
             ),
           ),
 
@@ -178,7 +181,9 @@ class _CustomWaterSheetState extends State<CustomWaterSheet> {
               style: FilledButton.styleFrom(
                 backgroundColor: c.isFlat ? c.accent : c.water,
                 foregroundColor: c.isFlat ? c.ink : Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(context.estilo.radio(16)),
+                ),
               ),
               icon: const Icon(AppIcons.gota),
               label: Text(

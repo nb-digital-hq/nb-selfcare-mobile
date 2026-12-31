@@ -7,6 +7,7 @@ import 'core/constants/app_constants.dart';
 import 'core/l10n/delegados.dart';
 import 'core/l10n/generated/app_localizations.dart';
 import 'core/l10n/idioma.dart';
+import 'shared/theme/sc_estilo.dart';
 import 'shared/theme/sc_theme.dart';
 import 'shared/theme/theme_controller.dart';
 
@@ -17,6 +18,7 @@ class NbSelfcareApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final String activeThemeKey = ref.watch(themeControllerProvider);
+    final ScLenguaje lenguaje = ref.watch(lenguajeControllerProvider);
     final router = ref.watch(appRouterProvider);
 
     return DynamicColorBuilder(
@@ -31,6 +33,7 @@ class NbSelfcareApp extends ConsumerWidget {
           theme: dynamicTheme
               ? ScTheme.build(
                   activeThemeKey,
+                  lenguaje: lenguaje,
                   override: dynamicThemeDef(
                     brightness: light.brightness,
                     primary: light.primary,
@@ -39,10 +42,11 @@ class NbSelfcareApp extends ConsumerWidget {
                     primaryContainer: light.primaryContainer,
                   ),
                 )
-              : ScTheme.build(activeThemeKey),
+              : ScTheme.build(activeThemeKey, lenguaje: lenguaje),
           darkTheme: dynamicTheme
               ? ScTheme.build(
                   activeThemeKey,
+                  lenguaje: lenguaje,
                   override: dynamicThemeDef(
                     brightness: dark.brightness,
                     primary: dark.primary,

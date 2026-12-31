@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/database/app_database.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_tokens.dart';
 import '../../../../shared/widgets/app_icons.dart';
 import '../../../../shared/widgets/card_header.dart';
@@ -87,7 +88,7 @@ class QuitRow extends StatelessWidget {
     final String name = QuitText.name(l10n, tracker);
     final Duration? next = p.nextMilestone;
     return InkWell(
-      borderRadius: BorderRadius.circular(ScRadius.controlOf(c)),
+      borderRadius: BorderRadius.circular(context.estilo.radioControl),
       onTap: () => unawaited(context.push('/libre/${tracker.id}')),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: ScSpace.s),

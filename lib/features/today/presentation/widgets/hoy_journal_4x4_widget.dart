@@ -13,12 +13,14 @@ import '../../../../core/database/app_database.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/services/text_assistant.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/theme/sc_tokens.dart';
 import '../../../../shared/utils/current_date_provider.dart';
 import '../../../../shared/widgets/app_icons.dart';
 import '../../../../shared/widgets/card_header.dart';
 import '../../../../shared/widgets/health_card.dart';
+import '../../../../shared/widgets/palabras_enteras.dart';
 import '../../../../shared/widgets/tonal_badge.dart';
 import '../../../journal/application/journal_service.dart';
 import 'journal_recent_entries.dart';
@@ -288,7 +290,7 @@ class _HoyJournal4x4WidgetState extends ConsumerState<HoyJournal4x4Widget> {
               alignment: Alignment.topRight,
               children: <Widget>[
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(context.estilo.radio(12)),
                   child: Image.memory(
                     photo,
                     height: 140,
@@ -319,7 +321,7 @@ class _HoyJournal4x4WidgetState extends ConsumerState<HoyJournal4x4Widget> {
                   child: OutlinedButton.icon(
                     onPressed: _pickProgressPhoto,
                     icon: Icon(Icons.add_photo_alternate_outlined, size: 17, color: c.text2),
-                    label: Text(context.l10n.todayAdjuntarFoto),
+                    label: PalabrasEnteras(child: Text(context.l10n.todayAdjuntarFoto)),
                   ),
                 ),
                 const SizedBox(width: ScSpace.s),
@@ -327,7 +329,7 @@ class _HoyJournal4x4WidgetState extends ConsumerState<HoyJournal4x4Widget> {
                   child: OutlinedButton.icon(
                     onPressed: _autoSuggestEmotionFromText,
                     icon: Icon(AppIcons.suggest, size: 17, color: c.isFlat ? c.text : c.accent),
-                    label: Text(context.l10n.todaySugerirEstado),
+                    label: PalabrasEnteras(child: Text(context.l10n.todaySugerirEstado)),
                   ),
                 ),
               ],

@@ -5,6 +5,7 @@ import '../../../../../core/l10n/l10n.dart';
 import '../../../../../core/services/calorie_cycling_service.dart';
 import '../../../../../core/services/smart_meal_suggester.dart';
 import '../../../../../shared/theme/sc_colors.dart';
+import '../../../../../shared/theme/sc_estilo.dart';
 import '../../../../../shared/theme/sc_tokens.dart';
 import '../../../../../shared/widgets/app_icons.dart';
 import '../../../../../shared/widgets/card_header.dart';
@@ -100,8 +101,8 @@ class _BankStat extends StatelessWidget {
     return Material(
       color: c.isFlat ? c.bg2 : c.bg3,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(ScRadius.tileOf(c)),
-        side: c.isFlat ? BorderSide(color: c.line2, width: 1.5) : BorderSide.none,
+        borderRadius: BorderRadius.circular(context.estilo.radioFila),
+        side: context.estilo.borde(c),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(

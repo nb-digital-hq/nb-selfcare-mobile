@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/services/readiness_engine.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_tokens.dart';
 import '../../../../shared/utils/date_formats.dart';
 import '../../../../shared/utils/number_formats.dart';
@@ -262,7 +263,7 @@ class _CaffeineStrip extends ConsumerWidget {
       children: <Widget>[
         Divider(height: 1, color: c.isFlat ? c.line2 : c.line),
         InkWell(
-          borderRadius: BorderRadius.circular(ScRadius.controlOf(c)),
+          borderRadius: BorderRadius.circular(context.estilo.radioControl),
           onTap: () {
             unawaited(HapticFeedback.selectionClick());
             unawaited(CaffeineTrackerSheet.show(context, dateKey: dateKey));

@@ -77,6 +77,7 @@ class _IngredientPickerSheetState extends ConsumerState<IngredientPickerSheet> {
                   ),
                 ),
                 IconButton(
+                  tooltip: context.l10n.commonClose,
                   icon: Icon(AppIcons.close, color: c.text2),
                   onPressed: () => Navigator.of(context).pop(),
                 ),

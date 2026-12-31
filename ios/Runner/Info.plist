@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Connect to your paired SelfCare device on your local network, only when you enable sync.</string>
+	<string>Connect to your paired NB SelfCare on your local network, only when you enable sync.</string>
 	<key>NSBonjourServices</key>
 	<array><string>_nb-selfcare._tcp</string></array>
 	<key>NSCameraUsageDescription</key>
@@ -32,6 +32,17 @@
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>NB SelfCare</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>nb-selfcare</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>

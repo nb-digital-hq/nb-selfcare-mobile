@@ -12,6 +12,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.nb.selfcare.R
+import com.nb.selfcare.widget.Widgets
 import java.text.DateFormat
 import java.util.Calendar
 import java.util.Date
@@ -163,5 +164,6 @@ class FastingNotifier(private val context: Context) {
 class FastingPhaseReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         FastingNotifier(context).restore()
+        Widgets.repintarTodo(context)
     }
 }

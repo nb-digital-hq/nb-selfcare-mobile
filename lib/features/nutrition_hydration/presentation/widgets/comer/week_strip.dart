@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/l10n/l10n.dart';
 import '../../../../../shared/theme/sc_colors.dart';
+import '../../../../../shared/theme/sc_estilo.dart';
 import '../../../../../shared/theme/sc_tokens.dart';
 import '../../../../../shared/utils/date_time_extensions.dart';
 import '../../../../../shared/widgets/app_icons.dart';
@@ -85,7 +86,7 @@ class ComerWeekStrip extends ConsumerWidget {
                   selected: selected,
                   button: true,
                   child: InkWell(
-                    borderRadius: BorderRadius.circular(ScRadius.tileOf(c)),
+                    borderRadius: BorderRadius.circular(context.estilo.radioFila),
                     onTap: () => onSelectDate(d),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 3),
@@ -95,7 +96,7 @@ class ComerWeekStrip extends ConsumerWidget {
                         padding: const EdgeInsets.symmetric(vertical: ScSpace.s + 2),
                         decoration: BoxDecoration(
                           color: selected ? (c.isFlat ? c.text : c.accent) : Colors.transparent,
-                          borderRadius: BorderRadius.circular(ScRadius.tileOf(c)),
+                          borderRadius: BorderRadius.circular(context.estilo.radioFila),
                           border: Border.all(
                             color: selected || isCurrentToday
                                 ? (c.isFlat ? c.line2 : c.accent)

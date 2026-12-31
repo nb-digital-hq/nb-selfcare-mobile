@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../../core/hardware/body_scale_driver.dart';
 import '../../../../../core/l10n/l10n.dart';
 import '../../../../../shared/theme/sc_colors.dart';
+import '../../../../../shared/theme/sc_estilo.dart';
 import '../../../../../shared/theme/sc_tokens.dart';
 import '../../../../../shared/utils/number_formats.dart';
 import '../../../../../shared/widgets/app_icons.dart';
@@ -29,6 +30,7 @@ class ScaleStationCard extends StatelessWidget {
     required this.onManual,
     required this.onTape,
     required this.onConfigure,
+    this.onOpenSettings,
   });
 
   final ScaleSessionState session;
@@ -43,12 +45,17 @@ class ScaleStationCard extends StatelessWidget {
   final VoidCallback onTape;
   final VoidCallback onConfigure;
 
+  /// Abre los ajustes de la app cuando falta el permiso de Bluetooth.
+  final VoidCallback? onOpenSettings;
+
   String _status(AppLocalizations l10n) {
     final ScaleMeasurementEvent? live = session.live;
     return switch (session.phase) {
       ScalePhase.searching => l10n.cuerpoScaleSearching,
       ScalePhase.measuring => l10n.cuerpoScaleMeasuring,
       ScalePhase.awaitingImpedance => l10n.cuerpoScaleAwaitingImpedance,
+      ScalePhase.error when session.error is ScalePermissionDeniedError =>
+        l10n.cuerpoScalePermissionDenied,
       ScalePhase.error => l10n.cuerpoScaleError,
       ScalePhase.notFound => l10n.cuerpoScaleNotFound,
       ScalePhase.idle when weightOnly => l10n.cuerpoScaleIdleWeightOnly,
@@ -101,6 +108,16 @@ class ScaleStationCard extends StatelessWidget {
             const SizedBox(height: ScSpace.m),
             _LiveReading(event: live, onAcceptWeightOnly: onAcceptWeightOnly, phase: session.phase),
           ],
+          if (session.phase == ScalePhase.error &&
+              session.error is ScalePermissionDeniedError &&
+              onOpenSettings != null) ...<Widget>[
+            const SizedBox(height: ScSpace.m),
+            OutlinedButton.icon(
+              onPressed: onOpenSettings,
+              icon: const Icon(Icons.open_in_new_rounded, size: 16),
+              label: Text(l10n.permissionOpenSettings),
+            ),
+          ],
           const SizedBox(height: ScSpace.l),
           FilledButton.icon(
             onPressed: scanning ? onStop : onScan,
@@ -150,7 +167,7 @@ class _LiveReading extends StatelessWidget {
       padding: const EdgeInsets.all(ScSpace.m),
       decoration: BoxDecoration(
         color: c.isFlat ? c.bg2 : c.bg3,
-        borderRadius: BorderRadius.circular(ScRadius.tileOf(c)),
+        borderRadius: BorderRadius.circular(context.estilo.radioFila),
         border: c.isFlat ? Border.all(color: c.text, width: 1.5) : null,
       ),
       child: Column(

@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/sc_colors.dart';
+import '../theme/sc_estilo.dart';
 import '../theme/sc_theme.dart';
-import '../theme/sc_tokens.dart';
 import 'pressable.dart';
 
 /// Acción rápida dentro de una tarjeta ("+250 ml", "Pesarme").
@@ -74,8 +74,8 @@ class QuickActionButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 8),
           tapTargetSize: MaterialTapTargetSize.padded,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(ScRadius.controlOf(c)),
-            side: c.isFlat ? BorderSide(color: c.line2, width: 1.5) : BorderSide.none,
+            borderRadius: BorderRadius.circular(context.estilo.radioControl),
+            side: context.estilo.borde(c),
           ),
         ),
         child: icon == null

@@ -6,10 +6,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/domain/enums.dart';
 import '../../../../core/l10n/l10n.dart';
+import '../../../../core/platform/permission_feedback.dart';
 import '../../../../core/platform/speech_gateway.dart';
 import '../../../../core/platform/system_permissions.dart';
 import '../../../../core/services/text_assistant.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/utils/number_formats.dart';
 import '../../../../shared/widgets/app_icons.dart';
@@ -68,9 +70,11 @@ class _AiMealDictationSheetState extends ConsumerState<AiMealDictationSheet> {
       if (mounted) setState(() => _isListening = false);
       return;
     }
-    final bool granted = await ref
-        .read(systemPermissionsProvider)
-        .request(AppPermission.microphone);
+    final bool granted = await requestPermissionWithFeedback(
+      context,
+      ref.read(systemPermissionsProvider),
+      AppPermission.microphone,
+    );
     if (!granted) return;
     final String prefix = _textController.text.trim();
     final bool started = await speech.start(
@@ -100,10 +104,11 @@ class _AiMealDictationSheetState extends ConsumerState<AiMealDictationSheet> {
       final result = await ref
           .read(textAssistantProvider)
           .parseMealText(text, idioma: context.l10n.localeName);
+      final List<ParsedMealItem> linked = await ref
+          .read(foodLoggingServiceProvider)
+          .linkParsedItems(result.items);
       if (!mounted) return;
-      setState(() {
-        _previewItems = List<ParsedMealItem>.of(result.items);
-      });
+      setState(() => _previewItems = List<ParsedMealItem>.of(linked));
     } finally {
       if (mounted) {
         setState(() => _isProcessing = false);
@@ -117,14 +122,7 @@ class _AiMealDictationSheetState extends ConsumerState<AiMealDictationSheet> {
     final ParsedMealItem old = items[index];
     final double updatedGrams = (old.grams + delta).clamp(5.0, 3000.0);
     setState(() {
-      items[index] = ParsedMealItem(
-        searchTerm: old.searchTerm,
-        grams: updatedGrams,
-        fallbackKcal: old.fallbackKcal,
-        fallbackP: old.fallbackP,
-        fallbackC: old.fallbackC,
-        fallbackF: old.fallbackF,
-      );
+      items[index] = old.withGrams(updatedGrams);
     });
   }
 
@@ -255,7 +253,9 @@ class _AiMealDictationSheetState extends ConsumerState<AiMealDictationSheet> {
                   : null,
               filled: true,
               fillColor: c.bg3,
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(context.estilo.radio(16)),
+              ),
             ),
             onChanged: (_) {
               if (_previewItems != null) {
@@ -305,7 +305,7 @@ class _AiMealDictationSheetState extends ConsumerState<AiMealDictationSheet> {
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
                   color: c.bg3,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(context.estilo.radio(14)),
                   border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                 ),
                 child: Row(
@@ -323,6 +323,7 @@ class _AiMealDictationSheetState extends ConsumerState<AiMealDictationSheet> {
                       ),
                     ),
                     IconButton(
+                      tooltip: context.l10n.foodRestar25,
                       visualDensity: VisualDensity.compact,
                       icon: const Icon(Icons.remove_circle_outline, size: 19),
                       onPressed: () => _adjustPreviewGrams(i, -25),
@@ -337,6 +338,7 @@ class _AiMealDictationSheetState extends ConsumerState<AiMealDictationSheet> {
                       ),
                     ),
                     IconButton(
+                      tooltip: context.l10n.foodSumar25,
                       visualDensity: VisualDensity.compact,
                       icon: const Icon(Icons.add_circle_outline, size: 19),
                       onPressed: () => _adjustPreviewGrams(i, 25),
@@ -363,7 +365,9 @@ class _AiMealDictationSheetState extends ConsumerState<AiMealDictationSheet> {
                   onPressed: _isProcessing ? null : _analyzeText,
                   style: OutlinedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(context.estilo.radio(14)),
+                    ),
                   ),
                   child: Text(context.l10n.foodRevisarPorciones),
                 ),
@@ -376,7 +380,9 @@ class _AiMealDictationSheetState extends ConsumerState<AiMealDictationSheet> {
                     backgroundColor: c.accent,
                     foregroundColor: c.ink,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(context.estilo.radio(14)),
+                    ),
                   ),
                   icon: const Icon(AppIcons.check, size: 18),
                   label: Text(

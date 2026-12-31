@@ -5,12 +5,14 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../../core/database/app_database.dart';
 import '../../../../../core/l10n/l10n.dart';
 import '../../../../../shared/theme/sc_colors.dart';
+import '../../../../../shared/theme/sc_estilo.dart';
 import '../../../../../shared/theme/sc_tokens.dart';
 import '../../../../../shared/utils/daily_targets_calculator.dart';
 import '../../../../../shared/utils/number_formats.dart';
 import '../../../../../shared/widgets/app_icons.dart';
 import '../../../../../shared/widgets/card_header.dart';
 import '../../../../../shared/widgets/health_card.dart';
+import '../../../../../shared/widgets/palabras_enteras.dart';
 import '../../../../../shared/widgets/progress_ring.dart';
 import '../../../../../shared/widgets/quick_action_button.dart';
 import 'profile_science.dart';
@@ -131,7 +133,7 @@ class GoalsSummaryCard extends StatelessWidget {
           // Ficha de metas: celdas separadas por filetes.
           Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(ScRadius.tileOf(c)),
+              borderRadius: BorderRadius.circular(context.estilo.radioFila),
               border: Border.all(color: rule, width: ruleWidth),
             ),
             child: Column(
@@ -260,7 +262,9 @@ class _MacroLegend extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text(label, style: context.type.caption.copyWith(color: c.text2)),
+              PalabrasEnteras(
+                child: Text(label, style: context.type.caption.copyWith(color: c.text2)),
+              ),
               Text.rich(
                 TextSpan(
                   children: <InlineSpan>[

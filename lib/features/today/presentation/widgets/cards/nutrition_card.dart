@@ -218,15 +218,21 @@ class _MacroRow extends StatelessWidget {
         Row(
           children: <Widget>[
             Expanded(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: context.type.caption.copyWith(color: c.text, fontWeight: FontWeight.w600),
+              flex: 3,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  style: context.type.caption.copyWith(color: c.text, fontWeight: FontWeight.w600),
+                ),
               ),
             ),
+            const SizedBox(width: 6),
             // Con texto grande la cifra se encoge antes que desbordar la fila.
-            Flexible(
+            Expanded(
+              flex: 2,
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerRight,

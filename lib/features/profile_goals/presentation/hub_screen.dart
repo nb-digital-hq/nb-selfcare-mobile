@@ -7,13 +7,16 @@ import '../../../shared/theme/sc_tokens.dart';
 import '../../../shared/widgets/health_card.dart';
 import '../../../shared/widgets/sub_header.dart';
 import '../application/enlace_pc.dart';
+import 'widgets/settings/books_lectura_card.dart';
 import 'widgets/settings/pc_link_section.dart';
+import 'widgets/settings/sound_playlists_card.dart';
 
 /// Categoría fija «NB Hub» de Configuración: continuidad con el ordenador.
 ///
-/// Hoy el vínculo es el de NB SelfCare de escritorio (protocolo propio, red
-/// local y TLS); cuando el vínculo unificado NB Mesh de NB Hub esté activo,
-/// esta misma pantalla lo mostrará sin mover la categoría de sitio.
+/// El vínculo es el de NB SelfCare de escritorio (protocolo propio, red local y
+/// TLS). El vínculo único NB Mesh de la suite lo gestiona NB Hub Mobile; la
+/// segunda tarjeta explica qué llega al ecosistema de NB Hub (tablero, NB
+/// Spotlight, Agenda de Vida) y que los enlaces `nb-selfcare://` abren esta app.
 class HubScreen extends ConsumerWidget {
   const HubScreen({super.key});
 
@@ -52,6 +55,27 @@ class HubScreen extends ConsumerWidget {
             ),
             const SizedBox(height: ScSpace.sectionGap),
             const PcLinkSection(),
+            const SizedBox(height: ScSpace.sectionGap),
+            HealthCard(
+              margin: EdgeInsets.zero,
+              padding: const EdgeInsets.all(ScSpace.l),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(l10n.hubSuiteTitulo, style: context.text.titleMedium),
+                  const SizedBox(height: ScSpace.xs),
+                  Text(l10n.hubSuiteTablero, style: context.text.bodySmall),
+                  const SizedBox(height: ScSpace.s),
+                  Text(l10n.hubSuiteAgenda, style: context.text.bodySmall),
+                  const SizedBox(height: ScSpace.s),
+                  Text(l10n.hubSuiteEnlaces, style: context.text.bodySmall),
+                ],
+              ),
+            ),
+            const SizedBox(height: ScSpace.sectionGap),
+            const SoundPlaylistsCard(),
+            const SizedBox(height: ScSpace.sectionGap),
+            const BooksLecturaCard(),
           ],
         ),
       ),

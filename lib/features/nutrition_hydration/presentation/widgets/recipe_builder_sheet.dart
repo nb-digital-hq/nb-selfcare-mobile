@@ -9,6 +9,7 @@ import '../../../../core/database/models/recipe_models.dart';
 import '../../../../core/domain/enums.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/utils/number_formats.dart';
 import '../../../../shared/widgets/app_icons.dart';
@@ -263,6 +264,7 @@ class _RecipeBuilderSheetState extends ConsumerState<RecipeBuilderSheet> {
                     ),
                   ),
                   IconButton(
+                    tooltip: context.l10n.commonClose,
                     icon: Icon(AppIcons.close, color: c.text2),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
@@ -299,7 +301,7 @@ class _RecipeBuilderSheetState extends ConsumerState<RecipeBuilderSheet> {
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   color: c.bg3,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(context.estilo.radio(14)),
                   border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                 ),
                 child: Column(
@@ -433,7 +435,7 @@ class _RecipeBuilderSheetState extends ConsumerState<RecipeBuilderSheet> {
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: c.bg3,
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(context.estilo.radio(14)),
                     border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                   ),
                   child: Center(
@@ -452,7 +454,7 @@ class _RecipeBuilderSheetState extends ConsumerState<RecipeBuilderSheet> {
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     decoration: BoxDecoration(
                       color: c.bg3,
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(context.estilo.radio(12)),
                       border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                     ),
                     child: Row(
@@ -490,6 +492,7 @@ class _RecipeBuilderSheetState extends ConsumerState<RecipeBuilderSheet> {
                           ),
                         ),
                         IconButton(
+                          tooltip: context.l10n.foodQuitarIngrediente,
                           icon: Icon(
                             Icons.remove_circle_outline_rounded,
                             size: 18,
@@ -511,7 +514,7 @@ class _RecipeBuilderSheetState extends ConsumerState<RecipeBuilderSheet> {
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
                   color: c.isFlat ? c.bg3 : c.soft,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(context.estilo.radio(16)),
                   border: Border.all(color: c.isFlat ? c.line2 : c.accent.withValues(alpha: 0.35)),
                 ),
                 child: Column(

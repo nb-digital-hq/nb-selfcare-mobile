@@ -3,4 +3,4 @@
 "NSSpeechRecognitionUsageDescription" = "Convert your dictated meal to text, offline.";
 "NSBluetoothAlwaysUsageDescription" = "Read your weight from your Xiaomi Mi Scale 2.";
 "NSPhotoLibraryUsageDescription" = "Choose a profile photo or a photo for your journal.";
-"NSLocalNetworkUsageDescription" = "Connect to your paired SelfCare device on your local network, only when you enable sync.";
+"NSLocalNetworkUsageDescription" = "Connect to your paired NB SelfCare on your local network, only when you enable sync.";

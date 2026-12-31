@@ -40,6 +40,15 @@ class ScaleMeasurementEvent {
   }
 }
 
+/// El sistema negó el permiso de Bluetooth (dispositivos cercanos en Android 12+,
+/// ubicación en Android 11 o anterior). Se informa en vez de escanear a ciegas.
+class ScalePermissionDeniedError implements Exception {
+  const ScalePermissionDeniedError();
+
+  @override
+  String toString() => 'ScalePermissionDeniedError';
+}
+
 /// Contrato abstracto para controladores de básculas corporales.
 ///
 /// Permite que la comunidad integre nuevos modelos de básculas manteniendo

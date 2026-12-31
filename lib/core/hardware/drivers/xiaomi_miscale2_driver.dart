@@ -169,12 +169,23 @@ class XiaomiMiScale2Driver implements BodyScaleDriver {
     _isScanning = true;
 
     Future<void> initAndScan() async {
+      bool granted = true;
       try {
-        final hasPerms = await UniversalBle.hasPermissions();
-        if (!hasPerms) {
+        granted = await UniversalBle.hasPermissions();
+        if (!granted) {
           await UniversalBle.requestPermissions();
+          granted = await UniversalBle.hasPermissions();
         }
-
+      } catch (_) {
+        // Plataforma sin consulta de permisos: se intenta escanear igual.
+        granted = true;
+      }
+      if (!granted) {
+        // Negado (o negado para siempre, sin diálogo): se dice, no se escanea a ciegas.
+        _scanController?.addError(const ScalePermissionDeniedError());
+        return;
+      }
+      try {
         final state = await UniversalBle.getBluetoothAvailabilityState();
         if (state != AvailabilityState.poweredOn) {
           await UniversalBle.enableBluetooth();

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/database/app_database.dart';
 import '../../../../core/l10n/l10n.dart';
+import '../../../../core/services/lectura_books.dart';
 import '../../../../shared/theme/sc_colors.dart';
 import '../../../../shared/theme/sc_tokens.dart';
 import '../../../../shared/widgets/card_header.dart';
@@ -40,7 +41,12 @@ class HabitsCard extends ConsumerWidget {
     final AppLocalizations l10n = context.l10n;
     final List<CustomHabit> all = ref.watch(habitsProvider).value ?? const <CustomHabit>[];
     final List<({CustomHabit habit, bool done})> today = ref.watch(todayHabitsProvider(dateKey));
-    final int done = today.where((({CustomHabit habit, bool done}) h) => h.done).length;
+    // «Leer» lo marca NB Books con lo leído hoy (función opcional): no se toca a mano.
+    final LecturaHoy? leer = ref.watch(lecturaDelDiaProvider(dateKey));
+    final int done =
+        today.where((({CustomHabit habit, bool done}) h) => h.done).length +
+        (leer?.hecho ?? false ? 1 : 0);
+    final int total = today.length + (leer == null ? 0 : 1);
     return HealthCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -49,13 +55,13 @@ class HabitsCard extends ConsumerWidget {
             icon: Icons.auto_awesome_outlined,
             tone: c.steps,
             title: l10n.careHabitsTitle,
-            subtitle: all.isEmpty
+            subtitle: all.isEmpty && leer == null
                 ? l10n.careHabitsEmpty
-                : (today.isEmpty
+                : (total == 0
                       ? l10n.careHabitsNoneToday
-                      : (done == today.length
+                      : (done == total
                             ? l10n.careHabitsAllDone
-                            : l10n.careHabitsDoneCount('$done', '${today.length}'))),
+                            : l10n.careHabitsDoneCount('$done', '$total'))),
             trailing: TextButton(
               onPressed: () => unawaited(
                 all.isEmpty ? HabitEditorSheet.show(context) : HabitsManageSheet.show(context),
@@ -63,12 +69,27 @@ class HabitsCard extends ConsumerWidget {
               child: Text(all.isEmpty ? l10n.careTreatmentsAdd : l10n.careTreatmentsManage),
             ),
           ),
-          if (today.isNotEmpty) ...<Widget>[
+          if (total > 0) ...<Widget>[
             const SizedBox(height: ScSpace.m),
             Wrap(
               spacing: ScSpace.s,
               runSpacing: ScSpace.s,
               children: <Widget>[
+                if (leer != null)
+                  FilterChip(
+                    avatar: const Icon(Icons.menu_book_outlined, size: 18),
+                    label: Text(l10n.careHabitRead),
+                    selected: leer.hecho,
+                    tooltip: l10n.careHabitReadAuto(leer.minutosHoy, leer.objetivo),
+                    // Tocarlo explica quién lo marca en lugar de cambiarlo.
+                    onSelected: (_) => ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(
+                        SnackBar(
+                          content: Text(l10n.careHabitReadAuto(leer.minutosHoy, leer.objetivo)),
+                        ),
+                      ),
+                  ),
                 for (final ({CustomHabit habit, bool done}) h in today)
                   FilterChip(
                     avatar: Icon(CareText.habitIcon(h.habit.iconKey), size: 18),
@@ -146,6 +167,7 @@ class _HabitEditorSheetState extends ConsumerState<HabitEditorSheet> {
             children: <Widget>[
               for (final String key in HabitService.iconKeys)
                 IconButton(
+                  tooltip: l10n.careHabitIconName(key),
                   isSelected: key == _icon,
                   onPressed: () => setState(() => _icon = key),
                   icon: Icon(CareText.habitIcon(key), color: c.text2),

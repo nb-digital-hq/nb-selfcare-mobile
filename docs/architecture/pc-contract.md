@@ -149,5 +149,8 @@ ciclo sin detener la sincronización. Aplicar no vuelve a dar monedas ni descuen
 fijado. `features/profile_goals/application/enlace_pc.dart` vincula con el QR, sincroniza al volver a la app, cada
 cinco minutos en primer plano y veinte segundos después de una escritura, nunca en segundo plano.
 
+Al terminar el ciclo, `POST /v1/acompanante` entrega las casillas de la compra cambiadas aquí y recibe la lista y las
+rutinas ([ADR-026](../adr/026-shopping-and-workouts.md)). Va aparte del historial y nunca lo detiene.
+
 Una restauración toma las identidades de la copia (migrada antes al 9) y cambia la época. Las pruebas cubren la
 migración, el motor y un recorrido de proceso con el servidor real del escritorio (`tool/qa/sincronizacion_e2e_test.dart`).

@@ -9,6 +9,7 @@ import '../../../../core/database/app_database.dart';
 import '../../../../core/domain/enums.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/theme/sc_tokens.dart';
 import '../../../../shared/utils/date_formats.dart';
@@ -367,7 +368,7 @@ class _WeightTrendChartCardState extends State<WeightTrendChartCard> {
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
                             color: c.bg3,
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius: BorderRadius.circular(context.estilo.radio(8)),
                             border: c.isFlat ? Border.all(color: c.line2, width: 1.0) : null,
                           ),
                           child: Text(
@@ -402,7 +403,7 @@ class _WeightTrendChartCardState extends State<WeightTrendChartCard> {
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
                   color: c.isFlat ? c.bg2 : c.bg3,
-                  borderRadius: BorderRadius.circular(ScRadius.controlOf(c)),
+                  borderRadius: BorderRadius.circular(context.estilo.radioControl),
                   border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                 ),
                 child: Row(
@@ -455,7 +456,7 @@ class _WeightTrendChartCardState extends State<WeightTrendChartCard> {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: c.isFlat ? c.bg2 : c.bg3,
-                  borderRadius: BorderRadius.circular(ScRadius.tileOf(c)),
+                  borderRadius: BorderRadius.circular(context.estilo.radioFila),
                   border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                 ),
                 child: Padding(

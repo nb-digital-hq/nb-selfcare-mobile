@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:drift/drift.dart' as drift;
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -75,6 +78,26 @@ void main() {
       final manzana = result.items[1];
       expect(manzana.searchTerm.toLowerCase(), contains('manzana'));
       expect(manzana.grams, equals(150.0)); // 1 x 150g
+    });
+
+    test('Lee las mismas frases que NB SelfCare en el computador', () async {
+      final List<dynamic> casos =
+          jsonDecode(File('test/fixtures/frases_casos.json').readAsStringSync()) as List<dynamic>;
+      expect(casos.length, greaterThanOrEqualTo(30));
+      for (final Map<String, dynamic> c in casos.cast<Map<String, dynamic>>()) {
+        final ParsedMealResult r = await const TextAssistant().parseMealText(
+          c['frase'] as String,
+          idioma: c['idioma'] as String,
+        );
+        expect(
+          <List<dynamic>>[
+            for (final ParsedMealItem i in r.items)
+              <dynamic>[i.searchTerm, i.grams.round(), i.servings],
+          ],
+          c['esperado'],
+          reason: c['frase'] as String,
+        );
+      }
     });
 
     test('Maneja entradas vacías devolviendo lista limpia', () async {

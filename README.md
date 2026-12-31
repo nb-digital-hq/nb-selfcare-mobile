@@ -36,13 +36,13 @@ Digital community suite, under the Apache 2.0 licence.
 | Area | What you get |
 |---|---|
 | **Home** | Today's readiness (sleep, pulse, load), a dashboard of cards you can reorder and resize, a journal with mood, energy and stress, and a Sunday review |
-| **Food** | Offline catalogue, barcode scanner with Open Food Facts, write or dictate meals, combos, recipes, suggested menu, energy balance, macros, minerals, NOVA processing level and water |
-| **Body** | Xiaomi Mi Scale 2 over Bluetooth with 13 metrics, manual weight, tape measure, trend weight, false-gain detector, milestones, progress chart and workouts in seconds |
+| **Food** | Offline catalogue, barcode scanner with Open Food Facts, write or dictate meals, combos, recipes, suggested menu, energy balance, macros, minerals, NOVA processing level, water and the shopping list of your weekly plan |
+| **Body** | Xiaomi Mi Scale 2 over Bluetooth with 13 metrics, manual weight, tape measure, trend weight, false-gain detector, milestones, progress chart, workouts in seconds and guided routines with an animated figure |
 | **Care** | Medicines and supplements with supply tracking and discreet reminders, own habits, guided pelvic floor, active breaks, vital signs, symptoms, preventive check-ups, alcohol and tobacco, and **Free**, guilt-free counters to quit habits |
 | **Fasting** | Protocols, metabolic phases, safety notices and a lock-screen timer that uses no battery (Android) |
 | **Nibi** | A procedural dragon that reflects your habits, coins, streak shields, shop, wardrobe and guided breathing |
 | **Profile** | Adaptive daily target every 14 days, weekly plan, menstrual cycle, patterns between habits and a PDF report |
-| **Personalisation** | The 100 themes of the NB Digital suite, paper-like ones included, and app icons (Android) |
+| **Personalisation** | The 100 themes of the NB Digital suite, paper-like ones included, three design languages, app icons and home screen widgets for water, fasting and doses (Android) |
 | **Languages** | English, Spanish and Portuguese |
 
 ## Privacy guarantees
@@ -91,6 +91,10 @@ More detail in [docs/architecture](docs/architecture/README.md) (Spanish).
 |---|---|---|
 | ![Profile: goals and daily burn](docs/assets/screenshots/profile.webp) | ![Home in the light paper theme](docs/assets/screenshots/paper.webp) | ![Settings: language, themes and devices](docs/assets/screenshots/settings.webp) |
 
+| Shopping list | Workouts |
+|---|---|
+| ![This week's shopping list, by aisle](docs/assets/screenshots/shopping.webp) | ![Workouts from the computer and ready-made ones](docs/assets/screenshots/workouts.webp) |
+
 [Browse the 100 suite themes.](docs/assets/screenshots/themes.webp)
 
 The profile, meals, weigh-ins, medicines and records in these images are fictional, created by the app's demo
@@ -103,11 +107,11 @@ Download from the release page and verify against `SHA256SUMS` and its Ed25519 s
 
 | Device | Package |
 |---|---|
-| Most Android phones (64-bit) | `NB-SelfCare-Mobile-1.0.0-arm64-v8a.apk` |
-| Older 32-bit Android phones | `NB-SelfCare-Mobile-1.0.0-armeabi-v7a.apk` |
-| Android emulators, Intel/AMD Chromebooks | `NB-SelfCare-Mobile-1.0.0-x86_64.apk` |
-| Any Android device | `NB-SelfCare-Mobile-1.0.0-universal.apk` |
-| iPhone and iPad | `NB-SelfCare-Mobile-1.0.0-ios-unsigned.ipa` (**untested**) |
+| Most Android phones (64-bit) | `NB-SelfCare-Mobile-1.1.0-arm64-v8a.apk` |
+| Older 32-bit Android phones | `NB-SelfCare-Mobile-1.1.0-armeabi-v7a.apk` |
+| Android emulators, Intel/AMD Chromebooks | `NB-SelfCare-Mobile-1.1.0-x86_64.apk` |
+| Any Android device | `NB-SelfCare-Mobile-1.1.0-universal.apk` |
+| iPhone and iPad | `NB-SelfCare-Mobile-1.1.0-ios-unsigned.ipa` (**untested**) |
 
 Android 8.0 or later is the verified platform. Because the app does not come from a store, Android warns before
 installing it. The iOS build is published **untested on a real device** and without an Apple signature: you need to

@@ -13,6 +13,7 @@ import '../../../../shared/utils/date_formats.dart';
 import '../../../../shared/widgets/card_header.dart';
 import '../../../../shared/widgets/health_card.dart';
 import '../../../../shared/widgets/sheet.dart';
+import '../../../../shared/widgets/titulo_con_acciones.dart';
 import '../../../../shared/widgets/undo_snackbar.dart';
 import '../../../pet_gamification/application/reward_service.dart';
 import '../../application/care_queries.dart';
@@ -82,19 +83,25 @@ class CheckupsCard extends ConsumerWidget {
             trailing: const LearnMoreButton(spec: CareScience.checkups),
           ),
           for (final CheckupItem item in pending)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(CareText.checkup(l10n, item.checkup.catalogKey, item.checkup.customName)),
-              subtitle: Text(
-                '${_statusText(l10n, item)} · ${CareText.interval(l10n, item.checkup.intervalMonths)}',
-                style: context.type.caption.copyWith(
-                  color: item.due.status == CheckupStatus.due && !c.isFlat ? c.warning : c.text2,
+            TituloConAcciones(
+              titulo: ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(
+                  CareText.checkup(l10n, item.checkup.catalogKey, item.checkup.customName),
+                ),
+                subtitle: Text(
+                  '${_statusText(l10n, item)} · ${CareText.interval(l10n, item.checkup.intervalMonths)}',
+                  style: context.type.caption.copyWith(
+                    color: item.due.status == CheckupStatus.due && !c.isFlat ? c.warning : c.text2,
+                  ),
                 ),
               ),
-              trailing: TextButton(
-                onPressed: () => unawaited(_markDone(context, ref, item)),
-                child: Text(l10n.careCheckupMarkDone),
-              ),
+              acciones: <Widget>[
+                TextButton(
+                  onPressed: () => unawaited(_markDone(context, ref, item)),
+                  child: Text(l10n.careCheckupMarkDone),
+                ),
+              ],
             ),
           Align(
             alignment: Alignment.centerRight,

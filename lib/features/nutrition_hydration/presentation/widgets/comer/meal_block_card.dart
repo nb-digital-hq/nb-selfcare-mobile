@@ -4,12 +4,14 @@ import '../../../../../core/database/app_database.dart';
 import '../../../../../core/database/models/food_models.dart';
 import '../../../../../core/l10n/l10n.dart';
 import '../../../../../shared/theme/sc_colors.dart';
+import '../../../../../shared/theme/sc_estilo.dart';
 import '../../../../../shared/theme/sc_tokens.dart';
 import '../../../../../shared/utils/number_formats.dart';
 import '../../../../../shared/widgets/app_icons.dart';
 import '../../../../../shared/widgets/health_card.dart';
 import '../../../../../shared/widgets/metric_value.dart';
 import '../../../../../shared/widgets/quick_action_button.dart';
+import '../../../../../shared/widgets/titulo_con_acciones.dart';
 import '../../../../../shared/widgets/tonal_badge.dart';
 import '../../../domain/food_units.dart';
 import '../meal_slot_selector.dart';
@@ -99,9 +101,9 @@ class MealBlockCard extends StatelessWidget {
       return HealthCard(
         padding: const EdgeInsets.fromLTRB(ScSpace.l + 2, ScSpace.m, ScSpace.s, ScSpace.m),
         borderColor: isSuggestedNow && !c.isFlat ? tint.withValues(alpha: 0.5) : null,
-        child: Row(
-          children: <Widget>[
-            Expanded(child: title),
+        child: TituloConAcciones(
+          titulo: title,
+          acciones: <Widget>[
             IconButton(
               tooltip: l10n.todayRepetirAyer,
               onPressed: onRepeatYesterday,
@@ -125,9 +127,9 @@ class MealBlockCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Row(
-            children: <Widget>[
-              Expanded(child: title),
+          TituloConAcciones(
+            titulo: title,
+            acciones: <Widget>[
               const SizedBox(width: ScSpace.s),
               MetricValue(value: NumberFormats.group(mealKcal), unit: l10n.unitKcal, size: 20),
             ],
@@ -191,37 +193,35 @@ class _LoggedFoodRow extends StatelessWidget {
     final String name = entry.foodItem?.name ?? context.l10n.comerAlimento;
 
     return InkWell(
-      borderRadius: BorderRadius.circular(ScRadius.controlOf(c)),
+      borderRadius: BorderRadius.circular(context.estilo.radioControl),
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: ScSpace.s),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: <Widget>[
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    name,
-                    style: context.type.label.copyWith(fontSize: 14.5, fontWeight: FontWeight.w600),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    (entry.foodItem.isMeasuredInMl
-                        ? context.l10n.comerMlPGCG
-                        : context.l10n.comerGPGCG)(
-                      NumberFormats.group(log.gramsConsumed),
-                      NumberFormats.fixed(log.totalProteinG, 0),
-                      NumberFormats.fixed(log.totalCarbsG, 0),
-                      NumberFormats.fixed(log.totalFatG, 0),
-                    ),
-                    softWrap: true,
-                    style: context.type.caption.copyWith(fontSize: 12, color: c.text3),
-                  ),
-                ],
+        child: TituloConAcciones(
+          anchoMinimo: 160,
+          titulo: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                name,
+                style: context.type.label.copyWith(fontSize: 14.5, fontWeight: FontWeight.w600),
               ),
-            ),
+              const SizedBox(height: 2),
+              Text(
+                (entry.foodItem.isMeasuredInMl
+                    ? context.l10n.comerMlPGCG
+                    : context.l10n.comerGPGCG)(
+                  NumberFormats.group(log.gramsConsumed),
+                  NumberFormats.fixed(log.totalProteinG, 0),
+                  NumberFormats.fixed(log.totalCarbsG, 0),
+                  NumberFormats.fixed(log.totalFatG, 0),
+                ),
+                softWrap: true,
+                style: context.type.caption.copyWith(fontSize: 12, color: c.text3),
+              ),
+            ],
+          ),
+          acciones: <Widget>[
             const SizedBox(width: 8),
             Text(
               context.l10n.comerKcal3(NumberFormats.group(log.totalKcal)),

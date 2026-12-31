@@ -19,4 +19,15 @@
     <string name="phase_autophagy">Autofagia</string>
     <string name="movement_title">¿Una pausa activa de 2 minutos?</string>
     <string name="movement_body">Estirar o caminar un poco ahora le sienta genial a tu espalda y a tu energía.</string>
+    <string name="widget_agua">Agua</string>
+    <string name="widget_agua_detalle">Lo que llevas hoy y dos vasos a un toque</string>
+    <string name="widget_ayuno">Ayuno</string>
+    <string name="widget_ayuno_detalle">El tiempo en curso y a qué hora cumples la meta</string>
+    <string name="widget_tomas">Tomas de hoy</string>
+    <string name="widget_tomas_detalle">Tus medicamentos y suplementos, con su casilla</string>
+    <string name="widget_agua_250">Añadir 250 mililitros</string>
+    <string name="widget_agua_500">Añadir 500 mililitros</string>
+    <string name="widget_ej_agua">de 2 500 ml</string>
+    <string name="widget_ej_ayuno">Abre NB SelfCare para empezar</string>
+    <string name="widget_ej_tomas">Abre NB SelfCare y aquí verás tus tomas</string>
 </resources>

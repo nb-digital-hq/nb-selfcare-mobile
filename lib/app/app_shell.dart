@@ -10,10 +10,12 @@ import '../core/clock/clock.dart';
 import '../core/database/app_database.dart';
 import '../core/l10n/l10n.dart';
 import '../core/platform/system_permissions.dart';
+import '../core/services/suite_service.dart';
 import '../features/profile_goals/application/profile_queries.dart';
 import '../features/today/application/hoy_layout_controller.dart';
 import '../features/today/domain/hoy_widget_config.dart';
 import '../shared/theme/sc_colors.dart';
+import '../shared/theme/sc_estilo.dart';
 import 'app_sync_coordinator.dart';
 import 'router/app_router.dart';
 import 'widgets/bottom_nav.dart';
@@ -76,6 +78,7 @@ class _AppShellState extends ConsumerState<AppShell> with WidgetsBindingObserver
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       unawaited(ref.read(appSyncCoordinatorProvider).sync());
+      unawaited(ref.read(suiteServiceProvider).sincronizar());
       unawaited(_handleLaunchAction());
     });
   }
@@ -91,6 +94,7 @@ class _AppShellState extends ConsumerState<AppShell> with WidgetsBindingObserver
     if (state == AppLifecycleState.resumed) {
       ref.read(hoyVisitSeedProvider.notifier).nextVisit();
       unawaited(ref.read(appSyncCoordinatorProvider).sync());
+      unawaited(ref.read(suiteServiceProvider).sincronizar());
       unawaited(_handleLaunchAction());
     }
   }
@@ -180,15 +184,33 @@ class _AppShellState extends ConsumerState<AppShell> with WidgetsBindingObserver
     return PopScope<Object?>(
       canPop: false,
       onPopInvokedWithResult: (bool didPop, Object? result) => _onPop(didPop),
-      child: Scaffold(
-        backgroundColor: c.bg,
-        body: SafeArea(bottom: false, child: widget.navigationShell),
-        bottomNavigationBar: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            if (isFastingActive && !(isOnHoy && fastingCardOnHoy)) const FastingBar(),
-            BottomNav(currentIndex: widget.navigationShell.currentIndex, onTap: _onTap),
-          ],
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: c.bg,
+          // Nítido: un velo del color ambiente del tema detrás de todo.
+          gradient: context.estilo.fondoAmbiente
+              ? LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: <Color>[
+                    Color.alphaBlend(c.ambient.withValues(alpha: 0.16), c.bg),
+                    c.bg,
+                    Color.alphaBlend(c.ambient.withValues(alpha: 0.10), c.bg),
+                  ],
+                  stops: const <double>[0, 0.45, 1],
+                )
+              : null,
+        ),
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          body: SafeArea(bottom: false, child: widget.navigationShell),
+          bottomNavigationBar: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              if (isFastingActive && !(isOnHoy && fastingCardOnHoy)) const FastingBar(),
+              BottomNav(currentIndex: widget.navigationShell.currentIndex, onTap: _onTap),
+            ],
+          ),
         ),
       ),
     );

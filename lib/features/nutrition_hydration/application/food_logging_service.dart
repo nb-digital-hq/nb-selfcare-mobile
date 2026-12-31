@@ -8,7 +8,7 @@ import '../../../core/database/daos/recipe_dao.dart';
 import '../../../core/domain/enums.dart';
 import '../../../core/l10n/idioma.dart';
 import '../../../core/l10n/l10n.dart';
-import '../../../core/services/text_assistant.dart';
+import '../../../core/services/meal_phrase.dart';
 import '../../../shared/utils/date_time_extensions.dart';
 import '../../pet_gamification/application/reward_service.dart';
 import '../../pet_gamification/domain/reward_policy.dart';
@@ -123,7 +123,7 @@ class FoodLoggingService {
   }
 
   /// Registra los alimentos extraídos de texto libre (docs/05 §5, ADR-03): cada
-  /// término se enlaza con el catálogo local por FTS5; si no existe, se crea un
+  /// término se enlaza con el catálogo local; si no existe, se crea un
   /// alimento "Estimación" con los valores de respaldo para no perder el registro.
   Future<FoodLogResult> logParsedItems({
     required List<ParsedMealItem> items,
@@ -132,7 +132,7 @@ class FoodLoggingService {
   }) {
     return _logAndReward(mealType, dateKey, () async {
       final List<int> ids = <int>[];
-      for (final ParsedMealItem item in items) {
+      for (final ParsedMealItem item in await linkParsedItems(items)) {
         if (item.searchTerm.trim().isEmpty || item.grams <= 0) continue;
         final FoodItem? food = await _resolveFood(item);
         if (food == null) continue;
@@ -149,9 +149,49 @@ class FoodLoggingService {
     });
   }
 
+  /// Enlaza lo leído de una frase con el catálogo. Cuando la frase no dijo cuánto
+  /// pesaba, los gramos salen de la porción del alimento encontrado.
+  Future<List<ParsedMealItem>> linkParsedItems(List<ParsedMealItem> items) async {
+    if (items.isEmpty) return items;
+    final List<FoodItem> foods = await _foodDao.allFoods();
+    final Map<int, FoodItem> byId = <int, FoodItem>{for (final FoodItem f in foods) f.id: f};
+    final String idioma = _l10n().localeName;
+    final List<FoodCandidate> known = <FoodCandidate>[];
+    // Una estimación a ciegas de antes no tapa lo que ahora sí se conoce.
+    final List<FoodCandidate> blind = <FoodCandidate>[];
+    for (final FoodItem f in foods) {
+      final bool estimate = f.source == FoodSource.textEstimate;
+      (estimate && f.kcalPer100g == MealPhrase.generic.first ? blind : known).add(
+        FoodCandidate(id: f.id, name: f.name, isFavorite: f.isFavorite, isEstimate: estimate),
+      );
+    }
+    return <ParsedMealItem>[
+      for (final ParsedMealItem item in items)
+        if (item.foodId != null)
+          item
+        else if (byId[MealPhrase.pick(item.searchTerm, known, idioma) ??
+                (item.fallbackKcal == MealPhrase.generic.first
+                    ? MealPhrase.pick(item.searchTerm, blind, idioma)
+                    : null)]
+            case final FoodItem food)
+          item.linkedTo(
+            id: food.id,
+            name: food.name,
+            grams:
+                item.servings != null &&
+                    food.source != FoodSource.textEstimate &&
+                    food.defaultServingGrams > 0
+                ? (item.servings! * food.defaultServingGrams).clamp(1.0, 5000.0)
+                : item.grams,
+          )
+        else
+          item,
+    ];
+  }
+
   Future<FoodItem?> _resolveFood(ParsedMealItem item) async {
-    final List<FoodItem> matches = await _foodDao.searchFood(item.searchTerm, limit: 1);
-    if (matches.isNotEmpty) return matches.first;
+    final int? linked = item.foodId;
+    if (linked != null) return _foodDao.getById(linked);
     final int id = await _foodDao.insertFood(
       FoodItemsCompanion.insert(
         name: item.searchTerm.trim(),

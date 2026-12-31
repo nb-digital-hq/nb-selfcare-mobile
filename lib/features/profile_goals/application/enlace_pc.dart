@@ -14,6 +14,7 @@ import '../../../core/network/sincronizacion/invitacion.dart';
 import '../../../core/network/sincronizacion/reconexion.dart';
 import '../../../core/network/sincronizacion/sincronizador.dart';
 import '../../../core/sync/contrato.dart';
+import '../../acompanante/application/acompanante.dart';
 
 /// Preferencia local: la persona vinculó este teléfono con un ordenador y permite
 /// hablar con él dentro de su red. Retirarla detiene cualquier conexión.
@@ -63,6 +64,11 @@ final credencialesDelEnlaceProvider = Provider<CredencialesDelEnlace>(
   (Ref ref) => CredencialesDelEnlace(const AlmacenDeEnlaceDelSistema()),
 );
 
+/// Transporte con el ordenador; sin sustituir, el cliente HTTPS real.
+final fabricaDeCanalProvider = Provider<CanalDeSincronizacion Function(PcEmparejado)?>(
+  (Ref ref) => null,
+);
+
 final enlacePcProvider = NotifierProvider<EnlacePc, EstadoEnlacePc>(EnlacePc.new);
 
 /// Caso de uso de la conexión con SelfCare de escritorio: vincular con el QR,
@@ -70,13 +76,14 @@ final enlacePcProvider = NotifierProvider<EnlacePc, EstadoEnlacePc>(EnlacePc.new
 class EnlacePc extends Notifier<EstadoEnlacePc> {
   bool _permitido = false;
   SincronizadorConPc? _sincronizador;
+  Future<void> _carga = Future<void>.value();
 
   AppDatabase get _db => ref.read(appDatabaseProvider);
   DateTime _ahora() => ref.read(clockProvider).now();
 
   @override
   EstadoEnlacePc build() {
-    unawaited(_cargar());
+    _carga = _cargar();
     return const EstadoEnlacePc();
   }
 
@@ -85,6 +92,8 @@ class EnlacePc extends Notifier<EstadoEnlacePc> {
     credenciales: ref.read(credencialesDelEnlaceProvider),
     autorizado: () => _permitido,
     ahora: _ahora,
+    crearCanal: ref.read(fabricaDeCanalProvider),
+    acompanante: ref.read(acompananteProvider.notifier).intercambiar,
   );
 
   Future<void> _cargar() async {
@@ -113,6 +122,7 @@ class EnlacePc extends Notifier<EstadoEnlacePc> {
       state = state.copiar(error: 'INVALID_INPUT');
       return false;
     }
+    await _carga;
     _permitido = true;
     final cliente = ClienteDeEscritorio(
       host: invitacion.host,
@@ -142,6 +152,8 @@ class EnlacePc extends Notifier<EstadoEnlacePc> {
   /// Un ciclo de sincronización. En silencio, los fallos de red no se muestran:
   /// el teléfono sigue funcionando sin el ordenador.
   Future<void> sincronizar({bool silencioso = false}) async {
+    // Al abrir la app el vínculo todavía se está leyendo del almacén seguro.
+    await _carga;
     if (!_permitido || state.sincronizando || !state.vinculado) return;
     state = state.copiar(sincronizando: true, sinError: true);
     try {
@@ -203,20 +215,24 @@ class SincronizacionAutomatica {
   Timer? _periodico;
   Timer? _tras;
   StreamSubscription<Object?>? _cambios;
+  bool _enPrimerPlano = true;
 
   void iniciar() {
     _ciclo = AppLifecycleListener(
       onResume: () {
+        _enPrimerPlano = true;
         _programarPeriodico();
         _ahora();
       },
       onPause: () {
+        _enPrimerPlano = false;
         _periodico?.cancel();
         _tras?.cancel();
       },
     );
     _programarPeriodico();
     _cambios = _ref.read(appDatabaseProvider).tableUpdates().listen((_) {
+      if (!_enPrimerPlano) return;
       _tras?.cancel();
       _tras = Timer(const Duration(seconds: 20), _ahora);
     });

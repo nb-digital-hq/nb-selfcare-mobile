@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/clock/clock.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/platform/permission_feedback.dart';
 import '../../../core/platform/system_permissions.dart';
 import '../../../core/services/fasting_dosage_advisor.dart';
 import '../../../shared/theme/sc_colors.dart';
@@ -133,7 +134,13 @@ class _FastingScreenState extends ConsumerState<FastingScreen> {
     }
     // El cronómetro de la pantalla de bloqueo necesita poder notificar (Android 13+).
     // Si se niega, el ayuno empieza igual.
-    await ref.read(systemPermissionsProvider).request(AppPermission.notifications);
+    if (mounted) {
+      await requestPermissionWithFeedback(
+        context,
+        ref.read(systemPermissionsProvider),
+        AppPermission.notifications,
+      );
+    }
     await _service.start(
       protocolName: _protocol.name(_targetHours),
       targetHours: _targetHours,

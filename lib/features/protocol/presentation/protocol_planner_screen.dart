@@ -10,11 +10,13 @@ import '../../../core/domain/enums.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/services/smart_meal_suggester.dart';
 import '../../../shared/theme/sc_colors.dart';
+import '../../../shared/theme/sc_estilo.dart';
 import '../../../shared/theme/sc_theme.dart';
 import '../../../shared/theme/sc_tokens.dart';
 import '../../../shared/widgets/app_icons.dart';
 import '../../../shared/widgets/card_header.dart';
 import '../../../shared/widgets/health_card.dart';
+import '../../../shared/widgets/palabras_enteras.dart';
 import '../../../shared/widgets/top_bar.dart';
 import '../../../shared/widgets/undo_snackbar.dart';
 import '../../care/presentation/widgets/treatment_sheets.dart';
@@ -186,15 +188,15 @@ class _ProtocolPlannerScreenState extends ConsumerState<ProtocolPlannerScreen> {
                     segments: <ButtonSegment<WorkoutTimeOfDay>>[
                       ButtonSegment<WorkoutTimeOfDay>(
                         value: WorkoutTimeOfDay.morning,
-                        label: Text(l10n.protocolMorning),
+                        label: PalabrasEnteras(child: Text(l10n.protocolMorning)),
                       ),
                       ButtonSegment<WorkoutTimeOfDay>(
                         value: WorkoutTimeOfDay.afternoon,
-                        label: Text(l10n.protocolAfternoon),
+                        label: PalabrasEnteras(child: Text(l10n.protocolAfternoon)),
                       ),
                       ButtonSegment<WorkoutTimeOfDay>(
                         value: WorkoutTimeOfDay.evening,
-                        label: Text(l10n.protocolEvening),
+                        label: PalabrasEnteras(child: Text(l10n.protocolEvening)),
                       ),
                     ],
                     selected: <WorkoutTimeOfDay>{plan.workoutTime},
@@ -276,7 +278,7 @@ class _DayPicker extends StatelessWidget {
               selected: selected.contains(d),
               button: true,
               child: InkWell(
-                borderRadius: BorderRadius.circular(ScRadius.control),
+                borderRadius: BorderRadius.circular(context.estilo.radioControl),
                 onTap: () => onToggle(d),
                 child: Padding(
                   padding: const EdgeInsets.all(2),
@@ -287,7 +289,7 @@ class _DayPicker extends StatelessWidget {
                       color: selected.contains(d)
                           ? (c.isFlat ? c.bg3 : tint.withValues(alpha: 0.16))
                           : c.bg3,
-                      borderRadius: BorderRadius.circular(ScRadius.control - 2),
+                      borderRadius: BorderRadius.circular(context.estilo.radioControl - 2),
                       border: Border.all(
                         color: selected.contains(d) ? tint : (c.isFlat ? c.line2 : c.line),
                         width: selected.contains(d) ? 2 : (c.isFlat ? 1.5 : 1),

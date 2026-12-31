@@ -2,25 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/metabolic_phase.dart';
 import '../l10n/l10n.dart';
+import 'meal_phrase.dart';
 
-/// Alimento y gramos extraídos de una frase en lenguaje natural.
-class ParsedMealItem {
-  const ParsedMealItem({
-    required this.searchTerm,
-    required this.grams,
-    required this.fallbackKcal,
-    required this.fallbackP,
-    required this.fallbackC,
-    required this.fallbackF,
-  });
-
-  final String searchTerm;
-  final double grams;
-  final double fallbackKcal;
-  final double fallbackP;
-  final double fallbackC;
-  final double fallbackF;
-}
+export 'meal_phrase.dart' show ParsedMealItem;
 
 /// Resultado de extracción sintáctica de comida.
 class ParsedMealResult {
@@ -48,39 +32,9 @@ class JournalTextAnalysis {
   final String oneLineInsight;
 }
 
-/// Pieza contable que se convierte a gramos ("2 huevos").
-class _Pieza {
-  const _Pieza(this.raices, this.gramos, this.nombre);
-
-  final List<String> raices;
-  final double gramos;
-
-  /// Nombre con el que se busca en el catálogo de ese idioma.
-  final String nombre;
-}
-
-/// Macros por 100 g de respaldo si el alimento no está en el catálogo.
-class _Categoria {
-  const _Categoria(this.raices, this.kcal, this.p, this.c, this.f);
-
-  final List<String> raices;
-  final double kcal;
-  final double p;
-  final double c;
-  final double f;
-}
-
-/// Vocabulario de un idioma para leer comidas y entradas del diario.
+/// Vocabulario de un idioma para leer entradas del diario.
 class _Lexico {
   const _Lexico({
-    required this.conectores,
-    required this.con,
-    required this.modificadores,
-    required this.unidades,
-    required this.de,
-    required this.articulos,
-    required this.piezas,
-    required this.categorias,
     required this.positivas,
     required this.negativas,
     required this.energiaAlta,
@@ -89,14 +43,6 @@ class _Lexico {
     required this.calma,
   });
 
-  final List<String> conectores;
-  final String con;
-  final List<String> modificadores;
-  final List<String> unidades;
-  final List<String> de;
-  final List<String> articulos;
-  final List<_Pieza> piezas;
-  final List<_Categoria> categorias;
   final List<String> positivas;
   final List<String> negativas;
   final List<String> energiaAlta;
@@ -105,43 +51,8 @@ class _Lexico {
   final List<String> calma;
 }
 
-const List<_Categoria> _categoriasEs = <_Categoria>[
-  _Categoria(<String>['pollo', 'pavo'], 165, 31, 0, 3.6),
-  _Categoria(<String>['carne', 'res', 'lomo'], 210, 26, 0, 11),
-  _Categoria(<String>['huevo'], 155, 13, 1.1, 11),
-  _Categoria(<String>['arroz'], 130, 2.7, 28, 0.3),
-  _Categoria(<String>['avena'], 375, 13.5, 68, 7),
-  _Categoria(<String>['atun', 'atún', 'salmon', 'salmón', 'pescado'], 180, 24, 0, 9),
-  _Categoria(<String>['aguacate'], 160, 2, 8.5, 14.7),
-  _Categoria(<String>['yogur', 'leche'], 65, 4.5, 5, 3.2),
-];
-
 const Map<String, _Lexico> _lexicos = <String, _Lexico>{
   'es': _Lexico(
-    conectores: <String>['y', 'e'],
-    con: 'con',
-    modificadores: <String>[
-      'piel',
-      'cáscara',
-      'cascara',
-      'hueso',
-      'sal',
-      'azúcar',
-      'azucar',
-      'agua',
-    ],
-    unidades: <String>['g', 'gr', 'gramos', 'ml', 'mililitros'],
-    de: <String>['de'],
-    articulos: <String>['un', 'una', 'unos', 'unas', 'el', 'la', 'los', 'las'],
-    piezas: <_Pieza>[
-      _Pieza(<String>['huevo'], 55, 'huevo cocido'),
-      _Pieza(<String>['platano', 'plátano', 'banano'], 120, 'platano banano'),
-      _Pieza(<String>['manzana'], 150, 'manzana fresca'),
-      _Pieza(<String>['naranja'], 130, 'naranja'),
-      _Pieza(<String>['rebanada', 'pan'], 35, 'pan integral'),
-      _Pieza(<String>['arepa'], 100, 'arepa'),
-    ],
-    categorias: _categoriasEs,
     positivas: <String>[
       'feliz',
       'contento',
@@ -195,29 +106,6 @@ const Map<String, _Lexico> _lexicos = <String, _Lexico>{
     calma: <String>['relajado', 'descanso', 'tranquilidad'],
   ),
   'en': _Lexico(
-    conectores: <String>['and'],
-    con: 'with',
-    modificadores: <String>['skin', 'peel', 'bone', 'salt', 'sugar', 'water'],
-    unidades: <String>['g', 'gr', 'grams', 'gram', 'ml', 'milliliters'],
-    de: <String>['of'],
-    articulos: <String>['a', 'an', 'the', 'some'],
-    piezas: <_Pieza>[
-      _Pieza(<String>['egg'], 55, 'boiled egg'),
-      _Pieza(<String>['banana'], 120, 'banana'),
-      _Pieza(<String>['apple'], 150, 'apple'),
-      _Pieza(<String>['orange'], 130, 'orange'),
-      _Pieza(<String>['slice', 'bread', 'toast'], 35, 'whole wheat bread'),
-    ],
-    categorias: <_Categoria>[
-      _Categoria(<String>['chicken', 'turkey'], 165, 31, 0, 3.6),
-      _Categoria(<String>['beef', 'steak', 'meat', 'pork'], 210, 26, 0, 11),
-      _Categoria(<String>['egg'], 155, 13, 1.1, 11),
-      _Categoria(<String>['rice'], 130, 2.7, 28, 0.3),
-      _Categoria(<String>['oat'], 375, 13.5, 68, 7),
-      _Categoria(<String>['tuna', 'salmon', 'fish'], 180, 24, 0, 9),
-      _Categoria(<String>['avocado'], 160, 2, 8.5, 14.7),
-      _Categoria(<String>['yogurt', 'yoghurt', 'milk'], 65, 4.5, 5, 3.2),
-    ],
     positivas: <String>[
       'happy',
       'glad',
@@ -264,29 +152,6 @@ const Map<String, _Lexico> _lexicos = <String, _Lexico>{
     calma: <String>['relaxed', 'rest', 'rested', 'tranquil'],
   ),
   'pt': _Lexico(
-    conectores: <String>['e'],
-    con: 'com',
-    modificadores: <String>['pele', 'casca', 'osso', 'sal', 'açúcar', 'acucar', 'água', 'agua'],
-    unidades: <String>['g', 'gr', 'gramas', 'ml', 'mililitros'],
-    de: <String>['de', 'do', 'da'],
-    articulos: <String>['um', 'uma', 'uns', 'umas', 'o', 'a', 'os', 'as'],
-    piezas: <_Pieza>[
-      _Pieza(<String>['ovo'], 55, 'ovo cozido'),
-      _Pieza(<String>['banana'], 120, 'banana'),
-      _Pieza(<String>['maçã', 'maca'], 150, 'maçã'),
-      _Pieza(<String>['laranja'], 130, 'laranja'),
-      _Pieza(<String>['fatia', 'pão', 'pao'], 35, 'pão integral'),
-    ],
-    categorias: <_Categoria>[
-      _Categoria(<String>['frango', 'peru'], 165, 31, 0, 3.6),
-      _Categoria(<String>['carne', 'bife', 'lombo'], 210, 26, 0, 11),
-      _Categoria(<String>['ovo'], 155, 13, 1.1, 11),
-      _Categoria(<String>['arroz'], 130, 2.7, 28, 0.3),
-      _Categoria(<String>['aveia'], 375, 13.5, 68, 7),
-      _Categoria(<String>['atum', 'salmão', 'salmao', 'peixe'], 180, 24, 0, 9),
-      _Categoria(<String>['abacate'], 160, 2, 8.5, 14.7),
-      _Categoria(<String>['iogurte', 'leite'], 65, 4.5, 5, 3.2),
-    ],
     positivas: <String>[
       'feliz',
       'contente',
@@ -358,7 +223,7 @@ class TextAssistant {
   Future<ParsedMealResult> parseMealText(String rawText, {String idioma = 'es'}) async {
     final String trimmed = rawText.trim();
     if (trimmed.isEmpty) return const ParsedMealResult(items: <ParsedMealItem>[]);
-    return ParsedMealResult(items: _parseMeal(trimmed, _lexico(idioma)));
+    return ParsedMealResult(items: MealPhrase.parse(trimmed, idioma));
   }
 
   /// Sugiere ánimo, energía, estrés y etiquetas para una entrada del diario.
@@ -374,102 +239,6 @@ class TextAssistant {
       );
     }
     return _analyzeJournal(trimmed, _lexico(l10n.localeName), l10n);
-  }
-
-  static String _alternativa(List<String> palabras) => palabras.map(RegExp.escape).join('|');
-
-  List<ParsedMealItem> _parseMeal(String text, _Lexico lx) {
-    final List<ParsedMealItem> items = <ParsedMealItem>[];
-
-    // Separa por conectores y por "con", salvo cuando "con" introduce un
-    // modificador culinario ("con piel", "con sal") que forma parte del alimento.
-    final List<String> segments = text
-        .replaceAll(
-          RegExp('\\s+(?:${_alternativa(lx.conectores)})\\s+', caseSensitive: false),
-          ', ',
-        )
-        .replaceAll(
-          RegExp(
-            '\\s+${lx.con}\\s+(?!(?:${_alternativa(lx.modificadores)})\\b)',
-            caseSensitive: false,
-          ),
-          ', ',
-        )
-        .replaceAll('\n', ', ')
-        .split(',');
-
-    final RegExp regexGrams = RegExp(
-      '(\\d+(?:[\\.,]\\d+)?)\\s*(?:${_alternativa(lx.unidades)})\\s+(?:(?:${_alternativa(lx.de)})\\s+)?(.+)',
-      caseSensitive: false,
-    );
-    final RegExp regexQuantity = RegExp(
-      '(\\d+)\\s*(?:x\\s*)?([^\\d\\s]\\S*)(?:\\s+(.*))?',
-      caseSensitive: false,
-    );
-    final RegExp articulo = RegExp('^(?:${_alternativa(lx.articulos)})\\s+', caseSensitive: false);
-
-    for (final String rawSegment in segments) {
-      final String seg = rawSegment.trim();
-      if (seg.isEmpty) continue;
-
-      double grams = 100.0;
-      String name = seg;
-
-      final RegExpMatch? matchGrams = regexGrams.firstMatch(seg);
-      final RegExpMatch? matchQty = matchGrams == null ? regexQuantity.firstMatch(seg) : null;
-
-      if (matchGrams != null) {
-        grams = double.tryParse(matchGrams.group(1)!.replaceAll(',', '.')) ?? 100.0;
-        name = matchGrams.group(2)!.trim();
-      } else if (matchQty != null) {
-        final int count = int.tryParse(matchQty.group(1)!) ?? 1;
-        final String noun = matchQty.group(2)!.toLowerCase();
-        _Pieza? pieza;
-        for (final _Pieza p in lx.piezas) {
-          if (p.raices.any(noun.startsWith)) {
-            pieza = p;
-            break;
-          }
-        }
-        if (pieza != null) {
-          grams = count * pieza.gramos;
-          name = pieza.nombre;
-        } else {
-          grams = count * 100.0;
-          name = <String>[noun, if (matchQty.group(3) != null) matchQty.group(3)!].join(' ');
-        }
-      }
-
-      // "0 g de arroz" no es una comida; cantidades enormes son errores de dictado.
-      if (!grams.isFinite || grams <= 0) continue;
-      grams = grams.clamp(1.0, 5000.0);
-
-      name = name
-          .replaceAll(articulo, '')
-          .replaceAll(RegExp(r'[^\w\sáéíóúüñãõâêôçàÁÉÍÓÚÜÑÃÕÂÊÔÇÀ]'), '')
-          .trim();
-      if (name.isEmpty) continue;
-
-      final String lower = name.toLowerCase();
-      _Categoria? categoria;
-      for (final _Categoria c in lx.categorias) {
-        if (c.raices.any(lower.contains)) {
-          categoria = c;
-          break;
-        }
-      }
-      items.add(
-        ParsedMealItem(
-          searchTerm: name,
-          grams: grams,
-          fallbackKcal: categoria?.kcal ?? 130.0,
-          fallbackP: categoria?.p ?? 4.0,
-          fallbackC: categoria?.c ?? 20.0,
-          fallbackF: categoria?.f ?? 3.0,
-        ),
-      );
-    }
-    return items;
   }
 
   JournalTextAnalysis _analyzeJournal(String text, _Lexico lx, AppLocalizations l10n) {

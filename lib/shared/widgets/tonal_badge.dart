@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/sc_colors.dart';
+import '../theme/sc_estilo.dart';
 import '../theme/sc_theme.dart';
 import '../theme/sc_tokens.dart';
 
@@ -26,7 +27,7 @@ class TonalBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: ScSpace.s, vertical: 3),
       decoration: BoxDecoration(
         color: c.isFlat ? c.bg2 : tint.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(c.isFlat ? 4 : ScRadius.pill),
+        borderRadius: BorderRadius.circular(c.isFlat ? 4 : context.estilo.radioChip),
         border: c.isFlat ? Border.all(color: c.line2, width: 1.2) : null,
       ),
       child: Row(

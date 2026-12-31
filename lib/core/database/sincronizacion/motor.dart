@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:drift/drift.dart' show QueryRow, Variable;
+import 'package:drift/isolate.dart' show DriftRemoteException;
+import 'package:sqlite3/sqlite3.dart' show SqliteException;
 
 import '../../sync/contrato.dart';
 import '../../sync/esquema_v9.dart';
@@ -30,6 +32,8 @@ class TablaCompartida {
     required this.tabla,
     required this.entidad,
     required this.clave,
+    required this.unico,
+    required this.publicarSi,
     required this.columnas,
     required this.referencias,
     required this.natural,
@@ -37,6 +41,13 @@ class TablaCompartida {
   final String tabla;
   final EntidadSincronizada entidad;
   final String clave;
+
+  /// Solo existe una fila en toda la base (el perfil, Nibi).
+  final bool unico;
+
+  /// Condición SQL de la especificación: lo que no la cumple (el catálogo sembrado) nunca
+  /// se ofrece por sí mismo, solo como dependencia de otro registro.
+  final String? publicarSi;
   final List<ColumnaCompartida> columnas;
   final Map<String, String> referencias;
   final List<AlternativaNatural> natural;
@@ -53,6 +64,8 @@ List<TablaCompartida> _cargar() {
         tabla: t['tabla']! as String,
         entidad: EntidadSincronizada.values.firstWhere((e) => e.codigo == t['entidad']),
         clave: t['clave']! as String,
+        unico: t['unico']! as bool,
+        publicarSi: t['publicar_si'] as String?,
         columnas: [
           for (final c in (t['columnas']! as List).cast<Map<String, Object?>>())
             ColumnaCompartida(
@@ -100,6 +113,24 @@ class ResultadoDelPc {
   final String id;
   final String estado;
   final int revision;
+}
+
+/// Claves que la propia base declara únicas: si el escritorio trae otra identidad para la
+/// misma clave, es el mismo registro, aunque el de aquí ya se hubiera compartido antes.
+const _clavesUnicas = <String, String>{
+  'daily_summaries': 'date_key',
+  'food_items': 'barcode',
+  'coin_ledger': 'date_key,action_type',
+  'habit_logs': 'habit_id,date_key',
+};
+
+typedef _Equivalente = ({String clave, String registro, int compartida});
+
+/// Un choque con una restricción de la base. Con SQLite en su propio aislado, Drift
+/// entrega la excepción original dentro de la suya.
+bool _esRestriccion(Object error) {
+  final causa = error is DriftRemoteException ? error.remoteCause : error;
+  return causa is SqliteException && causa.resultCode == 19;
 }
 
 String identificadorAleatorio([Random? azar]) {
@@ -229,7 +260,14 @@ class MotorDeSincronizacion {
     return (clave: clave, eliminado: f.single.read<int>('eliminado') == 1 || existe.isEmpty);
   }
 
-  Future<String?> _equivalente(TablaCompartida t, List<Object?> valores) async {
+  /// Fila de aquí que es la misma que trae el escritorio con otra identidad. Cuentan las
+  /// que nunca se compartieron, las de clave única y, durante una relectura, las que el
+  /// escritorio no ha nombrado ([conocidos]): vienen de otro ordenador.
+  Future<_Equivalente?> _equivalente(
+    TablaCompartida t,
+    List<Object?> valores,
+    Set<String>? conocidos,
+  ) async {
     for (final a in t.natural) {
       final condiciones = <String>[];
       final args = <Object?>[t.tabla];
@@ -250,14 +288,80 @@ class MotorDeSincronizacion {
       if (!valida || (args.length > 1 && args.skip(1).every((v) => v == null))) continue;
       final donde = condiciones.isEmpty ? '' : ' AND ${condiciones.join(' AND ')}';
       final f = await _filas(
-        'SELECT i.clave FROM "${t.tabla}" f JOIN sc_sync_identidades i '
+        'SELECT i.clave, i.registro, i.compartida FROM "${t.tabla}" f '
+        'JOIN sc_sync_identidades i '
         'ON i.tabla = ? AND i.clave = CAST(f."${t.clave}" AS TEXT) '
-        'WHERE i.compartida = 0 AND i.eliminado = 0$donde LIMIT 1',
+        'WHERE i.eliminado = 0$donde ORDER BY i.compartida, i.rowid',
         args,
       );
-      if (f.isNotEmpty) return f.first.read<String>('clave');
+      final unica = t.unico || _clavesUnicas[t.tabla] == a.columnas.join(',');
+      for (final fila in f) {
+        final registro = fila.read<String>('registro');
+        final compartida = fila.read<int>('compartida');
+        if (compartida == 0 || unica || (conocidos != null && !conocidos.contains(registro))) {
+          return (clave: fila.read<String>('clave'), registro: registro, compartida: compartida);
+        }
+      }
     }
     return null;
+  }
+
+  static bool _iguales(Map<String, Object?>? a, Map<String, Object?>? b) => a == null || b == null
+      ? a == b
+      : a.length == b.length && a.keys.every((k) => b.containsKey(k) && a[k] == b[k]);
+
+  /// Si lo de aquí difiere de lo que trae el escritorio y él no lo ha visto. Entonces no se
+  /// sustituye: se le propone y, como marca el contrato, la persona decide.
+  Future<bool> _sinVer(TablaCompartida t, _Equivalente aqui, Map<String, Object?> datos) async {
+    // La misma recompensa ganada en los dos equipos no es una edición que revisar.
+    if (t.entidad == EntidadSincronizada.accionNibi) return false;
+    if (_iguales(await leer(t, aqui.clave), datos)) return false;
+    if (aqui.compartida == 0) {
+      final propio = await _filas(
+        'SELECT 1 FROM sc_sync_diario WHERE registro = ? AND origen IS NULL',
+        [aqui.registro],
+      );
+      if (propio.isEmpty) return false;
+    }
+    return !(t.unico && await _deFabrica(t, aqui.clave));
+  }
+
+  /// Si la fila conserva los valores por defecto del esquema (Nibi recién instalado).
+  Future<bool> _deFabrica(TablaCompartida t, String clave) async {
+    final porDefecto = {
+      for (final f in await _filas('SELECT name, dflt_value FROM pragma_table_info(?)', [t.tabla]))
+        f.read<String>('name'): f.readNullable<String>('dflt_value'),
+    };
+    final condiciones = <String>[];
+    for (final c in t.columnas) {
+      final valor = porDefecto[c.nombre];
+      if (valor == null && !c.nulo) return false;
+      condiciones.add('"${c.nombre}" IS ${valor ?? 'NULL'}');
+    }
+    final f = await _filas(
+      'SELECT 1 FROM "${t.tabla}" WHERE CAST("${t.clave}" AS TEXT) = ? '
+      'AND ${condiciones.join(' AND ')}',
+      [clave],
+    );
+    return f.isNotEmpty;
+  }
+
+  /// Deja un registro de aquí pendiente de envío sobre la revisión [base] del escritorio.
+  Future<void> _ofrecer(String entidad, String registro, int base) async {
+    await _ejecutar(
+      'UPDATE sc_sync_identidades SET compartida = ?, en_conflicto = 0 WHERE registro = ?',
+      [base, registro],
+    );
+    await _ejecutar(
+      'INSERT INTO sc_sync_revisiones (entidad, registro, revision) VALUES (?, ?, ?) '
+      'ON CONFLICT (entidad, registro) DO UPDATE SET revision = excluded.revision',
+      [entidad, registro, base + 1],
+    );
+    await _ejecutar(
+      'INSERT INTO sc_sync_diario (registro, origen) VALUES (?, NULL) '
+      'ON CONFLICT (registro) DO UPDATE SET origen = NULL',
+      [registro],
+    );
   }
 
   Future<void> _control(String? origen, String? registro) => _ejecutar(
@@ -266,20 +370,39 @@ class MotorDeSincronizacion {
   );
 
   /// Escribe la versión del escritorio tal como llega: sin recompensas ni consumos nuevos.
-  Future<void> _escribir(String origen, CambioSincronizado cambio, int revision) async {
+  /// Devuelve `false` si se conservó la de aquí para proponérsela.
+  Future<bool> _escribir(
+    String origen,
+    CambioSincronizado cambio,
+    int revision,
+    Set<String>? conocidos,
+  ) async {
     final t = tablaDeEntidad(cambio.entidad);
     if (t == null) throw const FalloDeSincronizacion('INVALID_INPUT');
     final registro = cambio.registro;
     var local = await _local(t, registro);
-    if (local == null && cambio.operacion == OperacionSincronizada.guardar) {
+    if ((local == null || local.eliminado) && cambio.operacion == OperacionSincronizada.guardar) {
       final valores = await _traducir(t, cambio.datos!);
-      final clave = await _equivalente(t, valores);
-      if (clave != null) {
-        // Una fila equivalente que nunca se compartió adopta la identidad del escritorio.
+      final aqui = await _equivalente(t, valores, conocidos);
+      if (aqui != null) {
+        // La fila equivalente adopta la identidad del escritorio.
+        final conservar = await _sinVer(t, aqui, cambio.datos!);
+        if (local != null) {
+          await _ejecutar('DELETE FROM sc_sync_diario WHERE registro = ?', [registro]);
+          await _ejecutar('DELETE FROM sc_sync_identidades WHERE registro = ?', [registro]);
+        }
+        await _ejecutar('DELETE FROM sc_sync_revisiones WHERE entidad = ? AND registro = ?', [
+          t.entidad.codigo,
+          aqui.registro,
+        ]);
         await _ejecutar(
           'UPDATE sc_sync_identidades SET registro = ? WHERE tabla = ? AND clave = ?',
-          [registro, t.tabla, clave],
+          [registro, t.tabla, aqui.clave],
         );
+        if (conservar) {
+          await _ofrecer(t.entidad.codigo, registro, 0);
+          return false;
+        }
         local = await _local(t, registro);
       }
     }
@@ -325,6 +448,7 @@ class MotorDeSincronizacion {
     } finally {
       await _control(null, null);
     }
+    return true;
   }
 
   Future<void> _proyectar(
@@ -363,8 +487,12 @@ class MotorDeSincronizacion {
     final cambios = <CambioSincronizado>[];
     final emitidos = <String>{};
     for (final f in filas) {
-      if (cambios.length >= limite) break;
-      await _emitir(f.read<String>('registro'), cambios, emitidos, limite, 0);
+      // Un registro viaja siempre con lo que necesita: si no cabe entero, va en el lote
+      // siguiente. Un lote por encima del máximo lo rechaza el escritorio completo.
+      final grupo = <CambioSincronizado>[];
+      await _emitir(f.read<String>('registro'), grupo, emitidos, 0);
+      if (cambios.isNotEmpty && cambios.length + grupo.length > limite) break;
+      cambios.addAll(grupo);
     }
     return cambios;
   }
@@ -373,10 +501,9 @@ class MotorDeSincronizacion {
     String registro,
     List<CambioSincronizado> cambios,
     Set<String> emitidos,
-    int limite,
     int profundidad,
   ) async {
-    if (profundidad > 4 || cambios.length >= limite || !emitidos.add(registro)) return;
+    if (profundidad > 4 || !emitidos.add(registro)) return;
     final i = await _filas(
       'SELECT tabla, clave, eliminado, compartida FROM sc_sync_identidades WHERE registro = ?',
       [registro],
@@ -395,7 +522,7 @@ class MotorDeSincronizacion {
             [r],
           );
           if (dep.isNotEmpty && dep.single.read<int>('compartida') == 0) {
-            await _emitir(r, cambios, emitidos, limite, profundidad + 1);
+            await _emitir(r, cambios, emitidos, profundidad + 1);
           }
         }
       }
@@ -456,7 +583,16 @@ class MotorDeSincronizacion {
 
   /// Aplica los cambios del escritorio. Una edición local aún no enviada se conserva:
   /// el escritorio decidirá cuando llegue. Devuelve cuántos registros cambiaron.
-  Future<int> aplicar(String pc, List<CambioSincronizado> cambios) async {
+  ///
+  /// [conocidos] solo se pasa durante una relectura: lo que el escritorio ha nombrado
+  /// desde que empezó. En [pospuestos] quedan los que no se pudieron escribir todavía,
+  /// normalmente porque su referencia llega en otra página.
+  Future<int> aplicar(
+    String pc,
+    List<CambioSincronizado> cambios, {
+    Set<String>? conocidos,
+    List<CambioSincronizado>? pospuestos,
+  }) async {
     var aplicados = 0;
     await _escritura(() async {
       for (final c in cambios) {
@@ -470,21 +606,129 @@ class MotorDeSincronizacion {
           final compartida = estado.single.read<int>('compartida');
           final pendiente = estado.single.read<int>('revision') > compartida;
           final enConflicto = estado.single.read<int>('en_conflicto') == 1;
+          if (conocidos != null && c.base < compartida) {
+            await _contrastar(c, compartida);
+            continue;
+          }
           if (c.base < compartida) continue;
           if (pendiente && !enConflicto) continue;
           // En conflicto, solo una decisión del escritorio (revisión posterior) sustituye lo local.
           if (pendiente && enConflicto && c.base <= compartida) continue;
         }
+        // Un registro inválido, con referencias ausentes o que la base no admite no detiene
+        // el resto del lote: la próxima página volvería a fallar en el mismo punto.
+        await _ejecutar('SAVEPOINT cambio');
         try {
-          await _escribir(pc, c, c.base + 1);
-          aplicados++;
-        } on FalloDeSincronizacion {
-          // Un registro inválido o con referencias ausentes no detiene el resto del lote.
+          if (await _escribir(pc, c, c.base + 1, conocidos)) aplicados++;
+          await _ejecutar('RELEASE cambio');
+        } catch (e) {
+          await _ejecutar('ROLLBACK TO cambio');
+          await _ejecutar('RELEASE cambio');
+          if (e is FalloDeSincronizacion) {
+            pospuestos?.add(c);
+          } else if (!_esRestriccion(e)) {
+            rethrow;
+          }
         }
       }
     });
     if (aplicados > 0) _db.markTablesUpdated(_db.allTables);
     return aplicados;
+  }
+
+  /// En una relectura, el escritorio nombra un registro con una revisión que aquí ya se
+  /// conocía o era posterior: volvió a una copia. Si el contenido coincide se toma su
+  /// revisión; si no, lo de aquí se le ofrece para que no se pierda.
+  Future<void> _contrastar(CambioSincronizado c, int compartida) async {
+    final t = tablaDeEntidad(c.entidad);
+    final i = await _filas(
+      'SELECT tabla, clave, eliminado, en_conflicto FROM sc_sync_identidades WHERE registro = ?',
+      [c.registro],
+    );
+    if (t == null || i.single.read<String>('tabla') != t.tabla) return;
+    final aqui = i.single.read<int>('eliminado') == 1
+        ? null
+        : await leer(t, i.single.read<String>('clave'));
+    final suya = c.base + 1;
+    if (_iguales(aqui, c.datos)) {
+      await _ejecutar(
+        'UPDATE sc_sync_identidades SET compartida = ?, en_conflicto = 0 WHERE registro = ?',
+        [suya, c.registro],
+      );
+      await _ejecutar('UPDATE sc_sync_revisiones SET revision = ? WHERE registro = ?', [
+        suya,
+        c.registro,
+      ]);
+    } else {
+      // Con la misma revisión y otro contenido hubo cambios en los dos: se ofrece sobre la
+      // anterior para que el escritorio lo registre como conflicto y no lo pise.
+      await _ofrecer(t.entidad.codigo, c.registro, suya < compartida ? suya : c.base);
+    }
+  }
+
+  static const _claveRelectura = 'sync.pc.releer';
+
+  /// Si hay que volver a leer todo lo del escritorio [pc] antes de enviarle nada: quedó
+  /// una relectura a medias, o es otro ordenador y aquí hay historial que ya se compartió
+  /// con uno anterior y que este no conoce.
+  Future<bool> debeReleer(String pc) async {
+    if (await _db.readUiPreference(_claveRelectura) == pc) return true;
+    final f = await _filas(
+      'SELECT NOT EXISTS(SELECT 1 FROM sc_sync_pares WHERE nodo = ?) '
+      'AND EXISTS(SELECT 1 FROM sc_sync_identidades WHERE compartida > 0 OR en_conflicto = 1) '
+      'AS releer',
+      [pc],
+    );
+    return f.single.read<int>('releer') == 1;
+  }
+
+  /// Anota la relectura antes de empezarla: un corte a la mitad la repite desde el principio.
+  Future<void> empezarRelectura(String pc) => _escritura(() async {
+    await _ejecutar(
+      'INSERT INTO ui_preferences (pref_key, pref_value) VALUES (?, ?) '
+      'ON CONFLICT (pref_key) DO UPDATE SET pref_value = excluded.pref_value',
+      [_claveRelectura, pc],
+    );
+    await _ejecutar('UPDATE sc_sync_pares SET cursor = 0 WHERE nodo = ?', [pc]);
+  });
+
+  /// Con todo leído, lo que el escritorio no nombró no lo tiene: se le ofrece como nuevo.
+  /// Una baja de algo que no conoce no se le cuenta.
+  Future<void> terminarRelectura(Set<String> conocidos) => _escritura(() async {
+    final f = await _filas(
+      'SELECT registro, tabla, clave, eliminado FROM sc_sync_identidades '
+      'WHERE compartida > 0 OR en_conflicto = 1',
+    );
+    for (final fila in f) {
+      final registro = fila.read<String>('registro');
+      final t = tablaLlamada(fila.read<String>('tabla'));
+      if (t == null || conocidos.contains(registro)) continue;
+      if (fila.read<int>('eliminado') == 1) {
+        await _ejecutar(
+          'UPDATE sc_sync_identidades SET en_conflicto = 0, compartida = coalesce((SELECT revision '
+          'FROM sc_sync_revisiones WHERE entidad = ? AND registro = ?), compartida) '
+          'WHERE registro = ?',
+          [t.entidad.codigo, registro, registro],
+        );
+      } else if (await _publicable(t, fila.read<String>('clave'))) {
+        await _ofrecer(t.entidad.codigo, registro, 0);
+      } else {
+        await _ejecutar(
+          'UPDATE sc_sync_identidades SET compartida = 0, en_conflicto = 0 WHERE registro = ?',
+          [registro],
+        );
+      }
+    }
+    await _ejecutar('DELETE FROM ui_preferences WHERE pref_key = ?', [_claveRelectura]);
+  });
+
+  Future<bool> _publicable(TablaCompartida t, String clave) async {
+    if (t.publicarSi == null) return true;
+    final f = await _filas(
+      'SELECT 1 FROM "${t.tabla}" WHERE CAST("${t.clave}" AS TEXT) = ? AND (${t.publicarSi})',
+      [clave],
+    );
+    return f.isNotEmpty;
   }
 
   /// Cursor y época del escritorio conocidos por este teléfono.
@@ -537,6 +781,12 @@ class MotorDeSincronizacion {
   /// todo el diario del escritorio, que trae su versión. La otra opción, conservar la
   /// del teléfono, se decide en el escritorio («Cambios por revisar»).
   Future<void> usarLaDelEquipo(String registro) => _escritura(() async {
+    // Lo que nunca llegó a compartirse no tiene revisión a la que volver.
+    await _ejecutar(
+      'DELETE FROM sc_sync_revisiones WHERE registro = ? AND EXISTS(SELECT 1 '
+      'FROM sc_sync_identidades WHERE registro = ? AND compartida = 0)',
+      [registro, registro],
+    );
     await _ejecutar(
       'UPDATE sc_sync_revisiones SET revision = (SELECT compartida FROM sc_sync_identidades '
       'WHERE registro = ?) WHERE registro = ?',

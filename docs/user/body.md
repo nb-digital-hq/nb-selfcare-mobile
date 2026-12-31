@@ -13,4 +13,6 @@
 * **Falsa subida:** si el peso sube por agua (sal, carbohidratos, ciclo, creatina), la app te lo explica.
 * **Evolución:** gráfica de peso, grasa, músculo, agua, grasa visceral o puntuación, por período, con historial.
 * **Composición corporal:** cada métrica con su explicación.
+* **Rutinas:** las que armas en el ordenador y cuatro listas para empezar. Una figura enseña cada ejercicio, los
+  descansos cuentan solos y al final puedes guardarla como entrenamiento.
 * **Movimiento:** pasos del día y entrenamientos. Registrar un entrenamiento: tipo, minutos y cuánto te costó.

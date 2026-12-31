@@ -10,6 +10,7 @@ import '../../../../core/database/app_database.dart';
 import '../../../../core/domain/enums.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/utils/number_formats.dart';
 import '../../../../shared/widgets/app_icons.dart';
@@ -269,7 +270,7 @@ class _CustomFoodSheetState extends ConsumerState<CustomFoodSheet> {
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
                     color: c.bg3,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(context.estilo.radio(16)),
                     border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                   ),
                   child: Row(
@@ -335,7 +336,9 @@ class _CustomFoodSheetState extends ConsumerState<CustomFoodSheet> {
                     hintText: context.l10n.foodEjArepaDeMaizAsada,
                     filled: true,
                     fillColor: c.bg3,
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(context.estilo.radio(14)),
+                    ),
                   ),
                   validator: (String? val) {
                     if (val == null || val.trim().isEmpty) {
@@ -356,7 +359,9 @@ class _CustomFoodSheetState extends ConsumerState<CustomFoodSheet> {
                           hintText: context.l10n.foodEjCasero,
                           filled: true,
                           fillColor: c.bg3,
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(context.estilo.radio(14)),
+                          ),
                         ),
                       ),
                     ),
@@ -380,7 +385,9 @@ class _CustomFoodSheetState extends ConsumerState<CustomFoodSheet> {
                           hintText: context.l10n.foodEj1Unidad1Taza,
                           filled: true,
                           fillColor: c.bg3,
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(context.estilo.radio(14)),
+                          ),
                         ),
                       ),
                     ),
@@ -395,7 +402,9 @@ class _CustomFoodSheetState extends ConsumerState<CustomFoodSheet> {
                             labelText: context.l10n.foodCodigoEan,
                             filled: true,
                             fillColor: c.bg3,
-                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(context.estilo.radio(14)),
+                            ),
                           ),
                         ),
                       ),
@@ -502,7 +511,9 @@ class _CustomFoodSheetState extends ConsumerState<CustomFoodSheet> {
                     style: FilledButton.styleFrom(
                       backgroundColor: c.accent,
                       foregroundColor: c.ink,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(context.estilo.radio(16)),
+                      ),
                     ),
                     icon: _isSaving
                         ? SizedBox(

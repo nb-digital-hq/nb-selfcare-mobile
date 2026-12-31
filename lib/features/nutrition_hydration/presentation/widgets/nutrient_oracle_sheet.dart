@@ -91,6 +91,7 @@ class NutrientOracleSheet extends ConsumerWidget {
                 ],
               ),
               IconButton(
+                tooltip: context.l10n.commonClose,
                 icon: Icon(AppIcons.close, color: c.text2),
                 onPressed: () => Navigator.of(context).pop(),
               ),

@@ -101,15 +101,14 @@ dependencies {
 }
 
 
-// El APK universal es el que se publica. `flutter build apk --split-per-abi`
-// numera cada APK por ABI como abi * 1000 + versionCode (arm64-v8a = 2000 + n,
-// x86_64 = 4000 + n). Sin este ajuste el universal quedaria por debajo y Android
-// rechazaria actualizar a el desde un APK por ABI (INSTALL_FAILED_VERSION_DOWNGRADE).
-// Con 10000 + n el universal siempre gana y sigue creciendo con cada version.
+// Todos los APK de una version llevan el mismo versionCode, 10000 + n. Por defecto
+// `flutter build apk --split-per-abi` numera abi * 1000 + n (arm64-v8a = 2000 + n),
+// y como el actualizador baja el APK de la arquitectura, a quien instalo el
+// universal Android le rechazaba la actualizacion (INSTALL_FAILED_VERSION_DOWNGRADE).
+// Con el mismo numero se puede pasar de cualquiera a cualquiera, tambien desde la
+// 1.0.0, cuyo universal es el 10005.
 androidComponents {
     onVariants { variant ->
-        variant.outputs
-            .filter { it.filters.isEmpty() }
-            .forEach { it.versionCode.set(10000 + flutter.versionCode) }
+        variant.outputs.forEach { it.versionCode.set(10000 + flutter.versionCode) }
     }
 }

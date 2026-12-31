@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_tokens.dart';
 import '../../../../shared/widgets/app_icons.dart';
 import '../../application/nibi_overview.dart';
@@ -158,7 +159,7 @@ class _NibiStageState extends State<NibiStage> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     final ScColors c = context.sc;
     final AppLocalizations l10n = context.l10n;
-    final BorderRadius radius = BorderRadius.circular(ScRadius.cardOf(c));
+    final BorderRadius radius = BorderRadius.circular(context.estilo.radioTarjeta);
     final Color rule = c.isFlat ? c.line2 : c.line;
     final bool breathing = _mode == _StageMode.breathing;
     final double stageHeight = _mode == _StageMode.normal ? _height : _breathingHeight;
@@ -331,7 +332,7 @@ class _Plate extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: ScSpace.xl, vertical: ScSpace.s),
       decoration: BoxDecoration(
         color: c.isFlat ? c.bg2 : c.bg2.withValues(alpha: 0.9),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(context.estilo.radio(20)),
         border: Border.all(color: c.isFlat ? c.line2 : c.line, width: c.isFlat ? 1.5 : 1),
       ),
       child: child,
@@ -428,7 +429,7 @@ class _CareButton extends StatelessWidget {
       excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(ScRadius.tileOf(c)),
+        borderRadius: BorderRadius.circular(context.estilo.radioFila),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: ScSpace.s, horizontal: 2),
           child: Column(

@@ -60,6 +60,8 @@ void main() {
   }
 
   test('Los alimentos sin grupo NOVA no cuentan como "comida real"', () async {
+    // Los de partida ya vienen clasificados: aquí se quita el grupo a propósito.
+    await db.customStatement('UPDATE food_items SET nova_group = NULL');
     await logOn(DateTime(2026, 10, 28, 13), 'Pechuga', 150);
     final ProviderContainer c = createTestContainer(db, now: DateTime(2026, 10, 28, 14));
     addTearDown(c.dispose);

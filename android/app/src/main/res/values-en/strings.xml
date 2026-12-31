@@ -17,4 +17,15 @@
     <string name="phase_autophagy">Autophagy</string>
     <string name="movement_title">A 2-minute active break?</string>
     <string name="movement_body">A quick stretch or a short walk now does your back and your energy good.</string>
+    <string name="widget_agua">Water</string>
+    <string name="widget_agua_detalle">Today so far, and two glasses one tap away</string>
+    <string name="widget_ayuno">Fasting</string>
+    <string name="widget_ayuno_detalle">Time elapsed and when you reach your goal</string>
+    <string name="widget_tomas">Today\'s doses</string>
+    <string name="widget_tomas_detalle">Your medication and supplements, with a checkbox</string>
+    <string name="widget_agua_250">Add 250 millilitres</string>
+    <string name="widget_agua_500">Add 500 millilitres</string>
+    <string name="widget_ej_agua">of 2,500 ml</string>
+    <string name="widget_ej_ayuno">Open NB SelfCare to start</string>
+    <string name="widget_ej_tomas">Open NB SelfCare and your doses will show here</string>
 </resources>

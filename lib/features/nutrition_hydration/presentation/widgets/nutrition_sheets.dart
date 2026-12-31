@@ -9,6 +9,7 @@ import '../../../../core/database/models/food_models.dart';
 import '../../../../core/domain/enums.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/utils/number_formats.dart';
 import '../../../../shared/widgets/app_icons.dart';
@@ -124,7 +125,7 @@ class _EditFoodLogSheetState extends ConsumerState<EditFoodLogSheet> {
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               color: c.bg3,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(context.estilo.radio(16)),
               border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
             ),
             child: Row(
@@ -181,7 +182,9 @@ class _EditFoodLogSheetState extends ConsumerState<EditFoodLogSheet> {
                 },
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(context.estilo.radio(12)),
+                  ),
                 ),
                 child: Text(context.l10n.food25G),
               ),
@@ -202,7 +205,9 @@ class _EditFoodLogSheetState extends ConsumerState<EditFoodLogSheet> {
                     filled: true,
                     fillColor: c.bg3,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(context.estilo.radio(14)),
+                    ),
                   ),
                   onChanged: (String v) {
                     final double? parsed = double.tryParse(v.trim().replaceAll(',', '.'));
@@ -220,7 +225,9 @@ class _EditFoodLogSheetState extends ConsumerState<EditFoodLogSheet> {
                 },
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(context.estilo.radio(12)),
+                  ),
                 ),
                 child: Text(context.l10n.food25G2),
               ),
@@ -273,7 +280,9 @@ class _EditFoodLogSheetState extends ConsumerState<EditFoodLogSheet> {
                 style: OutlinedButton.styleFrom(
                   foregroundColor: c.isFlat ? c.text : c.danger,
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(context.estilo.radio(14)),
+                  ),
                 ),
                 icon: const Icon(AppIcons.delete, size: 18),
                 label: Text(context.l10n.commonDelete),
@@ -302,7 +311,9 @@ class _EditFoodLogSheetState extends ConsumerState<EditFoodLogSheet> {
                     backgroundColor: c.accent,
                     foregroundColor: c.ink,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(context.estilo.radio(14)),
+                    ),
                   ),
                   icon: const Icon(AppIcons.check, size: 18),
                   label: Text(

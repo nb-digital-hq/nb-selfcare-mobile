@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../../core/l10n/l10n.dart';
 import '../../../../../core/platform/system_permissions.dart';
 import '../../../../../shared/theme/sc_colors.dart';
+import '../../../../../shared/theme/sc_estilo.dart';
 import '../../../../../shared/theme/sc_theme.dart';
 import '../../../../../shared/widgets/health_card.dart';
 import '../../../../../shared/widgets/section_head.dart';
@@ -188,7 +189,7 @@ class PermissionRow extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
             decoration: BoxDecoration(
               color: c.isFlat ? c.bg3 : c.success.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(context.estilo.radio(10)),
               border: Border.all(color: c.isFlat ? c.text : c.success, width: 1),
             ),
             child: Row(

@@ -32,3 +32,5 @@ contexto, las alternativas y sus consecuencias. La plantilla es [000-template.md
 | [023](023-in-app-updates.md) | Actualizaciones desde GitHub, solo cuando la persona lo pide | Aceptado |
 | [024](024-quit-counters.md) | Libre: contadores para dejar hábitos, sin culpa | Aceptado |
 | [025](025-desktop-sync.md) | Sincronización local con el escritorio, consentida y cifrada | Aceptado |
+| [026](026-shopping-and-workouts.md) | La compra y las rutinas del ordenador, como acompañantes | Aceptado |
+| [027](027-home-screen-widgets.md) | Widgets de inicio que no abren la base | Aceptado |

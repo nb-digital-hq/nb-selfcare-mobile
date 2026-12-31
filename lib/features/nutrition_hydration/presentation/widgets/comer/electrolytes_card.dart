@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/l10n/l10n.dart';
 import '../../../../../shared/theme/sc_colors.dart';
+import '../../../../../shared/theme/sc_estilo.dart';
 import '../../../../../shared/theme/sc_tokens.dart';
 import '../../../../../shared/utils/number_formats.dart';
 import '../../../../../shared/widgets/app_icons.dart';
@@ -146,7 +147,7 @@ class _MicroCell extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(ScSpace.m + 2, ScSpace.m, ScSpace.m, ScSpace.m + 2),
       decoration: BoxDecoration(
         color: c.isFlat ? c.bg2 : c.bg3,
-        borderRadius: BorderRadius.circular(ScRadius.tileOf(c)),
+        borderRadius: BorderRadius.circular(context.estilo.radioFila),
         border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
       ),
       child: Column(
@@ -189,7 +190,7 @@ class _MicroCell extends StatelessWidget {
         child: Material(
           color: Colors.transparent,
           child: InkWell(
-            borderRadius: BorderRadius.circular(ScRadius.tileOf(c)),
+            borderRadius: BorderRadius.circular(context.estilo.radioFila),
             onTap: onTap,
             child: cellContent,
           ),

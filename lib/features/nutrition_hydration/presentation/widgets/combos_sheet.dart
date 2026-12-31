@@ -8,6 +8,7 @@ import '../../../../core/database/models/food_models.dart';
 import '../../../../core/domain/enums.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/utils/number_formats.dart';
 import '../../../../shared/widgets/app_icons.dart';
@@ -88,7 +89,7 @@ class _CombosModalSheetState extends ConsumerState<CombosModalSheet> {
                   padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
                     color: c.bg3,
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(context.estilo.radio(18)),
                     border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                   ),
                   child: Column(
@@ -140,7 +141,7 @@ class _CombosModalSheetState extends ConsumerState<CombosModalSheet> {
                   padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
                   decoration: BoxDecoration(
                     color: c.bg3,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(context.estilo.radio(16)),
                     border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                   ),
                   child: Column(
@@ -165,7 +166,7 @@ class _CombosModalSheetState extends ConsumerState<CombosModalSheet> {
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                             decoration: BoxDecoration(
                               color: c.bg2,
-                              borderRadius: BorderRadius.circular(10),
+                              borderRadius: BorderRadius.circular(context.estilo.radio(10)),
                               border: Border.all(color: c.isFlat ? c.line2 : c.accent),
                             ),
                             child: Text(
@@ -291,7 +292,7 @@ class _ComboCardItem extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: c.bg3,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(context.estilo.radio(18)),
         border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
       ),
       child: Column(
@@ -372,7 +373,9 @@ class _ComboCardItem extends StatelessWidget {
                     backgroundColor: c.accent,
                     foregroundColor: c.ink,
                     padding: const EdgeInsets.symmetric(vertical: 11),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(context.estilo.radio(12)),
+                    ),
                   ),
                   icon: const Icon(AppIcons.add, size: 18),
                   label: Text(

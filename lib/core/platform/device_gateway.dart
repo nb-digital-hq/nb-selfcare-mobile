@@ -13,6 +13,9 @@ abstract interface class DeviceGateway {
 
   /// Vibra con un patrón en milisegundos (espera, vibra, espera, vibra…).
   Future<void> vibrate(List<int> patternMs);
+
+  /// Impide que la pantalla se apague mientras se sigue una sesión guiada.
+  Future<void> mantenerPantalla({required bool encendida});
 }
 
 class MethodChannelDeviceGateway implements DeviceGateway {
@@ -30,6 +33,11 @@ class MethodChannelDeviceGateway implements DeviceGateway {
   @override
   Future<void> vibrate(List<int> patternMs) async {
     await callNative<bool>(_channel, 'vibrate', <String, Object?>{'pattern': patternMs});
+  }
+
+  @override
+  Future<void> mantenerPantalla({required bool encendida}) async {
+    await callNative<bool>(_channel, 'keepScreenOn', <String, Object?>{'on': encendida});
   }
 }
 

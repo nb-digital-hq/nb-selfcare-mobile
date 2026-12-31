@@ -10,6 +10,7 @@ import '../../../../core/database/app_database.dart';
 import '../../../../core/domain/enums.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/utils/number_formats.dart';
 import '../../../../shared/widgets/app_icons.dart';
@@ -75,7 +76,7 @@ class _QuickRpeWorkoutContentState extends ConsumerState<_QuickRpeWorkoutContent
                 height: 42,
                 decoration: BoxDecoration(
                   color: c.soft,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(context.estilo.radio(14)),
                   border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                 ),
                 child: Icon(AppIcons.pesa, color: c.accent, size: 22),
@@ -225,7 +226,7 @@ class _QuickRpeWorkoutContentState extends ConsumerState<_QuickRpeWorkoutContent
             children: _presetDurations.map((mins) {
               final bool isSel = _durationMinutes == mins;
               return InkWell(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(context.estilo.radio(10)),
                 onTap: () {
                   unawaited(HapticFeedback.selectionClick());
                   setState(() => _durationMinutes = mins);
@@ -234,7 +235,7 @@ class _QuickRpeWorkoutContentState extends ConsumerState<_QuickRpeWorkoutContent
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                   decoration: BoxDecoration(
                     color: isSel ? c.accent : c.bg3,
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(context.estilo.radio(10)),
                     border: Border.all(
                       color: isSel && c.isFlat ? c.text : (c.isFlat ? c.line2 : c.line),
                       width: c.isFlat ? 1.5 : 1.0,
@@ -352,7 +353,7 @@ class _QuickRpeWorkoutContentState extends ConsumerState<_QuickRpeWorkoutContent
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(
                     color: c.bg2,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(context.estilo.radio(12)),
                     border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                   ),
                   child: Column(
@@ -442,13 +443,13 @@ class _DisciplineCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final ScColors c = context.sc;
     return InkWell(
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(context.estilo.radio(14)),
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
         decoration: BoxDecoration(
           color: isSelected ? c.soft : c.bg3,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(context.estilo.radio(14)),
           border: Border.all(
             color: isSelected ? c.accent : (c.isFlat ? c.line2 : c.line),
             width: isSelected || c.isFlat ? 1.5 : 1.0,
@@ -507,13 +508,13 @@ class _RpeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final ScColors c = context.sc;
     return InkWell(
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(context.estilo.radio(14)),
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
         decoration: BoxDecoration(
           color: isSelected ? c.soft : c.bg3,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(context.estilo.radio(14)),
           border: Border.all(
             color: isSelected ? c.accent : (c.isFlat ? c.line2 : c.line),
             width: isSelected || c.isFlat ? 1.5 : 1.0,

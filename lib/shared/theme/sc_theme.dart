@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'sc_colors.dart';
-import 'sc_tokens.dart';
+import 'sc_estilo.dart';
 
 part 'temas_suite.dart';
 
@@ -680,15 +680,20 @@ class _InstantPageTransitionsBuilder extends PageTransitionsBuilder {
 
 /// Constructor del [ThemeData] final con tipografías y extensiones de tokens.
 abstract final class ScTheme {
-  static ThemeData build(String key, {ScThemeDef? override}) {
+  static ThemeData build(
+    String key, {
+    ScThemeDef? override,
+    ScLenguaje lenguaje = ScLenguaje.tonal,
+  }) {
     final ScThemeDef def = override ?? scThemeByKey(key);
     final ScColors c = def.colors;
     final Brightness brightness = def.brightness;
     final bool dark = brightness == Brightness.dark;
     final bool flat = c.isFlat;
 
-    final double cardRadius = ScRadius.cardOf(c);
-    final double controlRadius = ScRadius.controlOf(c);
+    final ScEstilo e = ScEstilo.de(lenguaje, papel: flat);
+    final double cardRadius = e.radioTarjeta;
+    final double controlRadius = e.radioControl;
 
     // Contenedor tonal propio del tema (en lugar del derivado del color
     // semilla, que tiñe los controles con un tono ajeno a la paleta).
@@ -747,7 +752,7 @@ abstract final class ScTheme {
       splashFactory: flat ? NoSplash.splashFactory : InkRipple.splashFactory,
       highlightColor: flat ? Colors.transparent : c.text.withValues(alpha: 0.04),
       splashColor: flat ? Colors.transparent : c.text.withValues(alpha: 0.08),
-      extensions: <ThemeExtension<dynamic>>[c],
+      extensions: <ThemeExtension<dynamic>>[c, e],
       textTheme: _textTheme(c),
       iconTheme: IconThemeData(color: c.text, size: 22),
       dividerColor: flat ? c.line2 : c.line,
@@ -795,7 +800,7 @@ abstract final class ScTheme {
           minimumSize: const Size(64, 48),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
           textStyle: buttonText,
-          side: flat ? BorderSide(color: c.line2, width: 1.5) : BorderSide.none,
+          side: e.borde(c),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(controlRadius)),
         ),
       ),
@@ -843,7 +848,7 @@ abstract final class ScTheme {
         ),
         checkColor: WidgetStatePropertyAll<Color>(c.ink),
         side: BorderSide(color: flat ? c.line2 : c.text3, width: flat ? 1.5 : 1.6),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(flat ? 3 : 6)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(flat ? 3 : e.radio(6))),
       ),
       radioTheme: RadioThemeData(
         fillColor: WidgetStateProperty.resolveWith(
@@ -906,8 +911,8 @@ abstract final class ScTheme {
           color: flat ? c.bg : onTonal,
         ),
         checkmarkColor: flat ? c.bg : onTonal,
-        side: flat ? BorderSide(color: c.line2, width: 1.5) : BorderSide.none,
-        shape: StadiumBorder(side: flat ? BorderSide(color: c.line2, width: 1.5) : BorderSide.none),
+        side: e.borde(c),
+        shape: e.formaChip(lado: e.borde(c)),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
@@ -946,22 +951,15 @@ abstract final class ScTheme {
           color: flat ? c.text : c.accent,
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(controlRadius),
-          borderSide: flat ? hairline : BorderSide.none,
+        border: _campo(e, flat ? hairline : BorderSide.none, c),
+        enabledBorder: _campo(e, flat ? hairline : BorderSide.none, c),
+        focusedBorder: _campo(
+          e,
+          BorderSide(color: flat ? c.text : c.accent, width: flat ? 2.5 : 1.8),
+          c,
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(controlRadius),
-          borderSide: flat ? hairline : BorderSide.none,
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(controlRadius),
-          borderSide: BorderSide(color: flat ? c.text : c.accent, width: flat ? 2.5 : 1.8),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(controlRadius),
-          borderSide: BorderSide(color: c.danger, width: 1.5),
-        ),
+        errorBorder: _campo(e, BorderSide(color: c.danger, width: 1.5), c),
+        focusedErrorBorder: _campo(e, BorderSide(color: c.danger, width: 2), c),
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: c.bg2,
@@ -979,7 +977,7 @@ abstract final class ScTheme {
           height: 1.45,
         ),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(flat ? cardRadius : 28),
+          borderRadius: BorderRadius.circular(e.radioHoja),
           side: hairline,
         ),
       ),
@@ -990,7 +988,7 @@ abstract final class ScTheme {
         dragHandleColor: flat ? c.line2 : c.text3.withValues(alpha: 0.5),
         dragHandleSize: const Size(36, 4),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(flat ? cardRadius : 28)),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(e.radioHoja)),
           side: hairline,
         ),
       ),
@@ -1023,7 +1021,7 @@ abstract final class ScTheme {
         headerForegroundColor: flat ? c.text : onTonal,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(flat ? cardRadius : 28),
+          borderRadius: BorderRadius.circular(e.radioHoja),
           side: hairline,
         ),
       ),
@@ -1053,7 +1051,7 @@ abstract final class ScTheme {
           ),
         ),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(flat ? cardRadius : 28),
+          borderRadius: BorderRadius.circular(e.radioHoja),
           side: hairline,
         ),
       ),
@@ -1091,6 +1089,20 @@ abstract final class ScTheme {
           color: c.text,
         ),
       ),
+    );
+  }
+
+  /// Borde de los campos: contorno completo, o solo el trazo inferior en Nítido.
+  static InputBorder _campo(ScEstilo e, BorderSide lado, ScColors c) {
+    if (!e.campoSubrayado) {
+      return OutlineInputBorder(
+        borderRadius: BorderRadius.circular(e.radioControl),
+        borderSide: lado,
+      );
+    }
+    return UnderlineInputBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(e.radioControl)),
+      borderSide: lado == BorderSide.none ? BorderSide(color: c.text3, width: 1.2) : lado,
     );
   }
 

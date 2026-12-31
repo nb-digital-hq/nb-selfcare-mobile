@@ -8,6 +8,7 @@ import '../../../../core/database/app_database.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/services/caffeine_pharmacokinetics_service.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/utils/date_formats.dart';
 import '../../../../shared/utils/number_formats.dart';
@@ -102,7 +103,7 @@ class _CaffeineTrackerSheetState extends ConsumerState<CaffeineTrackerSheet> {
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
                         color: c.isFlat ? c.bg3 : c.accent.withValues(alpha: 0.15),
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(context.estilo.radio(12)),
                       ),
                       child: Icon(Icons.coffee_rounded, color: c.accent, size: 22),
                     ),
@@ -128,6 +129,7 @@ class _CaffeineTrackerSheetState extends ConsumerState<CaffeineTrackerSheet> {
                       ),
                     ),
                     IconButton(
+                      tooltip: context.l10n.commonClose,
                       icon: Icon(AppIcons.close, color: c.text2),
                       onPressed: () => Navigator.of(context).pop(),
                     ),
@@ -140,7 +142,7 @@ class _CaffeineTrackerSheetState extends ConsumerState<CaffeineTrackerSheet> {
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
                     color: c.bg3,
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(context.estilo.radio(14)),
                     border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                   ),
                   child: Column(
@@ -310,6 +312,7 @@ class _CaffeineTrackerSheetState extends ConsumerState<CaffeineTrackerSheet> {
                       ),
                       const SizedBox(width: 8),
                       IconButton.filled(
+                        tooltip: context.l10n.comerAnadir,
                         icon: const Icon(Icons.check),
                         onPressed: () {
                           final String name = _customNameCtrl.text.trim();
@@ -358,7 +361,7 @@ class _CaffeineTrackerSheetState extends ConsumerState<CaffeineTrackerSheet> {
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                       decoration: BoxDecoration(
                         color: c.bg3,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(context.estilo.radio(12)),
                         border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                       ),
                       child: Row(
@@ -396,6 +399,7 @@ class _CaffeineTrackerSheetState extends ConsumerState<CaffeineTrackerSheet> {
                             ),
                           ),
                           IconButton(
+                            tooltip: context.l10n.commonDelete,
                             icon: Icon(Icons.delete_outline_rounded, size: 18, color: c.text2),
                             onPressed: () => unawaited(_deleteDose(log)),
                           ),

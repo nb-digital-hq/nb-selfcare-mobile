@@ -9,6 +9,7 @@ import '../../../../core/domain/enums.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/services/smart_meal_suggester.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/utils/number_formats.dart';
 import '../../../../shared/widgets/app_icons.dart';
@@ -88,6 +89,7 @@ class _DietArchetypePickerSheetState extends ConsumerState<DietArchetypePickerSh
                 ],
               ),
               IconButton(
+                tooltip: context.l10n.commonClose,
                 icon: Icon(AppIcons.close, color: c.text2),
                 onPressed: () => Navigator.of(context).pop(),
               ),
@@ -108,7 +110,7 @@ class _DietArchetypePickerSheetState extends ConsumerState<DietArchetypePickerSh
                 return Container(
                   margin: const EdgeInsets.only(bottom: 10),
                   child: InkWell(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(context.estilo.radio(16)),
                     onTap: () => _selectArchetype(arch.id),
                     child: Container(
                       padding: const EdgeInsets.all(14),
@@ -116,7 +118,7 @@ class _DietArchetypePickerSheetState extends ConsumerState<DietArchetypePickerSh
                         color: isSelected
                             ? (c.isFlat ? c.bg3 : c.accent.withValues(alpha: 0.12))
                             : c.bg2,
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(context.estilo.radio(16)),
                         border: Border.all(
                           color: isSelected
                               ? (c.isFlat ? c.text : c.accent)
@@ -195,7 +197,7 @@ class _MacroPill extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(context.estilo.radio(8)),
       ),
       child: Text(
         label,

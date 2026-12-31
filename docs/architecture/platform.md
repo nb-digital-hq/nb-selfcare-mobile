@@ -54,6 +54,26 @@ Todos se llaman con `callNative`, que nunca lanza: un método ausente o una resp
 | `com.nb.selfcare/app_icon` | Ícono por tema (`activity-alias` aplicado al salir de la app) |
 | `com.nb.selfcare/updater` | Versión instalada, ABI e instalación |
 
+### Enlaces de la suite NB
+
+`MainActivity` declara un `intent-filter` `VIEW`/`BROWSABLE` con el esquema `nb-selfcare`. Flutter entrega la URI
+completa al enrutador y `core/navegacion/enlace_suite.dart` la traduce a una pestaña (`comida`, `cocina` y `semana`
+a Comer; `rutinas` a Cuerpo; `cuidado`, `nibi`, `ayuno`, `perfil`, `hub`); cualquier otra sección abre Hoy. Son las
+rutas que NB SelfCare de escritorio devuelve a NB Spotlight según el contrato de integración 1.1 de NB Hub. 
+
+### Puente con NB Hub Mobile
+
+`SuitePuente.kt` es el proveedor `com.nb.selfcare.suite`, protegido por el permiso de firma
+`com.nb.selfcare.permission.SUITE`. Android no aplica el permiso del manifiesto a `ContentResolver.call`, así que
+`call` y `openFile` lo comprueban con `checkCallingOrSelfPermission` y `call` responde `SUITE_FORBIDDEN` y `openFile` lanza `SecurityException` antes de abrir nada
+a quien no lo tenga (pruebas en `SuitePuenteTest.kt` y `test/android/suite_puente_permiso_test.dart`): solo responde a apps firmadas con un certificado de la suite (`signature|knownSigner` con `res/values/nb_suite_certs.xml`, Android 12+; cada app tiene su propia clave) (contrato de NB Hub Mobile,
+`docs/architecture/suite.md`). Métodos de `call`: `contrato`, `tablero` (instantánea `nb.selfcare` que Dart entrega
+por el canal `com.nb.selfcare/suite`), `destino` (siempre `local`), `orden` (`abrir` con `ruta`, `buscar`),
+`consulta` (alimentos y recetas, en solo lectura, con enlaces `nb-selfcare://<vista>/<id>`) y `copias`; `openFile` sirve `copias/<nombre>` en solo lectura.
+`core/services/suite_service.dart` publica el tablero al abrir y al volver a primer plano, y hace una copia
+`nb.selfcare-AAAAMMDDTHHMMSSZ.nbexport` (SQLite compacto) al día como mucho, conservando cinco, para el relevo de
+copias de NB Hub Mobile. Nunca se exponen tratamientos, síntomas, diario ni medidas del cuerpo.
+
 ## 2. iOS
 
 El proyecto de `ios/` compila en la CI y se entrega como `.ipa` sin firmar, **sin probar en un dispositivo real**
@@ -62,3 +82,23 @@ depende de servicios de Android: Health Connect, los recordatorios programados y
 el ícono por tema y el actualizador. Comida, Cuerpo (incluida la báscula Bluetooth), Cuidado, Nibi, el ayuno, el
 diario, el escáner, el dictado y las copias de seguridad usan los mismos paquetes de Flutter en ambas plataformas.
 `ios/Runner/Info.plist` declara los textos de uso de cámara, micrófono, reconocimiento de voz, Bluetooth y fotos.
+
+El esquema `nb-selfcare` está registrado en `CFBundleURLTypes` de `Info.plist` y usa el mismo traductor de rutas.
+
+### Playlists de NB Sound Mobile
+
+Con «Usar playlists de NB Sound» activado (Ajustes → NB Hub, apagado de fábrica), `core/services/sound_playlists.dart`
+pide por el canal `com.nb.selfcare/suite` las llamadas `playlists` y `reproducir` del contrato estable v1 de NB
+Sound Mobile (`content://com.nbsound.nb_sound_mobile.suite`). El manifiesto declara
+`com.nbsound.nb_sound_mobile.permission.SUITE` y el paquete en `<queries>`. Solo se reciben nombres y recuentos;
+sin NB Sound el interruptor queda deshabilitado con la explicación, y `SUITE_APPS_OFF` pide activar el interruptor de
+NB Sound.
+
+### Hábito «Leer» con NB Books Mobile
+
+Con «Contar la lectura de NB Books» activado (Ajustes → NB Hub, apagado de fábrica), `core/services/lectura_books.dart`
+pide por el mismo canal la llamada `lectura` de NB Books Mobile (`content://com.nbbooks.nb_books_mobile.suite`), que
+devuelve su `lectura-v1.json`: el formato que NB Books escribe en el PC (minutos de hoy, racha y meta diaria). Se
+interpreta como `interpretar_lectura` del escritorio: un archivo de otro día son cero minutos y el hábito se cumple con
+la meta de NB Books o, sin meta, con 10 minutos. «Leer» aparece en Mis hábitos sin marcarse a mano y cuenta en el
+resumen del día y en el tablero de NB Hub. Las llamadas a otras apps van en un hilo aparte de `MainActivity`.

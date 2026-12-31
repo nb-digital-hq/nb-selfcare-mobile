@@ -41,13 +41,18 @@ class HydrationService {
   /// Volumen máximo de una toma (una jarra de 5 l ya es un error de tecleo).
   static const int maxGlassMl = 5000;
 
-  Future<WaterLogResult> logGlass({required String dateKey, required int volumeMl}) async {
+  /// [at] es la hora real si se apuntó antes, en un widget con la app cerrada.
+  Future<WaterLogResult> logGlass({
+    required String dateKey,
+    required int volumeMl,
+    DateTime? at,
+  }) async {
     if (volumeMl <= 0 || volumeMl > maxGlassMl) {
       throw ArgumentError.value(volumeMl, 'volumeMl', 'debe estar entre 1 y $maxGlassMl ml');
     }
     final UserProfile? profile = await _profileDao.getProfile();
     final WaterLogResult result = await _db.transaction(() async {
-      final int id = await _hydrationDao.insertGlass(dateKey: dateKey, volumeMl: volumeMl);
+      final int id = await _hydrationDao.insertGlass(dateKey: dateKey, volumeMl: volumeMl, at: at);
       final int total = await _hydrationDao.getTotalWaterMl(dateKey);
       int coins = 0;
       if (profile != null && total >= profile.dailyWaterGoalMl) {
@@ -57,7 +62,7 @@ class HydrationService {
     });
 
     final bool exported = await bestEffort(
-      () => _healthConnect.writeHydration(volumeMl: volumeMl, at: _clock.now()),
+      () => _healthConnect.writeHydration(volumeMl: volumeMl, at: at ?? _clock.now()),
       false,
     );
     if (exported) await _hydrationDao.markAsSynced(<int>[result.logId]);

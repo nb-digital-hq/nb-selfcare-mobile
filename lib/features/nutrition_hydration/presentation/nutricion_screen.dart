@@ -12,6 +12,7 @@ import '../../../core/domain/enums.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/navegacion/persistencia.dart';
 import '../../../shared/theme/sc_colors.dart';
+import '../../../shared/theme/sc_estilo.dart';
 import '../../../shared/theme/sc_tokens.dart';
 import '../../../shared/utils/current_date_provider.dart';
 import '../../../shared/utils/date_formats.dart';
@@ -20,6 +21,7 @@ import '../../../shared/widgets/section_head.dart';
 import '../../../shared/widgets/sheet.dart';
 import '../../../shared/widgets/top_bar.dart';
 import '../../../shared/widgets/undo_snackbar.dart';
+import '../../acompanante/presentation/widgets/accesos.dart';
 import '../application/food_logging_service.dart';
 import '../application/hydration_service.dart';
 import '../application/nutrition_day.dart';
@@ -258,7 +260,7 @@ class _NutricionScreenState extends ConsumerState<NutricionScreen> {
     final NutritionDay? day = ref.watch(nutritionDayProvider(dateKey)).value;
 
     return Scaffold(
-      backgroundColor: c.bg,
+      backgroundColor: context.estilo.fondoRaiz(c),
       body: SafeArea(
         bottom: false,
         child: ScrollPersistido(
@@ -289,6 +291,7 @@ class _NutricionScreenState extends ConsumerState<NutricionScreen> {
                 )
               else ...<Widget>[
                 _buildEnergy(day, dateKey),
+                const AccesoCompra(),
                 SectionHead(
                   title: l10n.comerMealsTitle,
                   subtitle: l10n.comerEntriesCount(day.entries.length),

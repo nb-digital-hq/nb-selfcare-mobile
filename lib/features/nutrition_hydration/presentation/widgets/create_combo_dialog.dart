@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/utils/number_formats.dart';
 
@@ -56,7 +57,9 @@ class _CreateComboDialogState extends State<CreateComboDialog> {
               hintText: context.l10n.foodEjDesayunoProteicoHabitual,
               filled: true,
               fillColor: c.bg3,
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(context.estilo.radio(14)),
+              ),
             ),
             onSubmitted: (String val) {
               if (val.trim().isNotEmpty) {

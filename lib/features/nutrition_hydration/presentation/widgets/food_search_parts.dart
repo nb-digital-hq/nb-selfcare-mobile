@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/database/app_database.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/utils/number_formats.dart';
 import '../../../../shared/widgets/app_icons.dart';
@@ -34,14 +35,14 @@ class FoodSearchItemCard extends StatelessWidget {
 
     return Material(
       color: c.bg2,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(context.estilo.radio(18)),
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(context.estilo.radio(18)),
         onTap: onTapDetail,
         child: Container(
           padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(context.estilo.radio(18)),
             border: Border.all(color: c.isFlat ? c.line2 : c.line, width: c.isFlat ? 1.4 : 1.0),
           ),
           child: Row(
@@ -199,7 +200,9 @@ class EmptySearchState extends StatelessWidget {
                   onPressed: isSearchingOff ? null : onSearchOff,
                   style: FilledButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 12),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(context.estilo.radio(14)),
+                    ),
                   ),
                   icon: isSearchingOff
                       ? const SizedBox(
@@ -224,7 +227,9 @@ class EmptySearchState extends StatelessWidget {
                 onPressed: onCreateCustom,
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 12),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(context.estilo.radio(14)),
+                  ),
                 ),
                 icon: const Icon(AppIcons.add, size: 18),
                 label: Text(context.l10n.foodCrearAlimentoPropio),
@@ -257,7 +262,7 @@ class SearchOpenFoodFactsTile extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: c.bg3,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(context.estilo.radio(16)),
         border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
       ),
       child: Row(

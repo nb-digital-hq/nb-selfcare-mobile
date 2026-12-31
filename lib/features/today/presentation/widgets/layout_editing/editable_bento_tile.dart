@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/l10n/l10n.dart';
 import '../../../../../shared/theme/sc_colors.dart';
+import '../../../../../shared/theme/sc_estilo.dart';
 import '../../../../../shared/theme/sc_theme.dart';
 import '../../../domain/hoy_widget_config.dart';
 import '../../hoy_widget_l10n.dart';
@@ -41,7 +42,7 @@ class EditableBentoTile extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: c.bg3,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(context.estilo.radio(24)),
         border: Border.all(
           color: c.isFlat ? c.line2 : c.accent.withValues(alpha: 0.55),
           width: 1.5,
@@ -113,7 +114,7 @@ class EditableBentoTile extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
                         decoration: BoxDecoration(
                           color: c.bg2,
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(context.estilo.radio(10)),
                           border: Border.all(color: c.line, width: 1.0),
                         ),
                         child: Text(
@@ -175,14 +176,14 @@ class _MiniEditButton extends StatelessWidget {
       message: tooltip,
       child: Material(
         color: c.bg2,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(context.estilo.radio(10)),
         child: InkWell(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(context.estilo.radio(10)),
           onTap: onTap,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(context.estilo.radio(10)),
               border: Border.all(color: accent ? c.accent : c.line2, width: 1.1),
             ),
             child: Row(
@@ -227,14 +228,14 @@ class _MiniEditIconButton extends StatelessWidget {
       message: tooltip,
       child: Material(
         color: c.bg2,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(context.estilo.radio(10)),
         child: InkWell(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(context.estilo.radio(10)),
           onTap: onTap,
           child: Container(
             padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(context.estilo.radio(10)),
               border: Border.all(color: enabled ? c.line2 : c.line, width: 1.0),
             ),
             child: Icon(icon, size: 15, color: enabled ? c.text : c.text3),

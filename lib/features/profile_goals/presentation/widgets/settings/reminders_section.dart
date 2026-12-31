@@ -5,6 +5,7 @@ import '../../../../../core/database/app_database.dart';
 import '../../../../../core/domain/care_enums.dart';
 import '../../../../../core/domain/enums.dart';
 import '../../../../../core/l10n/l10n.dart';
+import '../../../../../core/platform/permission_feedback.dart';
 import '../../../../../core/platform/system_permissions.dart';
 import '../../../../../shared/theme/sc_colors.dart';
 import '../../../../../shared/theme/sc_theme.dart';
@@ -183,9 +184,11 @@ class RemindersSection extends ConsumerWidget {
                         onChanged: (bool val) async {
                           // Un recordatorio sin permiso de notificaciones no se vería.
                           if (val) {
-                            await ref
-                                .read(systemPermissionsProvider)
-                                .request(AppPermission.notifications);
+                            await requestPermissionWithFeedback(
+                              context,
+                              ref.read(systemPermissionsProvider),
+                              AppPermission.notifications,
+                            );
                           }
                           await ref.read(reminderServiceProvider).setEnabled(rem.id, val);
                         },
@@ -216,9 +219,11 @@ class RemindersSection extends ConsumerWidget {
                 ? null
                 : (bool enabled) async {
                     if (enabled) {
-                      await ref
-                          .read(systemPermissionsProvider)
-                          .request(AppPermission.notifications);
+                      await requestPermissionWithFeedback(
+                        context,
+                        ref.read(systemPermissionsProvider),
+                        AppPermission.notifications,
+                      );
                     }
                     final MovementNudgeStatus next = await ref
                         .read(movementNudgeServiceProvider)

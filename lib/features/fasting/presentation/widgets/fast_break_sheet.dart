@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/services/fasting_dosage_advisor.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/utils/number_formats.dart';
 import '../../../../shared/widgets/app_icons.dart';
@@ -39,7 +40,7 @@ class FastBreakSheet extends StatelessWidget {
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
                     color: c.isFlat ? c.bg3 : c.accent.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(context.estilo.radio(12)),
                   ),
                   child: Icon(Icons.soup_kitchen_rounded, color: c.accent, size: 22),
                 ),
@@ -67,6 +68,7 @@ class FastBreakSheet extends StatelessWidget {
                   ),
                 ),
                 IconButton(
+                  tooltip: context.l10n.commonClose,
                   icon: Icon(AppIcons.close, color: c.text2),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
@@ -78,7 +80,7 @@ class FastBreakSheet extends StatelessWidget {
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: c.bg3,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(context.estilo.radio(14)),
                 border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
               ),
               child: Row(
@@ -136,7 +138,7 @@ class _StageCard extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: c.bg3,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(context.estilo.radio(14)),
         border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
       ),
       child: Column(
@@ -178,7 +180,7 @@ class _StageCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
                   color: c.isFlat ? c.bg3 : c.soft,
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(context.estilo.radio(8)),
                 ),
                 child: Text(
                   stage.timing,

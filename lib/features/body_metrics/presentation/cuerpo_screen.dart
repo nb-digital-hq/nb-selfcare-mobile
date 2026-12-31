@@ -11,7 +11,9 @@ import '../../../core/domain/enums.dart';
 import '../../../core/hardware/body_scale_driver.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/navegacion/persistencia.dart';
+import '../../../core/platform/system_permissions.dart';
 import '../../../shared/theme/sc_colors.dart';
+import '../../../shared/theme/sc_estilo.dart';
 import '../../../shared/theme/sc_tokens.dart';
 import '../../../shared/utils/current_date_provider.dart';
 import '../../../shared/utils/cycle_phase_calculator.dart';
@@ -21,6 +23,7 @@ import '../../../shared/widgets/entrance.dart';
 import '../../../shared/widgets/section_head.dart';
 import '../../../shared/widgets/top_bar.dart';
 import '../../../shared/widgets/undo_snackbar.dart';
+import '../../acompanante/presentation/widgets/accesos.dart';
 import '../../profile_goals/application/profile_queries.dart';
 import '../../profile_goals/application/profile_service.dart';
 import '../application/body_queries.dart';
@@ -273,7 +276,7 @@ class _CuerpoScreenState extends ConsumerState<CuerpoScreen> {
     final UserProfile? profile = ref.watch(userProfileStreamProvider).value;
     if (profile == null) {
       return Scaffold(
-        backgroundColor: c.bg,
+        backgroundColor: context.estilo.fondoRaiz(c),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -289,7 +292,7 @@ class _CuerpoScreenState extends ConsumerState<CuerpoScreen> {
     );
 
     return Scaffold(
-      backgroundColor: c.bg,
+      backgroundColor: context.estilo.fondoRaiz(c),
       body: SafeArea(
         bottom: false,
         child: ScrollPersistido(
@@ -321,6 +324,8 @@ class _CuerpoScreenState extends ConsumerState<CuerpoScreen> {
                   onManual: () => _openManualWeighIn(profile, latest),
                   onTape: () => _openTapeMeasure(profile, latest),
                   onConfigure: () => _openScaleSettings(profile),
+                  onOpenSettings: () =>
+                      unawaited(ref.read(systemPermissionsProvider).openAppSettings()),
                 )
               else
                 ManualWeighInCard(
@@ -347,6 +352,7 @@ class _CuerpoScreenState extends ConsumerState<CuerpoScreen> {
                 onMeasureTape: () => _openTapeMeasure(profile, latest),
               ),
               SectionHead(title: l10n.cuerpoMovementTitle),
+              const AccesoRutinas(),
               MovementSection(
                 dateKey: todayKey,
                 stepsGoal: profile.dailyStepsGoal,

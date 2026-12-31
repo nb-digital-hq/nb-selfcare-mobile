@@ -4,6 +4,7 @@ import '../../domain/enums.dart';
 import '../app_database.dart';
 import 'seed_foods.dart';
 import 'seed_foods_i18n.dart';
+import 'seed_nova.dart';
 
 /// Servicio de inicialización de datos base para NB SelfCare.
 ///
@@ -33,6 +34,7 @@ abstract final class DatabaseSeeder {
     // Instalaciones anteriores: añade los alimentos nuevos de la semilla sin
     // tocar los que ya existen (ni los del usuario).
     await _topUpSeedFoods(db, lengua);
+    await _fillNova(db, lengua);
 
     // 2. Verificar estado de la mascota
     final petCountQuery = db.selectOnly(db.petStatus)..addColumns([db.petStatus.id.count()]);
@@ -631,6 +633,31 @@ abstract final class DatabaseSeeder {
     ];
     if (missing.isEmpty) return;
     await db.batch((Batch batch) => batch.insertAll(db.foodItems, missing));
+  }
+
+  /// Pone el nivel de procesamiento a los alimentos sembrados que no lo tienen.
+  /// Es un dato del catálogo y no una edición: no se anota para sincronizar.
+  static Future<void> _fillNova(AppDatabase db, String idioma) async {
+    final List<QueryRow> faltan = await db
+        .customSelect(
+          "SELECT name FROM food_items WHERE source = 'usda_seed' AND nova_group IS NULL",
+        )
+        .get();
+    if (faltan.isEmpty) return;
+    final Set<String> nombres = <String>{for (final QueryRow f in faltan) f.read<String>('name')};
+    await db.transaction(() async {
+      await db.customStatement('UPDATE sc_sync_control SET aplicando = 1 WHERE id = 1');
+      for (final String es in seedFoodNames.keys) {
+        final String nombre = traducirSemilla(seedFoodNames, es, idioma);
+        if (!nombres.contains(nombre)) continue;
+        await db.customStatement(
+          "UPDATE food_items SET nova_group = ? WHERE source = 'usda_seed' AND name = ? "
+          'AND nova_group IS NULL',
+          <Object?>[seedNova[es] ?? 1, nombre],
+        );
+      }
+      await db.customStatement('UPDATE sc_sync_control SET aplicando = 0 WHERE id = 1');
+    });
   }
 
   static FoodItemsCompanion _companion(SeedFood f, String idioma) => FoodItemsCompanion(

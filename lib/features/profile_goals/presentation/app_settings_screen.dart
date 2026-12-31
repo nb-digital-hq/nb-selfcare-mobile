@@ -15,6 +15,7 @@ import '../../../core/platform/system_permissions.dart';
 import '../../../core/services/backup_service.dart';
 import '../../../shared/theme/sc_colors.dart';
 import '../../../shared/theme/sc_tokens.dart';
+import '../../../shared/utils/date_formats.dart';
 import '../../../shared/widgets/app_icons.dart';
 import '../../../shared/widgets/health_card.dart';
 import '../../../shared/widgets/sub_header.dart';
@@ -26,9 +27,11 @@ import '../application/profile_queries.dart';
 import 'widgets/settings/app_section.dart';
 import 'widgets/settings/backup_section.dart';
 import 'widgets/settings/devices_section.dart';
+import 'widgets/settings/lenguaje_tile.dart';
 import 'widgets/settings/modules_section.dart';
 import 'widgets/settings/permissions_section.dart';
 import 'widgets/settings/reminders_section.dart';
+import 'widgets/settings/widgets_tile.dart';
 
 /// Subpágina dedicada a la configuración global de NB SelfCare:
 /// - Temas (pantalla propia con los cien temas) y la categoría fija NB Hub
@@ -212,6 +215,47 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> with Widg
       );
   }
 
+  Future<void> _restaurarGuardada(CopiaEnElTelefono copia) async {
+    final String idioma = context.l10n.localeName;
+    final String cuando =
+        '${DateFormats.shortDate(copia.fecha, idioma)} · ${DateFormats.time(copia.fecha, idioma)}';
+    final bool? si = await showDialog<bool>(
+      context: context,
+      builder: (BuildContext ctx) => AlertDialog(
+        title: Text(context.l10n.backupRestoreSavedTitle),
+        content: Text(context.l10n.backupRestoreSavedBody(cuando)),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(context.l10n.commonCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(context.l10n.backupRestoreSavedAction),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || si != true) return;
+    final bool hecho = await ref
+        .read(backupServiceProvider)
+        .restoreDatabaseFromFile(copia.archivo.path);
+    if (hecho) await ref.read(appSyncCoordinatorProvider).afterRestore();
+    if (!mounted) return;
+    ref.invalidate(copiasEnElTelefonoProvider);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            hecho
+                ? context.l10n.settingsBaseDeDatosRestauradaCon
+                : context.l10n.settingsElArchivoSeleccionadoNoEs,
+          ),
+        ),
+      );
+  }
+
   @override
   Widget build(BuildContext context) {
     final ScColors c = context.sc;
@@ -242,6 +286,8 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> with Widg
                     trailing: Icon(AppIcons.chevronRight, color: c.text3),
                     onTap: () => unawaited(context.push<void>('/ajustes/temas')),
                   ),
+                  const LenguajeTile(),
+                  const WidgetsTile(),
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: Icon(Icons.hub_outlined, size: 22, color: c.text2),
@@ -290,7 +336,10 @@ class _AppSettingsScreenState extends ConsumerState<AppSettingsScreen> with Widg
               ),
             ],
             const SizedBox(height: ScSpace.sectionGap),
-            BackupSection(onRestore: _handleRestoreBackup),
+            BackupSection(
+              onRestore: _handleRestoreBackup,
+              onRestoreSaved: (CopiaEnElTelefono e) => unawaited(_restaurarGuardada(e)),
+            ),
             const SizedBox(height: ScSpace.sectionGap),
             const HealthCard(margin: EdgeInsets.zero, child: SupportLines()),
           ],

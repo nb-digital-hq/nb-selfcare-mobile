@@ -3,6 +3,7 @@ package com.nb.selfcare.notifications
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import com.nb.selfcare.widget.Widgets
 
 /**
  * Las alarmas de Android se pierden al reiniciar o al cambiar la hora: este
@@ -20,6 +21,7 @@ class RescheduleReceiver : BroadcastReceiver() {
                 NotificationChannels.ensure(context)
                 ReminderScheduler(context).rescheduleAll()
                 FastingNotifier(context).restore()
+                Widgets.repintarTodo(context)
             }
         }
     }

@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../shared/theme/sc_colors.dart';
+import '../../../shared/theme/sc_estilo.dart';
 import '../../../shared/theme/sc_tokens.dart';
 import '../../../shared/utils/date_formats.dart';
 import '../../../shared/utils/number_formats.dart';
@@ -412,7 +413,7 @@ class _GainsCard extends StatelessWidget {
                       padding: const EdgeInsets.all(ScSpace.m),
                       decoration: BoxDecoration(
                         color: c.isFlat ? c.bg2 : c.bg3,
-                        borderRadius: BorderRadius.circular(ScRadius.tileOf(c)),
+                        borderRadius: BorderRadius.circular(context.estilo.radioFila),
                         border: c.isFlat ? Border.all(color: c.line2, width: 1.5) : null,
                       ),
                       child: Column(

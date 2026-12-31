@@ -30,3 +30,8 @@ de aspecto papel, donde las animaciones dejan estelas.
 * Cualquier widget nuevo lee los tokens de `context.sc`, `context.type`, `ScRadius` y `ScMotion`.
 * `test/design_system/theme_catalog_test.dart` y `motion_test.dart` lo vigilan; las capturas cubren un tema claro,
   uno oscuro y dos de papel. Ver [convenciones de interfaz](../design/ui-conventions.md).
+
+## Lenguajes de diseño
+
+Los tres del escritorio existen también aquí: Tonal, Suave y Nítido. Cambian la forma (radios, bordes, chips, barra) y
+nunca los colores, que son del tema. Viven en `shared/theme/sc_estilo.dart`; ningún widget escribe un radio a mano.

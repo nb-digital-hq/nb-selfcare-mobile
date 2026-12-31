@@ -9,6 +9,7 @@ import '../../../../core/domain/enums.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/network/open_food_facts_service.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/utils/number_formats.dart';
 import '../../../../shared/widgets/app_icons.dart';
@@ -316,7 +317,7 @@ class _FoodSearchModalState extends ConsumerState<FoodSearchModal> {
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(
                     color: c.isFlat ? c.bg3 : c.success.withValues(alpha: 0.14),
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(context.estilo.radio(14)),
                     border: Border.all(
                       color: c.isFlat ? c.line2 : c.success,
                       width: c.isFlat ? 1.4 : 1.0,
@@ -378,14 +379,14 @@ class _FoodSearchModalState extends ConsumerState<FoodSearchModal> {
                         fillColor: c.bg2,
                         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
                         border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(context.estilo.radio(16)),
                           borderSide: BorderSide(
                             color: c.isFlat ? c.line2 : c.line,
                             width: c.isFlat ? 1.5 : 1.0,
                           ),
                         ),
                         enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(context.estilo.radio(16)),
                           borderSide: BorderSide(
                             color: c.isFlat ? c.line2 : c.line,
                             width: c.isFlat ? 1.5 : 1.0,
@@ -397,16 +398,16 @@ class _FoodSearchModalState extends ConsumerState<FoodSearchModal> {
                   const SizedBox(width: 8),
                   Material(
                     color: c.bg2,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(context.estilo.radio(16)),
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(context.estilo.radio(16)),
                       onTap: _openBarcodeScanner,
                       child: Container(
                         width: 48,
                         height: 48,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(context.estilo.radio(16)),
                           border: Border.all(
                             color: c.isFlat ? c.line2 : c.line,
                             width: c.isFlat ? 1.5 : 1.0,

@@ -5,6 +5,7 @@ import '../../core/database/app_database.dart';
 import '../../core/l10n/l10n.dart';
 import '../../features/pet_gamification/application/pet_queries.dart';
 import '../../shared/theme/sc_colors.dart';
+import '../../shared/theme/sc_estilo.dart';
 import '../../shared/theme/sc_theme.dart';
 import '../../shared/theme/sc_tokens.dart';
 import '../../shared/widgets/app_icons.dart';
@@ -63,10 +64,12 @@ class BottomNav extends ConsumerWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: c.isFlat ? c.bg : c.bg2,
-        border: Border(
-          top: BorderSide(color: c.isFlat ? c.line2 : c.line, width: c.isFlat ? 1.5 : 1),
-        ),
+        color: context.estilo.fondoAmbiente ? Colors.transparent : (c.isFlat ? c.bg : c.bg2),
+        border: context.estilo.fondoAmbiente
+            ? null
+            : Border(
+                top: BorderSide(color: c.isFlat ? c.line2 : c.line, width: c.isFlat ? 1.5 : 1),
+              ),
       ),
       child: SafeArea(
         top: false,
@@ -101,8 +104,13 @@ class _NavItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final ScColors c = context.sc;
     final Duration duration = ScMotion.of(context, ScMotion.standard);
+    final ScIndicadorNav indicador = context.estilo.indicadorNav;
+    final bool solido = indicador == ScIndicadorNav.solido && !c.isFlat;
+    final bool barra = indicador == ScIndicadorNav.barra;
     final Color color = active ? c.text : c.text3;
-    final Color indicator = c.isFlat ? Colors.transparent : c.accent.withValues(alpha: 0.18);
+    final Color indicator = c.isFlat || barra
+        ? Colors.transparent
+        : (solido ? c.accent : c.accent.withValues(alpha: 0.18));
 
     return Semantics(
       selected: active,
@@ -119,6 +127,18 @@ class _NavItem extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
+              // Nítido señala la pestaña con una barra corta, no con relleno.
+              if (barra)
+                AnimatedContainer(
+                  duration: duration,
+                  curve: ScMotion.ease,
+                  width: active ? 22 : 0,
+                  height: 3,
+                  decoration: BoxDecoration(
+                    color: c.isFlat ? c.text : c.accent,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
               AnimatedContainer(
                 duration: duration,
                 curve: ScMotion.ease,
@@ -126,8 +146,10 @@ class _NavItem extends StatelessWidget {
                 height: 30,
                 decoration: BoxDecoration(
                   color: active ? indicator : Colors.transparent,
-                  borderRadius: BorderRadius.circular(c.isFlat ? 6 : 15),
-                  border: c.isFlat && active ? Border.all(color: c.line2, width: 1.5) : null,
+                  borderRadius: BorderRadius.circular(c.isFlat ? 6 : (solido ? 10 : 15)),
+                  border: c.isFlat && active && !barra
+                      ? Border.all(color: c.line2, width: 1.5)
+                      : null,
                 ),
                 alignment: Alignment.center,
                 child: AnimatedSwitcher(
@@ -136,7 +158,7 @@ class _NavItem extends StatelessWidget {
                     active ? data.activeIcon : data.icon,
                     key: ValueKey<bool>(active),
                     size: 22,
-                    color: active && !c.isFlat ? c.accent : color,
+                    color: active && !c.isFlat ? (solido ? c.ink : c.accent) : color,
                   ),
                 ),
               ),

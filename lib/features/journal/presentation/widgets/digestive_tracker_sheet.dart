@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/database/app_database.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../shared/theme/sc_colors.dart';
+import '../../../../shared/theme/sc_estilo.dart';
 import '../../../../shared/theme/sc_theme.dart';
 import '../../../../shared/utils/number_formats.dart';
 import '../../../../shared/widgets/app_icons.dart';
@@ -163,7 +164,7 @@ class _DigestiveTrackerSheetState extends ConsumerState<DigestiveTrackerSheet> {
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
                         color: c.isFlat ? c.line2 : c.carbs.withValues(alpha: 0.15),
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(context.estilo.radio(12)),
                       ),
                       child: Icon(Icons.health_and_safety_rounded, color: c.carbs, size: 22),
                     ),
@@ -189,6 +190,7 @@ class _DigestiveTrackerSheetState extends ConsumerState<DigestiveTrackerSheet> {
                       ),
                     ),
                     IconButton(
+                      tooltip: context.l10n.commonClose,
                       icon: Icon(AppIcons.close, color: c.text2),
                       onPressed: () => Navigator.of(context).pop(),
                     ),
@@ -210,7 +212,7 @@ class _DigestiveTrackerSheetState extends ConsumerState<DigestiveTrackerSheet> {
 
                 for (final item in _bristolTypes(context.l10n))
                   InkWell(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(context.estilo.radio(12)),
                     onTap: () {
                       unawaited(HapticFeedback.selectionClick());
                       setState(() => _selectedBristol = item.type);
@@ -222,7 +224,7 @@ class _DigestiveTrackerSheetState extends ConsumerState<DigestiveTrackerSheet> {
                         color: _selectedBristol == item.type
                             ? (c.isFlat ? c.line2 : c.soft)
                             : c.bg3,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(context.estilo.radio(12)),
                         border: Border.all(
                           color: _selectedBristol == item.type
                               ? (c.isFlat ? c.text : c.accent)
@@ -426,7 +428,7 @@ class _DigestiveTrackerSheetState extends ConsumerState<DigestiveTrackerSheet> {
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                       decoration: BoxDecoration(
                         color: c.bg3,
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(context.estilo.radio(10)),
                       ),
                       child: Row(
                         children: <Widget>[

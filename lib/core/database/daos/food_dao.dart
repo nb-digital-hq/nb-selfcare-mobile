@@ -17,6 +17,9 @@ class FoodDao {
 
   final AppDatabase _db;
 
+  /// Todo el catálogo, para enlazar una frase con el alimento que mejor le va.
+  Future<List<FoodItem>> allFoods() => _db.select(_db.foodItems).get();
+
   /// Búsqueda Full-Text Search (FTS5) insensible a tildes y diacríticos.
   ///
   /// Conserva letras Unicode (á, é, í, ó, ú, ü, ñ) y filtra operadores reservados

@@ -31,3 +31,23 @@ String describeOverflows(WidgetTester tester) {
   }
   return found.isEmpty ? '' : '${found.join('\n')}\n';
 }
+
+/// Palabras que la pantalla parte por la mitad porque no caben en su columna, como
+/// «Desa|yuno». Las que llevan guion o barra pueden cortarse por ahí.
+Set<String> palabrasPartidas(WidgetTester tester) {
+  final Set<String> partidas = <String>{};
+  for (final RenderObject o in tester.allRenderObjects) {
+    if (o is! RenderParagraph || !o.hasSize || o.debugNeedsLayout) continue;
+    final String texto = o.text.toPlainText();
+    for (final RegExpMatch m in RegExp(r'[\p{L}\p{N}]{2,}', unicode: true).allMatches(texto)) {
+      final Set<int> renglones = <int>{
+        for (final TextBox b in o.getBoxesForSelection(
+          TextSelection(baseOffset: m.start, extentOffset: m.end),
+        ))
+          b.toRect().center.dy.round(),
+      };
+      if (renglones.length > 1) partidas.add('${m[0]} («$texto»)');
+    }
+  }
+  return partidas;
+}

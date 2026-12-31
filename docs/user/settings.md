@@ -15,12 +15,14 @@ menstrual, descubrimientos entre tus hábitos, tu protocolo semanal y el **infor
 | Ícono de la app (Android) | El logotipo con el color de cualquier tema |
 | Acerca de y actualizaciones | Versión, aviso de que la app no es un dispositivo médico y "Buscar actualizaciones" (solo en la descarga directa para Android) |
 | Temas | Pantalla propia con los 100 temas de la suite en dos columnas: primero los diez de NB SelfCare, luego las demás apps y al final los 30 estilos personales; los filtros por grupo acotan la lista y tocar un tema lo aplica al instante |
+| Lenguaje de diseño | Tonal, Suave o Nítido: cambia la forma de la app, no sus colores |
+| Widgets de inicio (Android) | Agua, ayuno y tomas en la pantalla de inicio, con botones que funcionan con la app cerrada |
 | NB Hub | Continuidad con el ordenador: estado del vínculo y la sección **Tu ordenador** |
 | Recordatorios (Android) | Pesaje, agua, ventana de comidas, diario, cinta, desconectar, suelo pélvico, descanso visual y pausas activas; avisos discretos y tu hora de dormir |
 | Tus equipos | Báscula Mi Scale 2, Health Connect (Android) y aparatos de signos vitales |
 | Secciones | Ayuno, ciclo menstrual y apartados de Cuidado |
 | Permisos (Android) | Estado de cada permiso y acceso a los ajustes del teléfono |
-| Tus datos | Crear y compartir una copia de seguridad, o restaurar una |
+| Tus datos | Crear y compartir una copia de seguridad, o restaurar una. También aparecen las que la app hace sola cada día (se conservan cinco) y lo que tenías antes de la última restauración |
 | Líneas de apoyo | Números para hablar con alguien |
 
 ## Tu ordenador (Ajustes > NB Hub)

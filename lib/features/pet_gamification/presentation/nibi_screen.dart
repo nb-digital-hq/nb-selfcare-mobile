@@ -8,6 +8,7 @@ import '../../../app/widgets/profile_button.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/navegacion/persistencia.dart';
 import '../../../shared/theme/sc_colors.dart';
+import '../../../shared/theme/sc_estilo.dart';
 import '../../../shared/theme/sc_tokens.dart';
 import '../../../shared/widgets/app_icons.dart';
 import '../../../shared/widgets/entrance.dart';
@@ -147,7 +148,7 @@ class _NibiScreenState extends ConsumerState<NibiScreen> {
     final NibiOverview? data = ref.watch(nibiOverviewProvider).value;
     if (data == null) {
       return Scaffold(
-        backgroundColor: c.bg,
+        backgroundColor: context.estilo.fondoRaiz(c),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -159,7 +160,7 @@ class _NibiScreenState extends ConsumerState<NibiScreen> {
     Widget enter(Widget child) => Entrance(index: order++, child: child);
 
     return Scaffold(
-      backgroundColor: c.bg,
+      backgroundColor: context.estilo.fondoRaiz(c),
       body: SafeArea(
         bottom: false,
         child: ScrollPersistido(
