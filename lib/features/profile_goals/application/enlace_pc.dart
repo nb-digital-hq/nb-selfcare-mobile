@@ -16,7 +16,7 @@ import '../../../core/network/sincronizacion/sincronizador.dart';
 import '../../../core/sync/contrato.dart';
 import '../../acompanante/application/acompanante.dart';
 
-/// Preferencia local: la persona vinculó este teléfono con un ordenador y permite
+/// Preferencia local: la persona vinculó este teléfono con un PC y permite
 /// hablar con él dentro de su red. Retirarla detiene cualquier conexión.
 const preferenciaEnlacePc = 'sync.pc.permitido';
 
@@ -64,7 +64,7 @@ final credencialesDelEnlaceProvider = Provider<CredencialesDelEnlace>(
   (Ref ref) => CredencialesDelEnlace(const AlmacenDeEnlaceDelSistema()),
 );
 
-/// Transporte con el ordenador; sin sustituir, el cliente HTTPS real.
+/// Transporte con el PC; sin sustituir, el cliente HTTPS real.
 final fabricaDeCanalProvider = Provider<CanalDeSincronizacion Function(PcEmparejado)?>(
   (Ref ref) => null,
 );
@@ -113,7 +113,7 @@ class EnlacePc extends Notifier<EstadoEnlacePc> {
     }
   }
 
-  /// Vincula con el texto del QR que muestra el ordenador y hace la primera sincronización.
+  /// Vincula con el texto del QR que muestra el PC y hace la primera sincronización.
   Future<bool> vincular(String textoQr) async {
     final InvitacionDeEscritorio invitacion;
     try {
@@ -150,7 +150,7 @@ class EnlacePc extends Notifier<EstadoEnlacePc> {
   }
 
   /// Un ciclo de sincronización. En silencio, los fallos de red no se muestran:
-  /// el teléfono sigue funcionando sin el ordenador.
+  /// el teléfono sigue funcionando sin el PC.
   Future<void> sincronizar({bool silencioso = false}) async {
     // Al abrir la app el vínculo todavía se está leyendo del almacén seguro.
     await _carga;
@@ -161,7 +161,7 @@ class EnlacePc extends Notifier<EstadoEnlacePc> {
         await _sync.sincronizar();
       } on FalloDeEnlace catch (e) {
         if (e.codigo != 'NETWORK_FAILURE') rethrow;
-        // El ordenador pudo cambiar de dirección o de puerto: se busca en la red local
+        // El PC pudo cambiar de dirección o de puerto: se busca en la red local
         // con el mismo certificado fijado y se reintenta una vez.
         await RestablecedorDelEnlace(
           credenciales: ref.read(credencialesDelEnlaceProvider),
@@ -189,7 +189,16 @@ class EnlacePc extends Notifier<EstadoEnlacePc> {
   Future<List<({String registro, String entidad, Map<String, Object?>? datos})>> enRevision() =>
       MotorDeSincronizacion(_db).enRevision();
 
-  /// Se queda con la versión del ordenador para un registro y sincroniza para traerla.
+  /// Hay algo anotado aquí que el PC todavía no tiene: registros o casillas de la compra.
+  Future<bool> hayPendientes() async {
+    await _carga;
+    if (!state.vinculado) return false;
+    await ref.read(acompananteProvider.notifier).listo;
+    return ref.read(acompananteProvider).marcas.isNotEmpty ||
+        (await MotorDeSincronizacion(_db).resumen()).pendientes > 0;
+  }
+
+  /// Se queda con la versión del PC para un registro y sincroniza para traerla.
   Future<void> usarLaDelEquipo(String registro) async {
     await MotorDeSincronizacion(_db).usarLaDelEquipo(registro);
     final resumen = await MotorDeSincronizacion(_db).resumen();
@@ -206,8 +215,9 @@ class EnlacePc extends Notifier<EstadoEnlacePc> {
   }
 }
 
-/// Sincroniza al volver a la app, cada pocos minutos en primer plano y poco
-/// después de cada escritura local. Nunca en segundo plano.
+/// Sincroniza al volver a la app, cada pocos minutos en primer plano y enseguida tras
+/// cada escritura local. Lo anotado justo antes de guardar el teléfono sale al dejar la
+/// app; en segundo plano no se inicia nada más.
 class SincronizacionAutomatica {
   SincronizacionAutomatica(this._ref);
   final Ref _ref;
@@ -227,14 +237,15 @@ class SincronizacionAutomatica {
       onPause: () {
         _enPrimerPlano = false;
         _periodico?.cancel();
-        _tras?.cancel();
+        if (_tras?.isActive ?? false) {
+          _tras!.cancel();
+          unawaited(_enviarPendientes());
+        }
       },
     );
     _programarPeriodico();
     _cambios = _ref.read(appDatabaseProvider).tableUpdates().listen((_) {
-      if (!_enPrimerPlano) return;
-      _tras?.cancel();
-      _tras = Timer(const Duration(seconds: 20), _ahora);
+      if (_enPrimerPlano) _programarEnvio();
     });
     _ahora();
   }
@@ -242,6 +253,22 @@ class SincronizacionAutomatica {
   void _programarPeriodico() {
     _periodico?.cancel();
     _periodico = Timer.periodic(const Duration(minutes: 5), (_) => _ahora());
+  }
+
+  void _programarEnvio() {
+    _tras?.cancel();
+    _tras = Timer(const Duration(seconds: 2), () => unawaited(_enviarPendientes()));
+  }
+
+  /// La propia sincronización también escribe en la base: solo cuenta lo pendiente.
+  Future<void> _enviarPendientes() async {
+    final EnlacePc enlace = _ref.read(enlacePcProvider.notifier);
+    if (!await enlace.hayPendientes()) return;
+    if (_ref.read(enlacePcProvider).sincronizando) {
+      if (_enPrimerPlano) _programarEnvio();
+      return;
+    }
+    _ahora();
   }
 
   void _ahora() => unawaited(_ref.read(enlacePcProvider.notifier).sincronizar(silencioso: true));

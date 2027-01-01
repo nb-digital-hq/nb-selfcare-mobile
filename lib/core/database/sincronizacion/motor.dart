@@ -262,7 +262,7 @@ class MotorDeSincronizacion {
 
   /// Fila de aquí que es la misma que trae el escritorio con otra identidad. Cuentan las
   /// que nunca se compartieron, las de clave única y, durante una relectura, las que el
-  /// escritorio no ha nombrado ([conocidos]): vienen de otro ordenador.
+  /// escritorio no ha nombrado ([conocidos]): vienen de otro PC.
   Future<_Equivalente?> _equivalente(
     TablaCompartida t,
     List<Object?> valores,
@@ -669,7 +669,7 @@ class MotorDeSincronizacion {
   static const _claveRelectura = 'sync.pc.releer';
 
   /// Si hay que volver a leer todo lo del escritorio [pc] antes de enviarle nada: quedó
-  /// una relectura a medias, o es otro ordenador y aquí hay historial que ya se compartió
+  /// una relectura a medias, o es otro PC y aquí hay historial que ya se compartió
   /// con uno anterior y que este no conoce.
   Future<bool> debeReleer(String pc) async {
     if (await _db.readUiPreference(_claveRelectura) == pc) return true;

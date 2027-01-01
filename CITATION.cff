@@ -9,7 +9,7 @@ type: software
 authors:
   - name: "NB Digital"
   - name: "The NB SelfCare Mobile Authors"
-version: "1.1.0"
+version: "1.1.1"
 license: Apache-2.0
 repository-code: "https://github.com/nb-digital-hq/nb-selfcare-mobile"
 keywords:
@@ -21,4 +21,4 @@ keywords:
   - privacy
   - flutter
   - android
-date-released: 2026-12-31
+date-released: 2027-01-01

@@ -11,7 +11,7 @@ import 'widgets/settings/books_lectura_card.dart';
 import 'widgets/settings/pc_link_section.dart';
 import 'widgets/settings/sound_playlists_card.dart';
 
-/// Categoría fija «NB Hub» de Configuración: continuidad con el ordenador.
+/// Categoría fija «NB Hub» de Configuración: continuidad con el PC.
 ///
 /// El vínculo es el de NB SelfCare de escritorio (protocolo propio, red local y
 /// TLS). El vínculo único NB Mesh de la suite lo gestiona NB Hub Mobile; la

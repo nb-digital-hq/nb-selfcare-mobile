@@ -71,36 +71,33 @@ void main() {
     crearCanal: (_) => pc,
   ).sincronizar();
 
-  test(
-    'un ordenador nuevo recibe el historial completo, también lo que vino del anterior',
-    () async {
-      await perfil(db, 'Persona de prueba');
-      await agua(db, 9, 250);
-      await agua(db, 12, 300);
-      final pc1 = EscritorioSintetico(epoca: '1' * 32);
-      await llenar(pc1, (otra) => agua(otra, 20, 500));
-      await sincronizar(pc1);
-      expect(await entero(db, 'SELECT sum(volume_ml) FROM hydration_logs'), 1050);
+  test('un PC nuevo recibe el historial completo, también lo que vino del anterior', () async {
+    await perfil(db, 'Persona de prueba');
+    await agua(db, 9, 250);
+    await agua(db, 12, 300);
+    final pc1 = EscritorioSintetico(epoca: '1' * 32);
+    await llenar(pc1, (otra) => agua(otra, 20, 500));
+    await sincronizar(pc1);
+    expect(await entero(db, 'SELECT sum(volume_ml) FROM hydration_logs'), 1050);
 
-      almacen.emparejar(nuevo);
-      final pc2 = EscritorioSintetico(epoca: '2' * 32);
-      await llenar(pc2, (otra) async {
-        await perfil(otra, 'Persona de prueba');
-        await agua(otra, 22, 100);
-      });
-      await sincronizar(pc2);
-      expect(await entero(db, 'SELECT sum(volume_ml) FROM hydration_logs'), 1150);
-      final enPc2 = pc2.de('agua').map((f) => f.datos!['volume_ml']).toList()..sort();
-      expect(enPc2, [100, 250, 300, 500]);
-      // Repetir el ciclo no vuelve a enviar nada.
-      pc2.lotes.clear();
-      await sincronizar(pc2);
-      expect(pc2.lotes, isEmpty);
-      expect((await motor.resumen()).pendientes, 0);
-    },
-  );
+    almacen.emparejar(nuevo);
+    final pc2 = EscritorioSintetico(epoca: '2' * 32);
+    await llenar(pc2, (otra) async {
+      await perfil(otra, 'Persona de prueba');
+      await agua(otra, 22, 100);
+    });
+    await sincronizar(pc2);
+    expect(await entero(db, 'SELECT sum(volume_ml) FROM hydration_logs'), 1150);
+    final enPc2 = pc2.de('agua').map((f) => f.datos!['volume_ml']).toList()..sort();
+    expect(enPc2, [100, 250, 300, 500]);
+    // Repetir el ciclo no vuelve a enviar nada.
+    pc2.lotes.clear();
+    await sincronizar(pc2);
+    expect(pc2.lotes, isEmpty);
+    expect((await motor.resumen()).pendientes, 0);
+  });
 
-  test('un ordenador nuevo no añade una segunda persona al teléfono', () async {
+  test('un PC nuevo no añade una segunda persona al teléfono', () async {
     await perfil(db, 'Persona de prueba', meta: 62);
     await sincronizar(EscritorioSintetico(epoca: '1' * 32));
 
@@ -146,13 +143,13 @@ void main() {
     expect(await entero(db, 'SELECT count(*) FROM hydration_logs'), 4);
   });
 
-  test('con el historial restaurado en el ordenador nuevo no aparecen conflictos', () async {
+  test('con el historial restaurado en el PC nuevo no aparecen conflictos', () async {
     await agua(db, 9, 250);
     await agua(db, 12, 300);
     final pc1 = EscritorioSintetico(epoca: '1' * 32);
     await sincronizar(pc1);
     almacen.emparejar(nuevo);
-    // La copia del ordenador anterior trae las mismas identidades y revisiones.
+    // La copia del PC anterior trae las mismas identidades y revisiones.
     final pc2 = EscritorioSintetico(epoca: '2' * 32);
     pc1.filas.forEach((r, f) => pc2.poner(r, f.entidad, f.datos, revision: f.revision));
     final resumen = await sincronizar(pc2);
@@ -161,7 +158,7 @@ void main() {
     expect(await entero(db, 'SELECT count(*) FROM hydration_logs'), 2);
   });
 
-  test('al restaurar una copia antigua en el ordenador vuelve lo registrado después', () async {
+  test('al restaurar una copia antigua en el PC vuelve lo registrado después', () async {
     final pc = EscritorioSintetico(epoca: '1' * 32);
     await agua(db, 9, 250);
     await sincronizar(pc);
@@ -238,7 +235,7 @@ void main() {
     expect(pc.de('comida'), hasLength(1));
   });
 
-  test('en la primera unión se puede elegir la versión del ordenador', () async {
+  test('en la primera unión se puede elegir la versión del PC', () async {
     // El teléfono propone su perfil sin haberlo compartido nunca y el escritorio lo
     // reconoce como el mismo, con otro contenido.
     await perfil(db, 'Persona de prueba', meta: 62);
@@ -301,7 +298,7 @@ void main() {
         'total_magnesium_mg': 8.0,
         ...await _extrasDeComida(db),
       })
-      ..poner(alimento, 'alimento', {...modelo.datos!, 'name': 'Del ordenador'});
+      ..poner(alimento, 'alimento', {...modelo.datos!, 'name': 'Del PC'});
     await sincronizar(pc);
     expect(await entero(db, 'SELECT count(*) FROM food_logs'), 1);
   });

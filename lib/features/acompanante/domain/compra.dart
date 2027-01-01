@@ -1,4 +1,4 @@
-/// La lista de la compra que el ordenador calcula a partir del plan de la semana, y lo
+/// La lista de la compra que el PC calcula a partir del plan de la semana, y lo
 /// que la persona añade a mano en el teléfono.
 library;
 

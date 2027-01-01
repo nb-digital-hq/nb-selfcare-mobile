@@ -59,7 +59,7 @@ Future<void> main() async {
       idiomaInicialProvider.overrideWithValue(idiomaDeClave(idioma)),
     ],
   );
-  // La sincronización con el ordenador vinculado vive fuera del árbol de widgets:
+  // La sincronización con el PC vinculado vive fuera del árbol de widgets:
   // solo actúa si la persona vinculó un equipo, y nunca en segundo plano.
   contenedor.read(sincronizacionAutomaticaProvider);
   contenedor.read(widgetsDeInicioProvider).iniciar();

@@ -9,7 +9,7 @@ import '../../../shared/utils/date_time_extensions.dart';
 import '../domain/compra.dart';
 import '../domain/rutina.dart';
 
-/// Lo que el teléfono lleva consigo del ordenador: la compra y las rutinas.
+/// Lo que el teléfono lleva consigo del PC: la compra y las rutinas.
 class EstadoAcompanante {
   const EstadoAcompanante({
     this.compras = const <CompraSemana>[],
@@ -19,10 +19,10 @@ class EstadoAcompanante {
     this.ejercicios = const <String, EjercicioRutina>{},
   });
 
-  /// Lo último que entregó el ordenador, ya con las casillas marcadas aquí.
+  /// Lo último que entregó el PC, ya con las casillas marcadas aquí.
   final List<CompraSemana> compras;
 
-  /// Casillas que el ordenador aún no conoce: `semana|clave` → marcada.
+  /// Casillas que el PC aún no conoce: `semana|clave` → marcada.
   final Map<String, bool> marcas;
   final List<ProductoPropio> propios;
   final List<Rutina> rutinas;
@@ -44,7 +44,7 @@ class EstadoAcompanante {
 }
 
 /// La compra y las rutinas funcionan sin red: se guardan aquí y las casillas esperan a la
-/// siguiente vez que el ordenador esté a mano.
+/// siguiente vez que el PC esté a mano.
 class Acompanante extends Notifier<EstadoAcompanante> {
   static const String _clavePc = 'acompanante.pc';
   static const String _claveMarcas = 'acompanante.marcas';
@@ -84,11 +84,11 @@ class Acompanante extends Notifier<EstadoAcompanante> {
       }
       state = leido;
     } on Object {
-      // Sin nada legible se empieza vacío; el ordenador lo vuelve a entregar.
+      // Sin nada legible se empieza vacío; el PC lo vuelve a entregar.
     }
   }
 
-  /// Aplica una entrega del ordenador. Las casillas pendientes de aquí mandan, y las
+  /// Aplica una entrega del PC. Las casillas pendientes de aquí mandan, y las
   /// semanas ya pasadas no se muestran.
   EstadoAcompanante _conEntrega(EstadoAcompanante previo, Map<String, Object?> json) {
     if (json['version'] != versionDelContrato) throw const FormatException('version');
@@ -162,7 +162,7 @@ class Acompanante extends Notifier<EstadoAcompanante> {
 
   Future<void> _guardarMarcas() => _db.writeUiPreference(_claveMarcas, jsonEncode(state.marcas));
 
-  /// Entrega las casillas al ordenador con [pedir] y guarda lo que devuelva. Solo escribe
+  /// Entrega las casillas al PC con [pedir] y guarda lo que devuelva. Solo escribe
   /// si algo cambió: cada escritura despierta la sincronización automática.
   Future<void> intercambiar(
     Future<Map<String, Object?>> Function(Map<String, Object?> peticion) pedir,

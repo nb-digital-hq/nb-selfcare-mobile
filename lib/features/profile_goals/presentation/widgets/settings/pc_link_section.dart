@@ -34,13 +34,13 @@ class PcLinkSection extends ConsumerWidget {
   }
 
   Future<void> _conCodigo(BuildContext context, WidgetRef ref) async {
-    final TextEditingController campo = TextEditingController();
+    String escrito = '';
     final String? texto = await showDialog<String>(
       context: context,
       builder: (BuildContext context) => AlertDialog(
         title: Text(context.l10n.pcCodigoTitulo),
         content: TextField(
-          controller: campo,
+          onChanged: (String t) => escrito = t,
           maxLines: 4,
           maxLength: 4096,
           autocorrect: false,
@@ -53,13 +53,12 @@ class PcLinkSection extends ConsumerWidget {
             child: Text(context.l10n.pcCancelar),
           ),
           FilledButton(
-            onPressed: () => Navigator.of(context).pop(campo.text.trim()),
+            onPressed: () => Navigator.of(context).pop(escrito.trim()),
             child: Text(context.l10n.pcCodigoVincular),
           ),
         ],
       ),
     );
-    campo.dispose();
     if (texto == null || texto.isEmpty) return;
     await ref.read(enlacePcProvider.notifier).vincular(texto);
   }

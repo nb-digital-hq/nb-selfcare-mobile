@@ -91,7 +91,11 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((Ref ref) {
       // Enlaces `nb-selfcare://` de la suite (NB Spotlight, tablero de NB Hub): se traducen
       // antes que nada; la regla de bienvenida de abajo se aplica en la siguiente pasada.
       final String? enlace = rutaDesdeEnlaceSuite(state.uri);
-      if (enlace != null) return enlace;
+      if (enlace != null) {
+        // Una hoja o un cuadro abiertos se quedarían encima de la pantalla nueva.
+        rootNavigatorKey.currentState?.popUntil((Route<void> r) => r is! PopupRoute);
+        return enlace;
+      }
       if (notifier.isLoading) return null;
 
       final bool hasProfile = notifier.hasProfile;

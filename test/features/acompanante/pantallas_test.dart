@@ -49,12 +49,10 @@ void main() {
     await unmountHarness(tester, db);
   });
 
-  testWidgets('sin ordenador, la compra explica cómo llega y deja apuntar', (
-    WidgetTester tester,
-  ) async {
+  testWidgets('sin PC, la compra explica cómo llega y deja apuntar', (WidgetTester tester) async {
     final (AppDatabase db, _) = await abrir(tester, '/compra', seed: SeedProfile.fresh);
     expect(find.textContaining('la compra del plan de la semana llega sola'), findsOneWidget);
-    expect(find.text('Vincular mi ordenador'), findsOneWidget);
+    expect(find.text('Vincular mi PC'), findsOneWidget);
     expect(find.byType(TextField), findsOneWidget);
     await unmountHarness(tester, db);
   });

@@ -1,7 +1,7 @@
 name: nb_selfcare
 description: "NB SelfCare Mobile: autocuidado diario sin nube ni telemetría (comida, cuerpo, ayuno, cuidado y Nibi)."
 publish_to: "none"
-version: 1.1.0+6
+version: 1.1.1+7
 
 # Toolchain fijado: Flutter 3.47.x (Dart 3.13.x). Ver .fvmrc.
 environment:

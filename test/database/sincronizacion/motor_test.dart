@@ -106,35 +106,32 @@ void main() {
     },
   );
 
-  test(
-    'en revisión se ve lo local y «usar la del ordenador» trae la versión del escritorio',
-    () async {
-      final registro = 'a' * 32;
-      await motor.aplicar(pc, [agua(registro, 0, 500)]);
-      await db.customStatement('UPDATE hydration_logs SET volume_ml = 600');
-      await motor.aplicar(pc, [agua(registro, 1, 700, id: 'f')]);
-      final enviado = (await motor.pendientes()).where((c) => c.registro == registro).toList();
-      await motor.confirmar(enviado, [ResultadoDelPc(enviado.single.id, 'conflicto', 2)]);
-      await motor.guardarCursor(pc, 'b' * 32, 7, '2026-11-20T10:00:00.000');
-      final revision = await motor.enRevision();
-      expect(revision.single.entidad, 'agua');
-      expect(revision.single.datos!['volume_ml'], 600);
-      await motor.usarLaDelEquipo(registro);
-      expect((await motor.resumen()).enRevision, 0);
-      expect((await motor.pendientes()).where((c) => c.registro == registro), isEmpty);
-      expect((await motor.cursor(pc)).cursor, 0);
-      // Queda en cola el aviso al escritorio, sin duplicarse, hasta que lo confirme.
-      await motor.usarLaDelEquipo(registro);
-      expect(await motor.resolucionesPendientes(), [registro]);
-      await motor.retirarResoluciones(['b' * 32]);
-      expect(await motor.resolucionesPendientes(), [registro]);
-      await motor.retirarResoluciones([registro]);
-      expect(await motor.resolucionesPendientes(), isEmpty);
-      // Al volver a pedir el diario, la versión del escritorio se aplica.
-      await motor.aplicar(pc, [agua(registro, 1, 700, id: 'f')]);
-      expect(await entero(db, 'SELECT volume_ml FROM hydration_logs'), 700);
-    },
-  );
+  test('en revisión se ve lo local y «usar la del PC» trae la versión del escritorio', () async {
+    final registro = 'a' * 32;
+    await motor.aplicar(pc, [agua(registro, 0, 500)]);
+    await db.customStatement('UPDATE hydration_logs SET volume_ml = 600');
+    await motor.aplicar(pc, [agua(registro, 1, 700, id: 'f')]);
+    final enviado = (await motor.pendientes()).where((c) => c.registro == registro).toList();
+    await motor.confirmar(enviado, [ResultadoDelPc(enviado.single.id, 'conflicto', 2)]);
+    await motor.guardarCursor(pc, 'b' * 32, 7, '2026-11-20T10:00:00.000');
+    final revision = await motor.enRevision();
+    expect(revision.single.entidad, 'agua');
+    expect(revision.single.datos!['volume_ml'], 600);
+    await motor.usarLaDelEquipo(registro);
+    expect((await motor.resumen()).enRevision, 0);
+    expect((await motor.pendientes()).where((c) => c.registro == registro), isEmpty);
+    expect((await motor.cursor(pc)).cursor, 0);
+    // Queda en cola el aviso al escritorio, sin duplicarse, hasta que lo confirme.
+    await motor.usarLaDelEquipo(registro);
+    expect(await motor.resolucionesPendientes(), [registro]);
+    await motor.retirarResoluciones(['b' * 32]);
+    expect(await motor.resolucionesPendientes(), [registro]);
+    await motor.retirarResoluciones([registro]);
+    expect(await motor.resolucionesPendientes(), isEmpty);
+    // Al volver a pedir el diario, la versión del escritorio se aplica.
+    await motor.aplicar(pc, [agua(registro, 1, 700, id: 'f')]);
+    expect(await entero(db, 'SELECT volume_ml FROM hydration_logs'), 700);
+  });
 
   test('los datos del escritorio se validan contra el contrato', () async {
     final malo = CambioSincronizado.desdeJson({

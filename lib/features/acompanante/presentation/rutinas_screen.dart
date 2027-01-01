@@ -23,7 +23,7 @@ import 'rutina_sesion_screen.dart';
 import 'rutinas_l10n.dart';
 import 'widgets/figura_movimiento.dart';
 
-/// Las rutinas del ordenador y las que trae la app, listas para hacerlas paso a paso.
+/// Las rutinas del PC y las que trae la app, listas para hacerlas paso a paso.
 class RutinasScreen extends ConsumerWidget {
   const RutinasScreen({super.key});
 

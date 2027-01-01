@@ -140,7 +140,7 @@ tablas existentes. Disparadores capturan cada escritura con identidad estable y 
 `core/database/sincronizacion/motor.dart` prepara los pendientes (base en la revisión compartida y dependencias
 desconocidas primero), confirma resultados, aplica lo recibido del escritorio y guarda cursor y época. Una edición
 local aún no enviada no se sustituye; tras un conflicto, solo la decisión del escritorio (revisión posterior) la
-reemplaza. «Usar la del ordenador» (`usarLaDelEquipo`) vuelve a la revisión compartida, pide de nuevo el diario y
+reemplaza. «Usar la del PC» (`usarLaDelEquipo`) vuelve a la revisión compartida, pide de nuevo el diario y
 deja el registro en la cola `sync.pc.resoluciones` de `ui_preferences`; el sincronizador la envía con
 `POST /v1/resoluciones` antes de cada ciclo para que el escritorio cierre también su conflicto, y retira lo
 confirmado. Si el escritorio no conoce la ruta (404, `UNSUPPORTED`) o falla la red, la cola espera al siguiente

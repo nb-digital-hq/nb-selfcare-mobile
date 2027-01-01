@@ -74,9 +74,9 @@ const _holguraDePagina = 8;
 /// Un ciclo completo con el escritorio emparejado: envía lo pendiente, aplica lo
 /// recibido y avanza el cursor.
 ///
-/// Con un ordenador nuevo, o si el escritorio restauró una copia, primero lee todo lo que
+/// Con un PC nuevo, o si el escritorio restauró una copia, primero lee todo lo que
 /// él tiene sin enviar nada; después le ofrece lo que no conoce. Así el historial llega
-/// completo al ordenador nuevo sin duplicar lo que ya estaba en su copia.
+/// completo al PC nuevo sin duplicar lo que ya estaba en su copia.
 class SincronizadorConPc {
   SincronizadorConPc({
     required this._motor,

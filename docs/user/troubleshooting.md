@@ -15,9 +15,9 @@
 
 Si algo sigue sin funcionar, abre una incidencia en el repositorio sin incluir datos de salud reales.
 
-## No se sincroniza con el ordenador
+## No se sincroniza con el PC
 
 Ambos equipos deben estar en la misma red local y NB SelfCare de escritorio abierto o en la bandeja, con la
-conexión permitida en Dispositivos. Las redes de invitados suelen aislar los dispositivos. Si el ordenador
-cambió de dirección, la app lo busca de nuevo al sincronizar; si el ordenador retiró la autorización, vincula de
-nuevo con un código nuevo. Los cambios simultáneos se deciden en el ordenador y nunca se pierden.
+conexión permitida en Dispositivos. Las redes de invitados suelen aislar los dispositivos. Si el PC
+cambió de dirección, la app lo busca de nuevo al sincronizar; si el PC retiró la autorización, vincula de
+nuevo con un código nuevo. Los cambios simultáneos se deciden en el PC y nunca se pierden.

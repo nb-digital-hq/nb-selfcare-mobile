@@ -8,7 +8,7 @@
 |---|---|
 | `applicationId` | `com.nb.selfcare` |
 | Nombre visible | NB SelfCare |
-| Versión | `version` de `pubspec.yaml` (`1.1.0+6`); todos los APK de una versión llevan el mismo `versionCode`, 10000 + build, para poder actualizar de cualquiera a cualquiera |
+| Versión | `version` de `pubspec.yaml` (`1.1.1+7`); todos los APK de una versión llevan el mismo `versionCode`, 10000 + build, para poder actualizar de cualquiera a cualquiera |
 | SDK mínimo / objetivo | 26 (Android 8.0) / 36 |
 | Reducción | R8 activo; reglas en `android/app/proguard-rules.pro` |
 

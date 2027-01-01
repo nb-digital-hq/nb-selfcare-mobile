@@ -3,6 +3,22 @@
 All notable changes to NB SelfCare Mobile are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] - 2027-01-01
+
+### Changed
+
+- What you log reaches the linked computer about two seconds later, instead of twenty. That includes what you tick on the
+  shopping list.
+- In Spanish, the linked computer is now called "PC" everywhere.
+
+### Fixed
+
+- Logging something and putting the phone away right after no longer leaves it unsent until the app is opened again.
+- Links from NB Hub and NB Spotlight close an open sheet or dialog instead of opening the new screen behind it.
+- "Undo" and the other buttons on notices are readable with every theme and accent color.
+- The notice shown after denying a permission goes away on its own.
+- Closing the window for typing the computer's code no longer risks an error on screen.
+
 ## [1.1.0] - 2026-12-31
 
 ### Added

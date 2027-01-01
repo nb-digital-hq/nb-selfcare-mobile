@@ -6,7 +6,7 @@ import 'package:nb_selfcare/core/network/sincronizacion/credenciales.dart';
 import 'package:nb_selfcare/core/network/sincronizacion/sincronizador.dart';
 import 'package:nb_selfcare/core/sync/contrato.dart';
 
-/// Almacén seguro en memoria con un ordenador ya emparejado.
+/// Almacén seguro en memoria con un PC ya emparejado.
 class AlmacenEmparejado implements AlmacenSeguroDeEnlace {
   AlmacenEmparejado({required String nodoPc, String? telefono}) {
     emparejar(nodoPc, telefono: telefono);

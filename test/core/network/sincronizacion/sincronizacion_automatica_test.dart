@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nb_selfcare/core/clock/clock.dart';
 import 'package:nb_selfcare/core/database/app_database.dart';
 import 'package:nb_selfcare/core/network/sincronizacion/credenciales.dart';
+import 'package:nb_selfcare/features/acompanante/application/acompanante.dart';
 import 'package:nb_selfcare/features/profile_goals/application/enlace_pc.dart';
 
 import '../../../support/escritorio_sintetico.dart';
@@ -43,7 +44,7 @@ void main() {
     }
   }
 
-  testWidgets('abrir la app sincroniza con el ordenador vinculado', (tester) async {
+  testWidgets('abrir la app sincroniza con el PC vinculado', (tester) async {
     await preparar(tester, vinculado: true);
     contenedor.read(sincronizacionAutomaticaProvider);
     await esperar(tester);
@@ -57,6 +58,68 @@ void main() {
     contenedor.read(sincronizacionAutomaticaProvider);
     await esperar(tester);
     expect(pc.peticiones, 0);
+    await cerrar(tester);
+  });
+
+  void guardarTelefono(WidgetTester tester) {
+    for (final e in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(e);
+    }
+  }
+
+  Future<void> marcarCompra(WidgetTester tester) => tester.runAsync(
+    () =>
+        contenedor.read(acompananteProvider.notifier).marcar('2026-12-07', 'huevo', comprado: true),
+  );
+
+  testWidgets('una casilla de la compra sale a los dos segundos', (tester) async {
+    await preparar(tester, vinculado: true);
+    contenedor.read(sincronizacionAutomaticaProvider);
+    await esperar(tester);
+    final antes = pc.peticiones;
+    await marcarCompra(tester);
+    await esperar(tester);
+    expect(pc.peticiones, antes);
+    await tester.pump(const Duration(seconds: 2));
+    await esperar(tester);
+    expect(pc.peticiones, greaterThan(antes));
+    await cerrar(tester);
+  });
+
+  testWidgets('una escritura que no es para el PC no lo despierta', (tester) async {
+    await preparar(tester, vinculado: true);
+    contenedor.read(sincronizacionAutomaticaProvider);
+    await esperar(tester);
+    final antes = pc.peticiones;
+    await tester.runAsync(() => db.writeUiPreference('prueba', '1'));
+    await tester.pump(const Duration(seconds: 3));
+    await esperar(tester);
+    expect(pc.peticiones, antes);
+    await cerrar(tester);
+  });
+
+  testWidgets('anotar y guardar el teléfono enseguida también lo envía', (tester) async {
+    await preparar(tester, vinculado: true);
+    contenedor.read(sincronizacionAutomaticaProvider);
+    await esperar(tester);
+    final antes = pc.peticiones;
+    await marcarCompra(tester);
+    await tester.pump(const Duration(milliseconds: 100));
+    guardarTelefono(tester);
+    await esperar(tester);
+    expect(pc.peticiones, greaterThan(antes));
+    for (final e in [
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(e);
+    }
+    await esperar(tester);
     await cerrar(tester);
   });
 

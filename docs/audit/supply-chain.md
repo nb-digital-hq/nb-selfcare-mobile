@@ -39,7 +39,7 @@ Comprobación ([publicación](../developer/releases.md)):
 ```bash
 openssl pkeyutl -verify -pubin -inkey clave-de-publicacion.pem -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig
 sha256sum --check --strict SHA256SUMS
-apksigner verify --print-certs NB-SelfCare-Mobile-1.1.0-arm64-v8a.apk
+apksigner verify --print-certs NB-SelfCare-Mobile-1.1.1-arm64-v8a.apk
 ```
 
 ## Datos de terceros

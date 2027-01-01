@@ -21,6 +21,6 @@ Una restauración de copia no clona credenciales ni autoridad de dispositivo.
 
 ## Consecuencias
 
-El ordenador vinculado es un destino local distinto de las dos salidas públicas y la Constitución conserva su
+El PC vinculado es un destino local distinto de las dos salidas públicas y la Constitución conserva su
 principio de consentimiento. El escritorio reconcilia los cambios simultáneos. El [contrato](../architecture/pc-contract.md)
 tiene modelos, esquema y pruebas equivalentes en Dart y Rust.

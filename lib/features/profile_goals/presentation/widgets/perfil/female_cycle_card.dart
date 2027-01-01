@@ -87,7 +87,7 @@ class FemaleCycleCard extends ConsumerWidget {
           const SizedBox(height: 10),
           cycleAsync.when(
             data: (FemaleCycleLog? latest) {
-              // La misma regla que ajusta la meta del día (y la del ordenador): así la fase
+              // La misma regla que ajusta la meta del día (y la del PC): así la fase
               // que se lee aquí es la que se está aplicando.
               final CyclePhaseInfo fase = latest == null
                   ? CyclePhaseInfo.unknown

@@ -29,6 +29,8 @@ Future<bool> requestPermissionWithFeedback(
       SnackBar(
         content: Text(permissionDeniedMessage(l10n, permission)),
         duration: const Duration(seconds: 8),
+        // Con acción, Flutter lo dejaría fijo hasta deslizarlo: se va solo.
+        persist: false,
         action: SnackBarAction(
           label: l10n.permissionOpenSettings,
           onPressed: () => permissions.openAppSettings(),

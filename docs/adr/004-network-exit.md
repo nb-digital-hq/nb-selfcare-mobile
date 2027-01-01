@@ -37,6 +37,6 @@ conexión, la promesa de privacidad dependería de la disciplina de cada cambio.
 * Añadir un destino es una decisión nueva (ADR) y un cambio visible en [privacidad](../../PRIVACY.md).
 * Los productos de Open Food Facts se guardan al instante: el mismo código no vuelve a pedirse.
 
-El ordenador vinculado del [ADR-025](025-desktop-sync.md) usa `core/network/sincronizacion/`, con vinculación
+El PC vinculado del [ADR-025](025-desktop-sync.md) usa `core/network/sincronizacion/`, con vinculación
 explícita y certificado fijado. No amplía los hosts de `clienteDeRed(Destino)` ni envía registros de salud a los
 servicios públicos. El formato está en el [contrato de escritorio](../architecture/pc-contract.md).

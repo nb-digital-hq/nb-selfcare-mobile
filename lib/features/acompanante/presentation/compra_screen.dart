@@ -40,8 +40,8 @@ String cantidadDe(AppLocalizations l, ProductoCompra p) {
   return '$cifra ${p.liquido ? (grande ? 'l' : 'ml') : (grande ? 'kg' : 'g')}';
 }
 
-/// La lista de la compra: lo que el ordenador calculó del plan de la semana y lo que se
-/// añade aquí. Se marca sin conexión; las casillas vuelven al ordenador al sincronizar.
+/// La lista de la compra: lo que el PC calculó del plan de la semana y lo que se
+/// añade aquí. Se marca sin conexión; las casillas vuelven al PC al sincronizar.
 class CompraScreen extends ConsumerStatefulWidget {
   const CompraScreen({super.key});
 
@@ -321,7 +321,7 @@ class _Fila extends StatelessWidget {
   }
 }
 
-/// Cómo llega la lista del plan, según haya un ordenador vinculado o no.
+/// Cómo llega la lista del plan, según haya un PC vinculado o no.
 class _SinPlan extends StatelessWidget {
   const _SinPlan({required this.vinculado});
 

@@ -53,7 +53,7 @@ Map<String, EjercicioRutina> ejerciciosDesdeJson(Object? v) {
   };
 }
 
-/// Una rutina semanal: del ordenador (con su nombre) o de las incluidas (con su clave).
+/// Una rutina semanal: del PC (con su nombre) o de las incluidas (con su clave).
 class Rutina {
   const Rutina({required this.nombre, required this.bloques, this.plantilla});
 
@@ -65,7 +65,7 @@ class Rutina {
   final String nombre;
   final List<BloqueRutina> bloques;
 
-  /// Clave de la rutina incluida, o `null` si viene del ordenador.
+  /// Clave de la rutina incluida, o `null` si viene del PC.
   final String? plantilla;
 
   /// Los días con ejercicios, en orden.

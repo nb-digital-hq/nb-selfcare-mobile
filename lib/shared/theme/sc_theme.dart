@@ -1063,9 +1063,7 @@ abstract final class ScTheme {
           fontWeight: FontWeight.w600,
           color: flat ? c.text : c.bg,
         ),
-        actionTextColor: flat
-            ? c.text
-            : (dark ? c.accent2 : Color.lerp(c.accent, Colors.white, 0.35)),
+        actionTextColor: flat ? c.text : colorLegible(c.accent, fondo: c.text, hacia: c.bg),
         elevation: 0,
         insetPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
         behavior: SnackBarBehavior.floating,
@@ -1141,4 +1139,19 @@ abstract final class ScTheme {
       labelSmall: ui(11, FontWeight.w600, c.text3, height: 1.2),
     );
   }
+}
+
+/// [color], acercado a [hacia] lo justo para que se lea con holgura (7:1) sobre [fondo].
+Color colorLegible(Color color, {required Color fondo, required Color hacia}) {
+  double contraste(Color a) {
+    final double x = a.computeLuminance() + 0.05;
+    final double y = fondo.computeLuminance() + 0.05;
+    return x > y ? x / y : y / x;
+  }
+
+  for (int i = 0; i < 20; i++) {
+    final Color prueba = Color.lerp(color, hacia, i / 20)!;
+    if (contraste(prueba) >= 7) return prueba;
+  }
+  return hacia;
 }

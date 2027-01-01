@@ -25,8 +25,8 @@ para cambiar los gramos o moverlo a otra comida; desliza o usa el menú para bor
 
 ## Lista de la compra
 
-Con el ordenador vinculado llega la compra del plan de esta semana y la siguiente, ordenada por pasillos. También puedes
-añadir lo tuyo. Funciona sin conexión y lo marcado vuelve al ordenador al sincronizar.
+Con el PC vinculado llega la compra del plan de esta semana y la siguiente, ordenada por pasillos. También puedes
+añadir lo tuyo. Funciona sin conexión y lo marcado vuelve al PC al sincronizar.
 
 ## Agua
 

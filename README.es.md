@@ -54,7 +54,7 @@ Estas garantías las hacen cumplir el código y comprobaciones automáticas; la 
   de registro.
 * **Una sola puerta de red.** Toda conexión se construye en `lib/core/network/`: Open Food Facts, cuando escaneas
   un código desconocido o lo buscas; GitHub, solo cuando tocas "Buscar actualizaciones" en Android; y tu propio
-  ordenador con NB SelfCare, solo tras vincularlo con su código QR, por tu red local y con certificado fijado.
+  PC con NB SelfCare, solo tras vincularlo con su código QR, por tu red local y con certificado fijado.
   Cualquier cliente en otro sitio hace fallar las comprobaciones.
 * **Sin cuenta y sin nube.** Tus datos viven en un archivo SQLite del teléfono; la copia en la nube de Android está
   desactivada. La copia de seguridad es un archivo `.sqlite` que exportas tú.
@@ -95,7 +95,7 @@ Más detalle en [docs/architecture](docs/architecture/README.md).
 
 | Lista de la compra | Rutinas |
 |---|---|
-| ![La compra de la semana, por pasillos](docs/assets/screenshots/es/shopping.webp) | ![Rutinas del ordenador y otras listas para empezar](docs/assets/screenshots/es/workouts.webp) |
+| ![La compra de la semana, por pasillos](docs/assets/screenshots/es/shopping.webp) | ![Rutinas del PC y otras listas para empezar](docs/assets/screenshots/es/workouts.webp) |
 
 [Explora los 100 temas de la suite.](docs/assets/screenshots/es/themes.webp)
 
@@ -109,11 +109,11 @@ Descarga desde la página de publicaciones y verifica con `SHA256SUMS` y su firm
 
 | Dispositivo | Paquete |
 |---|---|
-| La mayoría de teléfonos Android (64 bits) | `NB-SelfCare-Mobile-1.1.0-arm64-v8a.apk` |
-| Teléfonos Android antiguos de 32 bits | `NB-SelfCare-Mobile-1.1.0-armeabi-v7a.apk` |
-| Emuladores Android, Chromebooks Intel/AMD | `NB-SelfCare-Mobile-1.1.0-x86_64.apk` |
-| Cualquier Android | `NB-SelfCare-Mobile-1.1.0-universal.apk` |
-| iPhone y iPad | `NB-SelfCare-Mobile-1.1.0-ios-unsigned.ipa` (**sin probar**) |
+| La mayoría de teléfonos Android (64 bits) | `NB-SelfCare-Mobile-1.1.1-arm64-v8a.apk` |
+| Teléfonos Android antiguos de 32 bits | `NB-SelfCare-Mobile-1.1.1-armeabi-v7a.apk` |
+| Emuladores Android, Chromebooks Intel/AMD | `NB-SelfCare-Mobile-1.1.1-x86_64.apk` |
+| Cualquier Android | `NB-SelfCare-Mobile-1.1.1-universal.apk` |
+| iPhone y iPad | `NB-SelfCare-Mobile-1.1.1-ios-unsigned.ipa` (**sin probar**) |
 
 Android 8.0 o posterior es la plataforma verificada. Como la app no viene de una tienda, Android avisa antes de
 instalarla. La edición de iOS se publica **sin probar en un dispositivo real** y sin firma de Apple: hay que firmarla
